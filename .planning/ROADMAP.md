@@ -32,10 +32,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. User sees consistent amenity icons between configuration and results pages
   6. User sees Export PDF and Save Report buttons removed from results page
   7. User no longer sees "+5% vs average" text in results
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: [TBD during planning]
+- [ ] 01-01-PLAN.md — Create shared amenity configuration (icons + 27 unique colors)
+- [ ] 01-02-PLAN.md — Integrate shared config, remove buttons/badge, update property marker
 
 ### Phase 2: Backend - Config & Google Maps
 **Goal**: Backend provides endpoints to persist user configurations and return Google Maps URLs
@@ -99,7 +100,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Results Page Quick Wins | 0/? | Not started | - |
+| 1. Results Page Quick Wins | 0/2 | Planned | - |
 | 2. Backend - Config & Google Maps | 0/? | Not started | - |
 | 3. Frontend - Config Persistence & Travel Times | 0/? | Not started | - |
 | 4. Amenity Discovery UX | 0/? | Not started | - |
