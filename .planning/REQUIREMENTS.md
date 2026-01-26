@@ -92,16 +92,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CONF-01 | Phase 3 | Pending |
 | CONF-02 | Phase 3 | Pending |
 | CONF-03 | Phase 2 | Pending |
-| RESL-01 | Phase 1 | Pending |
-| RESL-02 | Phase 1 | Pending |
-| RESL-03 | Phase 1 | Pending |
-| RESL-04 | Phase 1 | Pending |
+| RESL-01 | Phase 1 | Complete |
+| RESL-02 | Phase 1 | Complete |
+| RESL-03 | Phase 1 | Complete |
+| RESL-04 | Phase 1 | Complete |
 | RESL-05 | Phase 3 | Pending |
 | RESL-06 | Phase 3 | Pending |
 | RESL-07 | Phase 2 | Pending |
-| RESL-08 | Phase 1 | Pending |
-| MAPV-01 | Phase 1 | Pending |
-| MAPV-02 | Phase 1 | Pending |
+| RESL-08 | Phase 1 | Complete |
+| MAPV-01 | Phase 1 | Complete |
+| MAPV-02 | Phase 1 | Complete |
 | SAVE-01 | Phase 5 | Pending |
 | SAVE-02 | Phase 5 | Pending |
 | SAVE-03 | Phase 5 | Pending |
@@ -115,4 +115,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-01-25*
-*Last updated: 2026-01-25 after roadmap creation*
+*Last updated: 2026-01-26 after Phase 1 completion*

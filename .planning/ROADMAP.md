@@ -12,7 +12,7 @@ Milestone v1.1 transforms the analyze page from a functional MVP into a polished
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Results Page Quick Wins** - Immediate UX improvements (frontend only)
+- [x] **Phase 1: Results Page Quick Wins** - Immediate UX improvements (frontend only)
 - [ ] **Phase 2: Backend - Config & Google Maps** - Persistence and maps foundation
 - [ ] **Phase 3: Frontend - Config Persistence & Travel Times** - Enhanced place info and auto-save
 - [ ] **Phase 4: Amenity Discovery UX** - Presets, browsing, and review filters
@@ -35,8 +35,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 2 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Create shared amenity configuration (icons + 27 unique colors)
-- [ ] 01-02-PLAN.md — Integrate shared config, remove buttons/badge, update property marker
+- [x] 01-01-PLAN.md — Create shared amenity configuration (icons + 27 unique colors)
+- [x] 01-02-PLAN.md — Integrate shared config, remove buttons/badge, update property marker
 
 ### Phase 2: Backend - Config & Google Maps
 **Goal**: Backend provides endpoints to persist user configurations and return Google Maps URLs
@@ -100,7 +100,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Results Page Quick Wins | 0/2 | Planned | - |
+| 1. Results Page Quick Wins | 2/2 | Complete | 2026-01-26 |
 | 2. Backend - Config & Google Maps | 0/? | Not started | - |
 | 3. Frontend - Config Persistence & Travel Times | 0/? | Not started | - |
 | 4. Amenity Discovery UX | 0/? | Not started | - |
