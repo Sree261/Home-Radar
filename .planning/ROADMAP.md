@@ -46,10 +46,11 @@ Plans:
   1. Backend accepts POST request to save user's default amenity configuration
   2. Backend returns user's saved configuration on GET request
   3. Backend includes Google Maps URL (or place_id) in analysis API response for each place
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: [TBD during planning]
+- [ ] 02-01-PLAN.md — Add Google Maps URL to analysis API response
+- [ ] 02-02-PLAN.md — Add secure batch save/get endpoints for user preferences
 
 ### Phase 3: Frontend - Config Persistence & Travel Times
 **Goal**: Users see their configurations auto-save and restore, plus enhanced place information with travel times and map links
@@ -101,7 +102,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Results Page Quick Wins | 2/2 | Complete | 2026-01-26 |
-| 2. Backend - Config & Google Maps | 0/? | Not started | - |
+| 2. Backend - Config & Google Maps | 0/2 | Not started | - |
 | 3. Frontend - Config Persistence & Travel Times | 0/? | Not started | - |
 | 4. Amenity Discovery UX | 0/? | Not started | - |
 | 5. Save Property | 0/? | Not started | - |
