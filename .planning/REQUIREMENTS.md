@@ -1,73 +1,64 @@
-# Requirements: Home Radar
+# Requirements: Home Radar v1.2
 
-**Defined:** 2026-01-25
+**Defined:** 2026-02-05
 **Core Value:** Users can quickly understand how well a location fits their lifestyle based on the amenities that matter to them.
 
-## v1.1 Requirements
+## v1.2 Requirements
 
-Requirements for Analyze Page Overhaul milestone.
+Requirements for Responsive Design & Polish milestone.
 
-### Amenity Discovery
+### Responsive Layout
 
-- [ ] **DISC-01**: User can select from preset bundles (Family, Young Professional, Retiree, etc.) to quick-start amenity configuration
-- [ ] **DISC-02**: User can browse all 27 amenities grouped by category (Food, Health, Transport, Shopping, etc.)
-- [ ] **DISC-03**: Reviews filter uses preset options (Any, 500+, 1000+, 5000+) instead of number input
+- [ ] **RESP-01**: Dashboard layout adapts from sidebar navigation (desktop) to mobile-friendly navigation (mobile)
+- [ ] **RESP-02**: Navbar adapts to mobile viewport with accessible menu/controls
+- [ ] **RESP-03**: All typography, spacing, and touch targets scale appropriately for mobile devices
 
-### Configuration Persistence
+### Page Responsiveness
 
-- [ ] **CONF-01**: User's amenity configuration auto-saves to backend when modified
-- [ ] **CONF-02**: User's saved configuration restores automatically when returning to analyze page
-- [ ] **CONF-03**: Backend provides endpoint to save/retrieve user's default amenity config
+- [ ] **PAGE-01**: Landing page displays correctly on mobile and desktop viewports
+- [ ] **PAGE-02**: Login page form and layout work on mobile and desktop
+- [ ] **PAGE-03**: Register page form and layout work on mobile and desktop
+- [ ] **PAGE-04**: Dashboard home page displays correctly on mobile and desktop
+- [ ] **PAGE-05**: Analyze page configuration step (location picker, preset bundles, category browser, preference cards) works on mobile and desktop
+- [ ] **PAGE-06**: Analyze page results step (map + results panel/sheet) works on mobile and desktop without content being cut off or overlapping
+- [ ] **PAGE-07**: History/saved properties page displays correctly on mobile and desktop
 
-### Results Display
+### Results Map
 
-- [ ] **RESL-01**: Remove "+5% vs average" text from results
-- [ ] **RESL-02**: First amenity category auto-selected in breakdown (no empty state)
-- [ ] **RESL-03**: Places shown ranked by distance for selected amenity category
-- [ ] **RESL-04**: Amenity icons consistent between configuration and results pages
-- [ ] **RESL-05**: Each place shows both driving time and walking time
-- [ ] **RESL-06**: Each place links to Google Maps
-- [ ] **RESL-07**: Backend returns Google Maps URL (or place_id) in API response
-- [ ] **RESL-08**: Remove Export PDF and Save Report buttons from results page
+- [ ] **MAP-01**: Results map is properly centered on the analyzed property location on mobile
+- [ ] **MAP-02**: Results map zoom level is appropriate for mobile viewport (shows relevant amenities without being too zoomed out)
+- [ ] **MAP-03**: Map container sizes correctly on mobile without overflow or collapse
 
-### Map Visualization
+### User Profile
 
-- [ ] **MAPV-01**: User's selected property marker has unique standout color/style
-- [ ] **MAPV-02**: Each amenity category has distinct marker color (no duplicates across 27 categories)
+- [ ] **PROF-01**: User profile buttons trigger their intended actions (edit, save, etc.)
+- [ ] **PROF-02**: User profile displays current user data from backend
 
-### Save Property
+### User Flows
 
-- [ ] **SAVE-01**: "Save Property" button appears on results page after analysis
-- [ ] **SAVE-02**: Clicking "Save Property" persists full analysis snapshot to backend
-- [ ] **SAVE-03**: Backend provides endpoint to save analysis snapshot (score, breakdown, all places)
-- [ ] **SAVE-04**: Backend provides endpoint to retrieve user's saved properties
-- [ ] **SAVE-05**: Saved Properties page displays user's saved analyses with scores
+- [ ] **FLOW-01**: Back navigation returns user to the correct previous page throughout the app
+- [ ] **FLOW-02**: Login flow redirects user to intended destination after successful login
+- [ ] **FLOW-03**: Auth-protected routes redirect unauthenticated users to login page
+- [ ] **FLOW-04**: Logout clears session and redirects to landing/login page
+- [ ] **FLOW-05**: Navigation between all pages (landing, login, register, dashboard, analyze, history) works without dead links
+
+### OAuth
+
+- [ ] **OAUTH-01**: User can log in with Google OAuth and access the app
+- [ ] **OAUTH-02**: OAuth login creates or links user account in backend
 
 ## Future Requirements
 
-Deferred to later milestones. Tracked but not in current roadmap.
+Deferred to later milestones.
 
-### Authentication
+### Additional OAuth Providers
 
-- **AUTH-01**: User can login with Google OAuth
-- **AUTH-02**: User can login with Apple OAuth
+- **OAUTH-03**: User can log in with Apple OAuth
+- **OAUTH-04**: User can log in with GitHub OAuth
 
-### Monetization
+### Mobile Native
 
-- **MONET-01**: User can view subscription tier options
-- **MONET-02**: User can subscribe to paid tier
-- **MONET-03**: Free tier has usage limits
-
-### Mobile
-
-- **MOBL-01**: Analyze page is responsive on mobile devices
-- **MOBL-02**: Results page is responsive on mobile devices
-- **MOBL-03**: Saved Properties page is responsive on mobile devices
-
-### Advanced Config
-
-- **ADVCONF-01**: User can save multiple named configurations
-- **ADVCONF-02**: User can switch between saved configurations
+- **MOBL-01**: Progressive Web App (PWA) support for mobile install
 
 ## Out of Scope
 
@@ -75,10 +66,11 @@ Explicitly excluded. Documented to prevent scope creep.
 
 | Feature | Reason |
 |---------|--------|
-| Custom user-created amenity categories | Google Places API constrains to predefined types |
-| Real-time collaboration | Not core to location analysis value |
-| Property price data integration | Different data source, significant scope |
-| Neighborhood safety scores | Requires additional API, defer to future |
+| New analysis features | This milestone is polish, not new functionality |
+| Offline support | Requires service workers and caching strategy, defer |
+| Mobile-specific gestures (swipe nav, etc.) | Standard responsive is sufficient for now |
+| Tablet-specific layouts | Mobile + desktop breakpoints cover tablets adequately |
+| Automated responsive testing (Playwright/Cypress) | Manual verification sufficient for this milestone |
 
 ## Traceability
 
@@ -86,33 +78,34 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DISC-01 | Phase 4 | Pending |
-| DISC-02 | Phase 4 | Pending |
-| DISC-03 | Phase 4 | Pending |
-| CONF-01 | Phase 3 | Pending |
-| CONF-02 | Phase 3 | Pending |
-| CONF-03 | Phase 2 | Pending |
-| RESL-01 | Phase 1 | Complete |
-| RESL-02 | Phase 1 | Complete |
-| RESL-03 | Phase 1 | Complete |
-| RESL-04 | Phase 1 | Complete |
-| RESL-05 | Phase 3 | Pending |
-| RESL-06 | Phase 3 | Pending |
-| RESL-07 | Phase 2 | Pending |
-| RESL-08 | Phase 1 | Complete |
-| MAPV-01 | Phase 1 | Complete |
-| MAPV-02 | Phase 1 | Complete |
-| SAVE-01 | Phase 5 | Pending |
-| SAVE-02 | Phase 5 | Pending |
-| SAVE-03 | Phase 5 | Pending |
-| SAVE-04 | Phase 5 | Pending |
-| SAVE-05 | Phase 5 | Pending |
+| RESP-01 | TBD | Pending |
+| RESP-02 | TBD | Pending |
+| RESP-03 | TBD | Pending |
+| PAGE-01 | TBD | Pending |
+| PAGE-02 | TBD | Pending |
+| PAGE-03 | TBD | Pending |
+| PAGE-04 | TBD | Pending |
+| PAGE-05 | TBD | Pending |
+| PAGE-06 | TBD | Pending |
+| PAGE-07 | TBD | Pending |
+| MAP-01 | TBD | Pending |
+| MAP-02 | TBD | Pending |
+| MAP-03 | TBD | Pending |
+| PROF-01 | TBD | Pending |
+| PROF-02 | TBD | Pending |
+| FLOW-01 | TBD | Pending |
+| FLOW-02 | TBD | Pending |
+| FLOW-03 | TBD | Pending |
+| FLOW-04 | TBD | Pending |
+| FLOW-05 | TBD | Pending |
+| OAUTH-01 | TBD | Pending |
+| OAUTH-02 | TBD | Pending |
 
 **Coverage:**
-- v1.1 requirements: 21 total
-- Mapped to phases: 21
-- Unmapped: 0
+- v1.2 requirements: 22 total
+- Mapped to phases: 0
+- Unmapped: 22
 
 ---
-*Requirements defined: 2026-01-25*
-*Last updated: 2026-01-26 after Phase 1 completion*
+*Requirements defined: 2026-02-05*
+*Last updated: 2026-02-05 after initial definition*
