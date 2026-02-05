@@ -58,7 +58,7 @@ Plans:
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
-- [ ] **Phase 1: Responsive Shell** - Dashboard layout and navigation adapt to mobile viewports
+- [x] **Phase 1: Responsive Shell** - Dashboard layout and navigation adapt to mobile viewports
 - [ ] **Phase 2: Auth & Public Pages** - Landing, login, and register pages work on mobile and desktop
 - [ ] **Phase 3: Dashboard & History Pages** - Dashboard home and saved properties pages work on mobile and desktop
 - [ ] **Phase 4: Analyze Page & Results Map** - Full analyze workflow and map behavior correct on mobile and desktop
@@ -81,9 +81,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md -- CSS foundation: fluid typography, dvh viewport utility, touch-target utility
-- [ ] 01-02-PLAN.md -- Dashboard layout + Sidebar: dvh height, accessible mobile header, sidebar touch targets
-- [ ] 01-03-PLAN.md -- Navbar: responsive layout, mobile dropdown touch targets, auth button sizing
+- [x] 01-01-PLAN.md -- CSS foundation: fluid typography, dvh viewport utility, touch-target utility
+- [x] 01-02-PLAN.md -- Dashboard layout + Sidebar: dvh height, accessible mobile header, sidebar touch targets
+- [x] 01-03-PLAN.md -- Navbar: responsive layout, mobile dropdown touch targets, auth button sizing
 
 ### Phase 2: Auth & Public Pages
 **Goal**: Users on any device can reach the app, understand what it does, and create an account or log in without layout breakage
@@ -184,7 +184,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 1. Responsive Shell | v1.2 | 0/3 | Planned | - |
+| 1. Responsive Shell | v1.2 | 3/3 | Complete | 2026-02-05 |
 | 2. Auth & Public Pages | v1.2 | 0/2 | Not started | - |
 | 3. Dashboard & History Pages | v1.2 | 0/2 | Not started | - |
 | 4. Analyze Page & Results Map | v1.2 | 0/3 | Not started | - |
