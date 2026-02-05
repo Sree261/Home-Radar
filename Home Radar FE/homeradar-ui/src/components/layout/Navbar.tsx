@@ -99,25 +99,24 @@ export function Navbar({ showAuthButtons = true }: NavbarProps) {
       </div>
 
       {/* Mobile Menu Dropdown */}
-      {isMobileMenuOpen && isAuthenticated && (
-        <div className="absolute top-full left-0 w-full bg-[#111a22] border-b border-[#233648] shadow-xl flex flex-col p-4 lg:hidden z-50">
+      {isAuthenticated && (
+        <div className={`
+          absolute top-full left-0 w-full bg-[#111a22] border-b border-[#233648] shadow-xl flex flex-col p-4 lg:hidden z-50
+          transition-all duration-200 origin-top
+          ${isMobileMenuOpen
+            ? "opacity-100 scale-y-100 pointer-events-auto"
+            : "opacity-0 scale-y-95 pointer-events-none"}
+        `}>
           <Link
             href="/analyze"
-            className="p-3 text-slate-300 hover:text-[#137fec] text-base font-medium transition-colors hover:bg-[#1c2a36] rounded-lg"
+            className="min-h-[44px] flex items-center p-3 text-slate-300 hover:text-[#137fec] text-base font-medium transition-colors hover:bg-[#1c2a36] rounded-lg"
             onClick={() => setIsMobileMenuOpen(false)}
           >
             Analyze
           </Link>
           <Link
-            href="/preferences"
-            className="p-3 text-slate-300 hover:text-[#137fec] text-base font-medium transition-colors hover:bg-[#1c2a36] rounded-lg"
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            Preferences
-          </Link>
-          <Link
             href="/history"
-            className="p-3 text-slate-300 hover:text-[#137fec] text-base font-medium transition-colors hover:bg-[#1c2a36] rounded-lg"
+            className="min-h-[44px] flex items-center p-3 text-slate-300 hover:text-[#137fec] text-base font-medium transition-colors hover:bg-[#1c2a36] rounded-lg"
             onClick={() => setIsMobileMenuOpen(false)}
           >
             History
@@ -139,7 +138,7 @@ export function Navbar({ showAuthButtons = true }: NavbarProps) {
                 logout();
                 setIsMobileMenuOpen(false);
               }}
-              className="w-full text-left p-3 text-[#92adc9] hover:text-white transition-colors hover:bg-[#1c2a36] rounded-lg flex items-center gap-2"
+              className="w-full text-left p-3 min-h-[44px] text-[#92adc9] hover:text-white transition-colors hover:bg-[#1c2a36] rounded-lg flex items-center gap-2"
             >
               <span className="material-symbols-outlined">logout</span>
               Sign Out
