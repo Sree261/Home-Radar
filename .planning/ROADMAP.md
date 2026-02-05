@@ -78,12 +78,12 @@ Plans:
   3. The navbar displays correctly on mobile with accessible controls that do not overflow or overlap content
   4. All interactive elements throughout the app meet minimum touch target sizes (44x44px) on mobile
   5. Typography and spacing scale appropriately across viewports without text overflow or cramped layouts
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
-- [ ] 01-03: TBD
+- [ ] 01-01-PLAN.md -- CSS foundation: fluid typography, dvh viewport utility, touch-target utility
+- [ ] 01-02-PLAN.md -- Dashboard layout + Sidebar: dvh height, accessible mobile header, sidebar touch targets
+- [ ] 01-03-PLAN.md -- Navbar: responsive layout, mobile dropdown touch targets, auth button sizing
 
 ### Phase 2: Auth & Public Pages
 **Goal**: Users on any device can reach the app, understand what it does, and create an account or log in without layout breakage
@@ -184,7 +184,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 1. Responsive Shell | v1.2 | 0/3 | Not started | - |
+| 1. Responsive Shell | v1.2 | 0/3 | Planned | - |
 | 2. Auth & Public Pages | v1.2 | 0/2 | Not started | - |
 | 3. Dashboard & History Pages | v1.2 | 0/2 | Not started | - |
 | 4. Analyze Page & Results Map | v1.2 | 0/3 | Not started | - |
