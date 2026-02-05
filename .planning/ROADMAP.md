@@ -1,108 +1,197 @@
 # Roadmap: Home Radar
 
-## Overview
+## Milestones
 
-Milestone v1.1 transforms the analyze page from a functional MVP into a polished, user-friendly experience. We start with immediate visual wins and UX fixes, then build backend persistence for configurations and saved properties, and finally enhance amenity discovery with presets and better browsing.
+- v1.0 MVP -- shipped (prior to GSD tracking)
+- v1.1 Analyze Page Overhaul -- shipped (5 phases)
+- **v1.2 Responsive Design & Polish** -- Phases 1-7 (current)
 
 ## Phases
+
+<details>
+<summary>v1.1 Analyze Page Overhaul (Phases 1-5) -- SHIPPED</summary>
+
+### Phase 1: Results Page Quick Wins
+**Goal**: Results page has polished UX with consistent icons, better map markers, and cleaner layout
+**Plans**: 2 plans
+
+Plans:
+- [x] 01-01-PLAN.md -- Create shared amenity configuration (icons + 27 unique colors)
+- [x] 01-02-PLAN.md -- Integrate shared config, remove buttons/badge, update property marker
+
+### Phase 2: Backend - Config & Google Maps
+**Goal**: Backend provides endpoints to persist user configurations and return Google Maps URLs
+**Plans**: 2 plans
+
+Plans:
+- [x] 02-01-PLAN.md -- Add Google Maps URL to analysis API response
+- [x] 02-02-PLAN.md -- Add secure batch save/get endpoints for user preferences
+
+### Phase 3: Frontend - Config Persistence & Travel Times
+**Goal**: Users see their configurations auto-save and restore, plus enhanced place information
+**Plans**: 1 plan
+
+Plans:
+- [x] 03-01-PLAN.md -- Config persistence and travel times
+
+### Phase 4: Amenity Discovery UX
+**Goal**: Users can quickly configure amenities using presets, browse all 27 amenities by category
+**Plans**: 1 plan
+
+Plans:
+- [x] 04-01-PLAN.md -- Presets, category browser, review filters
+
+### Phase 5: Save Property
+**Goal**: Users can save full analysis snapshots and view them later
+**Plans**: 1 plan
+
+Plans:
+- [x] 05-PLAN.md -- Full save functionality
+
+</details>
+
+### v1.2 Responsive Design & Polish (Current)
+
+**Milestone Goal:** Make Home Radar work well on mobile and desktop viewports, fix broken user flows and non-functional profile page, and add Google OAuth -- all without degrading the existing desktop experience.
 
 **Phase Numbering:**
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
-Decimal phases appear between their surrounding integers in numeric order.
-
-- [x] **Phase 1: Results Page Quick Wins** - Immediate UX improvements (frontend only)
-- [ ] **Phase 2: Backend - Config & Google Maps** - Persistence and maps foundation
-- [ ] **Phase 3: Frontend - Config Persistence & Travel Times** - Enhanced place info and auto-save
-- [ ] **Phase 4: Amenity Discovery UX** - Presets, browsing, and review filters
-- [ ] **Phase 5: Save Property** - Full save functionality (backend + frontend)
+- [ ] **Phase 1: Responsive Shell** - Dashboard layout and navigation adapt to mobile viewports
+- [ ] **Phase 2: Auth & Public Pages** - Landing, login, and register pages work on mobile and desktop
+- [ ] **Phase 3: Dashboard & History Pages** - Dashboard home and saved properties pages work on mobile and desktop
+- [ ] **Phase 4: Analyze Page & Results Map** - Full analyze workflow and map behavior correct on mobile and desktop
+- [ ] **Phase 5: User Profile** - Profile page displays data and buttons trigger intended actions
+- [ ] **Phase 6: User Flows** - Navigation, redirects, and auth guards work correctly across the app
+- [ ] **Phase 7: Google OAuth** - Users can sign in with Google as alternative to email/password
 
 ## Phase Details
 
-### Phase 1: Results Page Quick Wins
-**Goal**: Results page has polished UX with consistent icons, better map markers, and cleaner layout
-**Depends on**: Nothing (first phase)
-**Requirements**: RESL-01, RESL-02, RESL-03, RESL-04, RESL-08, MAPV-01, MAPV-02
+### Phase 1: Responsive Shell
+**Goal**: The application shell (sidebar, navbar, layout wrapper) adapts seamlessly between desktop and mobile viewports so all pages render within a usable layout on any screen size
+**Depends on**: Nothing (foundation for all other phases)
+**Requirements**: RESP-01, RESP-02, RESP-03
 **Success Criteria** (what must be TRUE):
-  1. User sees their selected property with a distinct marker color on the map
-  2. User sees 27 unique amenity marker colors on the map (no duplicates)
-  3. User sees first amenity category auto-selected in breakdown (no empty state)
-  4. User sees places ranked by distance for selected amenity category
-  5. User sees consistent amenity icons between configuration and results pages
-  6. User sees Export PDF and Save Report buttons removed from results page
-  7. User no longer sees "+5% vs average" text in results
-**Plans**: 2 plans
-
-Plans:
-- [x] 01-01-PLAN.md — Create shared amenity configuration (icons + 27 unique colors)
-- [x] 01-02-PLAN.md — Integrate shared config, remove buttons/badge, update property marker
-
-### Phase 2: Backend - Config & Google Maps
-**Goal**: Backend provides endpoints to persist user configurations and return Google Maps URLs
-**Depends on**: Phase 1
-**Requirements**: CONF-03, RESL-07
-**Success Criteria** (what must be TRUE):
-  1. Backend accepts POST request to save user's default amenity configuration
-  2. Backend returns user's saved configuration on GET request
-  3. Backend includes Google Maps URL (or place_id) in analysis API response for each place
-**Plans**: 2 plans
-
-Plans:
-- [ ] 02-01-PLAN.md — Add Google Maps URL to analysis API response
-- [ ] 02-02-PLAN.md — Add secure batch save/get endpoints for user preferences
-
-### Phase 3: Frontend - Config Persistence & Travel Times
-**Goal**: Users see their configurations auto-save and restore, plus enhanced place information with travel times and map links
-**Depends on**: Phase 2
-**Requirements**: CONF-01, CONF-02, RESL-05, RESL-06
-**Success Criteria** (what must be TRUE):
-  1. User's amenity configuration automatically saves to backend when modified
-  2. User's saved configuration restores automatically when returning to analyze page
-  3. User sees both driving time and walking time for each place in results
-  4. User can click a place to open it directly in Google Maps
+  1. On desktop (>=1024px), the dashboard shows sidebar navigation as it does today with no regression
+  2. On mobile (<768px), the dashboard uses a mobile-friendly navigation pattern (bottom nav, hamburger, or slide-out) instead of the full sidebar
+  3. The navbar displays correctly on mobile with accessible controls that do not overflow or overlap content
+  4. All interactive elements throughout the app meet minimum touch target sizes (44x44px) on mobile
+  5. Typography and spacing scale appropriately across viewports without text overflow or cramped layouts
 **Plans**: TBD
 
 Plans:
-- [ ] 03-01: [TBD during planning]
+- [ ] 01-01: TBD
+- [ ] 01-02: TBD
+- [ ] 01-03: TBD
 
-### Phase 4: Amenity Discovery UX
-**Goal**: Users can quickly configure amenities using presets, browse all 27 amenities by category, and use preset review filters
-**Depends on**: Phase 3
-**Requirements**: DISC-01, DISC-02, DISC-03
+### Phase 2: Auth & Public Pages
+**Goal**: Users on any device can reach the app, understand what it does, and create an account or log in without layout breakage
+**Depends on**: Phase 1 (navbar adaptation)
+**Requirements**: PAGE-01, PAGE-02, PAGE-03
 **Success Criteria** (what must be TRUE):
-  1. User can select from preset bundles (Family, Young Professional, Retiree) to quick-start amenity configuration
-  2. User can browse all 27 amenities grouped by category (Food, Health, Transport, Shopping)
-  3. User sees reviews filter with preset options (Any, 500+, 1000+, 5000+) instead of number input
+  1. Landing page content, images, and CTAs display correctly on mobile (320px-767px) and desktop (1024px+) without horizontal scrolling
+  2. Login form fields, labels, and submit button are usable on mobile without zooming or misalignment
+  3. Register form fields, labels, and submit button are usable on mobile without zooming or misalignment
+  4. Navigation from landing page to login/register and back works on both viewport sizes
 **Plans**: TBD
 
 Plans:
-- [ ] 04-01: [TBD during planning]
+- [ ] 02-01: TBD
+- [ ] 02-02: TBD
 
-### Phase 5: Save Property
-**Goal**: Users can save full analysis snapshots and view them later on a dedicated saved properties page
-**Depends on**: Phase 4
-**Requirements**: SAVE-01, SAVE-02, SAVE-03, SAVE-04, SAVE-05
+### Phase 3: Dashboard & History Pages
+**Goal**: Users on any device can see their dashboard home and browse saved property history without layout issues
+**Depends on**: Phase 1 (responsive shell must be in place)
+**Requirements**: PAGE-04, PAGE-07
 **Success Criteria** (what must be TRUE):
-  1. User sees "Save Property" button on results page after analysis completes
-  2. User can click "Save Property" to persist full analysis snapshot (score, breakdown, all places)
-  3. Backend accepts POST request to save analysis snapshot with full data
-  4. Backend returns list of user's saved properties on GET request
-  5. User can navigate to Saved Properties page and see all saved analyses with scores
+  1. Dashboard home page content displays correctly on mobile and desktop without overflow or content being cut off
+  2. History/saved properties page displays property cards or list items in a usable layout on mobile (stacked/single-column) and desktop (grid/multi-column)
+  3. Users can tap/click into a saved property from the history page on mobile without dead zones or misaligned targets
 **Plans**: TBD
 
 Plans:
-- [ ] 05-01: [TBD during planning]
+- [ ] 03-01: TBD
+- [ ] 03-02: TBD
+
+### Phase 4: Analyze Page & Results Map
+**Goal**: Users can complete the full analysis workflow on mobile -- configure preferences, run analysis, view scored results on the map -- without content being cut off, overlapping, or the map misbehaving
+**Depends on**: Phase 1 (responsive shell), Phase 3 (dashboard navigation context)
+**Requirements**: PAGE-05, PAGE-06, MAP-01, MAP-02, MAP-03
+**Success Criteria** (what must be TRUE):
+  1. Analyze configuration step (LocationPicker, PresetBundles, CategoryBrowser, preference cards) is usable on mobile with proper stacking and no horizontal overflow
+  2. Analyze results step displays the map and results panel/sheet without content overlapping or being cut off on mobile
+  3. Results map is centered on the analyzed property location on mobile (not offset or showing empty space)
+  4. Results map zoom level on mobile shows the property and relevant nearby amenities without being excessively zoomed out
+  5. Map container sizes correctly on mobile -- no overflow causing horizontal scroll, no collapse to zero height
+**Plans**: TBD
+
+Plans:
+- [ ] 04-01: TBD
+- [ ] 04-02: TBD
+- [ ] 04-03: TBD
+
+### Phase 5: User Profile
+**Goal**: Users can view their profile information and take actions (edit, save, etc.) with buttons that actually work
+**Depends on**: Phase 1 (responsive shell for layout)
+**Requirements**: PROF-01, PROF-02
+**Success Criteria** (what must be TRUE):
+  1. User profile page displays the current user's data (name, email, account info) fetched from the backend
+  2. Profile action buttons (edit, save, cancel, etc.) trigger their intended actions and provide user feedback (loading states, success/error messages)
+  3. Profile page layout works on both mobile and desktop viewports
+**Plans**: TBD
+
+Plans:
+- [ ] 05-01: TBD
+- [ ] 05-02: TBD
+
+### Phase 6: User Flows
+**Goal**: Users can navigate the entire application without hitting dead ends, broken redirects, or unprotected routes
+**Depends on**: Phases 1-5 (all pages must be individually working before verifying cross-page flows)
+**Requirements**: FLOW-01, FLOW-02, FLOW-03, FLOW-04, FLOW-05
+**Success Criteria** (what must be TRUE):
+  1. Browser back button returns user to the correct previous page from every page in the app (no redirect loops, no unexpected destinations)
+  2. After successful login, user is redirected to the page they originally tried to access (or dashboard if they navigated directly to login)
+  3. Visiting any dashboard route while unauthenticated redirects to the login page
+  4. Logging out clears the session and redirects to the landing or login page (user cannot access protected routes after logout without re-authenticating)
+  5. Every navigation link in sidebar, navbar, and page content leads to a working destination (no 404s, no dead links)
+**Plans**: TBD
+
+Plans:
+- [ ] 06-01: TBD
+- [ ] 06-02: TBD
+- [ ] 06-03: TBD
+
+### Phase 7: Google OAuth
+**Goal**: Users can sign in with their Google account as an alternative to email/password, with the account properly created or linked in the backend
+**Depends on**: Phase 6 (auth flows must be solid before adding another auth method)
+**Requirements**: OAUTH-01, OAUTH-02
+**Success Criteria** (what must be TRUE):
+  1. A "Sign in with Google" button is visible on the login page (and optionally register page)
+  2. Clicking the Google sign-in button initiates the OAuth flow, user authenticates with Google, and is redirected back into the app fully logged in
+  3. First-time Google OAuth users have an account automatically created in the backend linked to their Google identity
+  4. Returning Google OAuth users are recognized and logged into their existing account without creating duplicates
+**Plans**: TBD
+
+Plans:
+- [ ] 07-01: TBD
+- [ ] 07-02: TBD
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 
-| Phase | Plans Complete | Status | Completed |
-|-------|----------------|--------|-----------|
-| 1. Results Page Quick Wins | 2/2 | Complete | 2026-01-26 |
-| 2. Backend - Config & Google Maps | 0/2 | Not started | - |
-| 3. Frontend - Config Persistence & Travel Times | 0/? | Not started | - |
-| 4. Amenity Discovery UX | 0/? | Not started | - |
-| 5. Save Property | 0/? | Not started | - |
+| Phase | Milestone | Plans Complete | Status | Completed |
+|-------|-----------|----------------|--------|-----------|
+| 1. Responsive Shell | v1.2 | 0/3 | Not started | - |
+| 2. Auth & Public Pages | v1.2 | 0/2 | Not started | - |
+| 3. Dashboard & History Pages | v1.2 | 0/2 | Not started | - |
+| 4. Analyze Page & Results Map | v1.2 | 0/3 | Not started | - |
+| 5. User Profile | v1.2 | 0/2 | Not started | - |
+| 6. User Flows | v1.2 | 0/3 | Not started | - |
+| 7. Google OAuth | v1.2 | 0/2 | Not started | - |
+
+---
+*Roadmap created: 2026-02-05 (v1.2)*
+*Last updated: 2026-02-05*

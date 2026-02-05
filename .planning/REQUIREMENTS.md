@@ -78,34 +78,34 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| RESP-01 | TBD | Pending |
-| RESP-02 | TBD | Pending |
-| RESP-03 | TBD | Pending |
-| PAGE-01 | TBD | Pending |
-| PAGE-02 | TBD | Pending |
-| PAGE-03 | TBD | Pending |
-| PAGE-04 | TBD | Pending |
-| PAGE-05 | TBD | Pending |
-| PAGE-06 | TBD | Pending |
-| PAGE-07 | TBD | Pending |
-| MAP-01 | TBD | Pending |
-| MAP-02 | TBD | Pending |
-| MAP-03 | TBD | Pending |
-| PROF-01 | TBD | Pending |
-| PROF-02 | TBD | Pending |
-| FLOW-01 | TBD | Pending |
-| FLOW-02 | TBD | Pending |
-| FLOW-03 | TBD | Pending |
-| FLOW-04 | TBD | Pending |
-| FLOW-05 | TBD | Pending |
-| OAUTH-01 | TBD | Pending |
-| OAUTH-02 | TBD | Pending |
+| RESP-01 | Phase 1: Responsive Shell | Pending |
+| RESP-02 | Phase 1: Responsive Shell | Pending |
+| RESP-03 | Phase 1: Responsive Shell | Pending |
+| PAGE-01 | Phase 2: Auth & Public Pages | Pending |
+| PAGE-02 | Phase 2: Auth & Public Pages | Pending |
+| PAGE-03 | Phase 2: Auth & Public Pages | Pending |
+| PAGE-04 | Phase 3: Dashboard & History Pages | Pending |
+| PAGE-05 | Phase 4: Analyze Page & Results Map | Pending |
+| PAGE-06 | Phase 4: Analyze Page & Results Map | Pending |
+| PAGE-07 | Phase 3: Dashboard & History Pages | Pending |
+| MAP-01 | Phase 4: Analyze Page & Results Map | Pending |
+| MAP-02 | Phase 4: Analyze Page & Results Map | Pending |
+| MAP-03 | Phase 4: Analyze Page & Results Map | Pending |
+| PROF-01 | Phase 5: User Profile | Pending |
+| PROF-02 | Phase 5: User Profile | Pending |
+| FLOW-01 | Phase 6: User Flows | Pending |
+| FLOW-02 | Phase 6: User Flows | Pending |
+| FLOW-03 | Phase 6: User Flows | Pending |
+| FLOW-04 | Phase 6: User Flows | Pending |
+| FLOW-05 | Phase 6: User Flows | Pending |
+| OAUTH-01 | Phase 7: Google OAuth | Pending |
+| OAUTH-02 | Phase 7: Google OAuth | Pending |
 
 **Coverage:**
 - v1.2 requirements: 22 total
-- Mapped to phases: 0
-- Unmapped: 22
+- Mapped to phases: 22
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-05*
-*Last updated: 2026-02-05 after initial definition*
+*Last updated: 2026-02-05 after roadmap creation*
