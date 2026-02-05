@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+/*
+ * HomeRadar Design System
+ * Extracted from Google Stitch mockups
+ */
+
+@theme inline {
+  /* Primary Colors */
+  --color-primary: #137fec;
+  --color-primary-hover: #1171d4;
+
+  /* Background Colors */
+  --color-background-light: #f6f7f8;
+  --color-background-dark: #101922;
+
+  /* Surface Colors (cards, panels) */
+  --color-surface-light: #ffffff;
+  --color-surface-dark: #1c2a36;
+  --color-card-dark: #16212b;
+
+  /* Border Colors */
+  --color-border-light: #e5e7eb;
+  --color-border-dark: #233648;
+
+  /* Text Colors */
+  --color-text-primary: #111418;
+  --color-text-secondary: #92adc9;
+  --color-text-muted: #5f748a;
+
+  /* Status Colors */
+  --color-success: #22c55e;
+  --color-warning: #eab308;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+
+  /* Fonts */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Noto Sans", sans-serif;
+
+  /* Fluid Typography - scales between mobile and desktop */
+  --font-size-xs: 0.75rem;
+  --font-size-xs--line-height: 1rem;
+  --font-size-sm: clamp(0.8125rem, 0.78rem + 0.16vw, 0.875rem);
+  --font-size-sm--line-height: 1.25rem;
+  --font-size-base: clamp(0.875rem, 0.83rem + 0.22vw, 1rem);
+  --font-size-base--line-height: 1.5rem;
+  --font-size-lg: clamp(1rem, 0.93rem + 0.35vw, 1.125rem);
+  --font-size-lg--line-height: 1.75rem;
+  --font-size-xl: clamp(1.125rem, 1.01rem + 0.57vw, 1.25rem);
+  --font-size-xl--line-height: 1.75rem;
+  --font-size-2xl: clamp(1.25rem, 1.07rem + 0.89vw, 1.5rem);
+  --font-size-2xl--line-height: 2rem;
+  --font-size-3xl: clamp(1.5rem, 1.21rem + 1.43vw, 1.875rem);
+  --font-size-3xl--line-height: 2.25rem;
+  --font-size-4xl: clamp(1.875rem, 1.52rem + 1.79vw, 2.25rem);
+  --font-size-4xl--line-height: 2.5rem;
+  --font-size-5xl: clamp(2.25rem, 1.71rem + 2.68vw, 3rem);
+  --font-size-5xl--line-height: 1;
+  --font-size-6xl: clamp(2.75rem, 2.04rem + 3.57vw, 3.75rem);
+  --font-size-6xl--line-height: 1;
+}
+
+/* Safe viewport height - accounts for mobile browser chrome (iOS Safari address bar) */
+@utility h-dvh {
+  height: 100dvh;
+}
+
+@utility min-h-dvh {
+  min-height: 100dvh;
+}
+
+/* Touch target minimum size - WCAG 2.5.5 compliant (44x44px) */
+@utility touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Dark mode is default for this app */
+:root {
+  color-scheme: dark;
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101922;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #233648;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #137fec;
+}
+
+/* Custom range slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+}
+
+input[type="range"]:focus {
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  cursor: pointer;
+  background: #233648;
+  border-radius: 9999px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: #137fec;
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -6px;
+  box-shadow: 0 0 0 4px rgba(19, 127, 236, 0.2);
+}
+
+input[type="range"]::-moz-range-track {
+  width: 100%;
+  height: 6px;
+  cursor: pointer;
+  background: #233648;
+  border-radius: 9999px;
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border: none;
+  border-radius: 50%;
+  background: #137fec;
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(19, 127, 236, 0.2);
+}
+
+/* Radar sweep animation for loading screen */
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 2s linear infinite;
+}
+
+/* Map grid pattern */
+.map-pattern {
+  background-color: #0f172a;
+  background-image:
+    linear-gradient(#1e293b 2px, transparent 2px),
+    linear-gradient(90deg, #1e293b 2px, transparent 2px);
+  background-size: 100px 100px;
+}
+
+/* Hide scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Base body styles */
+body {
+  background-color: #101922;
+  color: #ffffff;
+  font-family: "Space Grotesk", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
