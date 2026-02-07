@@ -62,7 +62,7 @@ Plans:
 - [x] **Phase 2: Auth & Public Pages** - Landing, login, and register pages work on mobile and desktop
 - [x] **Phase 3: Dashboard & History Pages** - Dashboard home and saved properties pages work on mobile and desktop
 - [x] **Phase 4: Analyze Page & Results Map** - Full analyze workflow and map behavior correct on mobile and desktop
-- [ ] **Phase 5: User Profile** - Profile page displays data and buttons trigger intended actions
+- [x] **Phase 5: User Profile** - Profile page displays data and buttons trigger intended actions
 - [ ] **Phase 6: User Flows** - Navigation, redirects, and auth guards work correctly across the app
 - [ ] **Phase 7: Google OAuth** - Users can sign in with Google as alternative to email/password
 
@@ -141,8 +141,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 05-01-PLAN.md — Backend /api/users/me endpoints + frontend API client + Zod validation schema
-- [ ] 05-02-PLAN.md — Profile page UI with read-only view, edit form, and sidebar navigation
+- [x] 05-01-PLAN.md — Backend /api/users/me endpoints + frontend API client + Zod validation schema
+- [x] 05-02-PLAN.md — Profile page UI with read-only view, edit form, and sidebar navigation
 
 ### Phase 6: User Flows
 **Goal**: Users can navigate the entire application without hitting dead ends, broken redirects, or unprotected routes
@@ -187,7 +187,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 2. Auth & Public Pages | v1.2 | 2/2 | Complete | 2026-02-07 |
 | 3. Dashboard & History Pages | v1.2 | 2/2 | Complete | 2026-02-07 |
 | 4. Analyze Page & Results Map | v1.2 | 2/2 | Complete | 2026-02-07 |
-| 5. User Profile | v1.2 | 0/2 | Not started | - |
+| 5. User Profile | v1.2 | 2/2 | Complete | 2026-02-07 |
 | 6. User Flows | v1.2 | 0/3 | Not started | - |
 | 7. Google OAuth | v1.2 | 0/2 | Not started | - |
 

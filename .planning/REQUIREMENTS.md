@@ -31,8 +31,8 @@ Requirements for Responsive Design & Polish milestone.
 
 ### User Profile
 
-- [ ] **PROF-01**: User profile buttons trigger their intended actions (edit, save, etc.)
-- [ ] **PROF-02**: User profile displays current user data from backend
+- [x] **PROF-01**: User profile buttons trigger their intended actions (edit, save, etc.)
+- [x] **PROF-02**: User profile displays current user data from backend
 
 ### User Flows
 
@@ -91,8 +91,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MAP-01 | Phase 4: Analyze Page & Results Map | Complete |
 | MAP-02 | Phase 4: Analyze Page & Results Map | Complete |
 | MAP-03 | Phase 4: Analyze Page & Results Map | Complete |
-| PROF-01 | Phase 5: User Profile | Pending |
-| PROF-02 | Phase 5: User Profile | Pending |
+| PROF-01 | Phase 5: User Profile | Complete |
+| PROF-02 | Phase 5: User Profile | Complete |
 | FLOW-01 | Phase 6: User Flows | Pending |
 | FLOW-02 | Phase 6: User Flows | Pending |
 | FLOW-03 | Phase 6: User Flows | Pending |
@@ -108,4 +108,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-05*
-*Last updated: 2026-02-07 after Phase 4 completion*
+*Last updated: 2026-02-07 after Phase 5 completion*

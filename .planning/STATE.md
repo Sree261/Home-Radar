@@ -5,7 +5,7 @@
 See: .planning/PROJECT.md (updated 2026-02-05)
 
 **Core value:** Users can quickly understand how well a location fits their lifestyle based on the amenities that matter to them.
-**Current focus:** v1.2 Phase 4 - Analyze Page & Results Map (Complete) — ready for Phase 5
+**Current focus:** v1.2 Phase 5 - User Profile (Complete) — ready for Phase 6
 
 ## Current Position
 
@@ -127,4 +127,4 @@ None yet.
 Last session: 2026-02-07T17:10:50Z
 Stopped at: Completed 05-02-PLAN.md (Phase 5 complete)
 Resume file: None
-Next: Phase 6 (Amenity Bundle Presets) - see .planning/phases/06-amenity-presets/
+Next: Phase 6 (User Flows)
