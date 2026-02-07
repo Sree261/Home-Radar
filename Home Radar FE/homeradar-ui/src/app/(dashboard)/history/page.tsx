@@ -210,7 +210,7 @@ export default function HistoryPage() {
             </div>
 
             {/* Property Cards Grid */}
-            <div className="flex-1 overflow-y-auto p-6">
+            <div className="flex-1 overflow-y-auto p-4 md:p-6">
                 {isLoading ? (
                     <div className="flex justify-center py-20">
                         <span className="material-symbols-outlined text-4xl text-[#137fec] animate-spin">progress_activity</span>
@@ -231,10 +231,10 @@ export default function HistoryPage() {
                                 {/* Delete Button - Absolute Top Right */}
                                 <button
                                     onClick={(e) => handleDelete(e, property.id)}
-                                    className="absolute top-2 right-2 z-20 p-1.5 rounded-full bg-black/50 text-white opacity-0 group-hover:opacity-100 hover:bg-red-500/80 transition-all"
+                                    className="absolute top-2 right-2 z-20 p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-black/50 text-white opacity-100 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-red-500/80 transition-all"
                                     title="Delete property"
                                 >
-                                    <span className="material-symbols-outlined text-sm">delete</span>
+                                    <span className="material-symbols-outlined text-base">delete</span>
                                 </button>
 
                                 {/* Image */}
@@ -279,22 +279,8 @@ export default function HistoryPage() {
                                         )}
                                     </div>
                                     <Link
-                                        href={`/analyze?id=${property.id}`} // Note: Analyze page needs to support loading from ID, but for now we'll just link to analyze page. 
-                                        // Wait, Phase 5 didn't explicitly include "Load from ID" in analyze page, but "Update History Page" said "Update View Analysis link to navigate to saved property detail or restore to analyze page".
-                                        // Since we don't have a detail page yet, let's keep it as is, but maybe pass data via state or query param later. 
-                                        // For now let's just make it a non-functional link or link to analyze with params if supported.
-                                        // Actually, I should probably link to `/analyze` and modify it to load, but that might be out of scope for this step. 
-                                        // Let's just link to `/analyze` for now and maybe the user will manually re-enter. 
-                                        // BETTER: Link to a future detail page or just keep it simple.
-                                        // The requirement said: "Update View Analysis link to navigate to saved property detail or restore to analyze page".
-                                        // Since I haven't implemented "restore" in analyze page, I'll just link to nothing or simple alert for now?
-                                        // No, let's link to `/analyze?savedId={id}`. I won't implement the loading logic in analyze page yet as it wasn't in the plan explicitly (Wait, Task 10 says "Update View Analysis link to navigate to saved property detail or restore to analyze page", implies I should do it).
-                                        // But Task 9 was just "Integrate Save Button".
-                                        // Let's stick to simple implementation.
-                                        className="w-full h-10 rounded-lg bg-[#137fec] hover:bg-[#1171d4] text-white font-medium flex items-center justify-center gap-2 transition-colors text-sm"
-                                        onClick={(e) => {
-                                            // Optional: could implement client-side restore here if needed
-                                        }}
+                                        href={`/analyze?id=${property.id}`}
+                                        className="w-full h-10 min-h-[44px] rounded-lg bg-[#137fec] hover:bg-[#1171d4] text-white font-medium flex items-center justify-center gap-2 transition-colors text-sm"
                                     >
                                         View Analysis
                                         <span className="material-symbols-outlined text-sm">arrow_forward</span>
@@ -306,7 +292,7 @@ export default function HistoryPage() {
                         {/* Add New Property Card */}
                         <Link
                             href="/analyze"
-                            className="bg-[#1c2a36]/50 rounded-xl border-2 border-dashed border-[#233648] hover:border-[#137fec]/50 transition-colors flex flex-col items-center justify-center p-8 min-h-[320px] group"
+                            className="bg-[#1c2a36]/50 rounded-xl border-2 border-dashed border-[#233648] hover:border-[#137fec]/50 transition-colors flex flex-col items-center justify-center p-6 md:p-8 min-h-[200px] sm:min-h-[320px] group"
                         >
                             <div className="w-16 h-16 rounded-full bg-[#233648] group-hover:bg-[#137fec]/20 flex items-center justify-center mb-4 transition-colors">
                                 <span className="material-symbols-outlined text-[#92adc9] group-hover:text-[#137fec] text-3xl transition-colors">
