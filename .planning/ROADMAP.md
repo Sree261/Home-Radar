@@ -108,11 +108,11 @@ Plans:
   1. Dashboard home page content displays correctly on mobile and desktop without overflow or content being cut off
   2. History/saved properties page displays property cards or list items in a usable layout on mobile (stacked/single-column) and desktop (grid/multi-column)
   3. Users can tap/click into a saved property from the history page on mobile without dead zones or misaligned targets
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
+- [ ] 03-01-PLAN.md — History page header and search/filter bar responsive + dashboard home page verification
+- [ ] 03-02-PLAN.md — History page property cards, touch-accessible delete, and enhanced empty state
 
 ### Phase 4: Analyze Page & Results Map
 **Goal**: Users can complete the full analysis workflow on mobile -- configure preferences, run analysis, view scored results on the map -- without content being cut off, overlapping, or the map misbehaving
@@ -186,7 +186,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 |-------|-----------|----------------|--------|-----------|
 | 1. Responsive Shell | v1.2 | 3/3 | Complete | 2026-02-05 |
 | 2. Auth & Public Pages | v1.2 | 2/2 | Complete | 2026-02-07 |
-| 3. Dashboard & History Pages | v1.2 | 0/2 | Not started | - |
+| 3. Dashboard & History Pages | v1.2 | 0/2 | Planned | - |
 | 4. Analyze Page & Results Map | v1.2 | 0/3 | Not started | - |
 | 5. User Profile | v1.2 | 0/2 | Not started | - |
 | 6. User Flows | v1.2 | 0/3 | Not started | - |
