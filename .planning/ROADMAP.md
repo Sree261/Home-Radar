@@ -200,10 +200,10 @@ Plans:
   1. Map zoom (+/-) buttons do not overlap the search bar at iPhone SE viewport (320px)
   2. When a user selects a preset, the view auto-scrolls to the Active Amenities section
   3. Search and Browse buttons remain visible (sticky) when scrolling through amenity selection, preventing the need to scroll back up
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 09-01: TBD
+- [ ] 09-01-PLAN.md — Zoom button repositioning, sticky discovery tabs, preset auto-scroll
 
 ### Phase 10: Analysis Results Page Responsive & Map Focus
 **Goal**: Ensure the analysis results page is fully responsive with correct map placement, and the map automatically zooms/centers on the user's analyzed property location
