@@ -138,11 +138,11 @@ Plans:
   1. User profile page displays the current user's data (name, email, account info) fetched from the backend
   2. Profile action buttons (edit, save, cancel, etc.) trigger their intended actions and provide user feedback (loading states, success/error messages)
   3. Profile page layout works on both mobile and desktop viewports
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 05-01: TBD
-- [ ] 05-02: TBD
+- [ ] 05-01-PLAN.md — Backend /api/users/me endpoints + frontend API client + Zod validation schema
+- [ ] 05-02-PLAN.md — Profile page UI with read-only view, edit form, and sidebar navigation
 
 ### Phase 6: User Flows
 **Goal**: Users can navigate the entire application without hitting dead ends, broken redirects, or unprotected routes
