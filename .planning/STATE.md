@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 
 ## Current Position
 
-Phase: 4 of 7 (Analyze Page & Results Map)
-Plan: 2 of 2 in current phase
-Status: Phase complete
-Last activity: 2026-02-07 - Completed 04-02-PLAN.md
+Phase: 5 of 7 (User Profile)
+Plan: 1 of 2 in current phase
+Status: In progress
+Last activity: 2026-02-07 - Completed 05-01-PLAN.md
 
-Progress: [██████░░░░] 56% (9/16 plans complete across milestone)
+Progress: [███████░░░] 63% (10/16 plans complete across milestone)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 9 (v1.2)
-- Average duration: 7.2 min
-- Total execution time: 1.1 hours
+- Total plans completed: 10 (v1.2)
+- Average duration: 6.7 min
+- Total execution time: 1.2 hours
 
 **By Phase:**
 
@@ -31,10 +31,11 @@ Progress: [██████░░░░] 56% (9/16 plans complete across miles
 | 02-auth-public-pages | 2/2 | 10 min | 5 min |
 | 03-dashboard-history-pages | 2/2 | 15 min | 7.5 min |
 | 04-analyze-page-results-map | 2/2 | 11 min | 5.5 min |
+| 05-user-profile | 1/2 | 3 min | 3 min |
 
 **Recent Trend:**
-- Last plan: 04-02 (5 min)
-- Trend: Faster execution with established patterns
+- Last plan: 05-01 (3 min)
+- Trend: Backend/API plans execute faster than UI plans
 
 *Updated after each plan completion*
 
@@ -99,6 +100,13 @@ Recent decisions affecting current work:
 - Hide desktop nav on mobile with hidden sm:flex pattern
 - Responsive button text (e.g., "Back" on mobile, "Back to Search" on desktop)
 
+**From 05-01:**
+- Email is read-only in user profile (no email verification flow exists)
+- UserProfileResponse DTO structurally excludes password - no serialization path can expose it
+- Only name field is editable in profile update
+- Use @AuthenticationPrincipal pattern for JWT-authenticated endpoints
+- Frontend validation rules mirror backend constraints
+
 ### Pending Todos
 
 None yet.
@@ -109,7 +117,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-07T11:54:34Z
-Stopped at: Completed 04-02-PLAN.md (Phase 4 complete)
+Last session: 2026-02-07T16:59:21Z
+Stopped at: Completed 05-01-PLAN.md
 Resume file: None
-Next: Phase 5 (User Profile)
+Next: 05-02 (Profile UI)
