@@ -37,6 +37,8 @@ Requirements for Responsive Design & Polish milestone.
 - [x] **MAP-01**: Results map is properly centered on the analyzed property location on mobile
 - [x] **MAP-02**: Results map zoom level is appropriate for mobile viewport (shows relevant amenities without being too zoomed out)
 - [x] **MAP-03**: Map container sizes correctly on mobile without overflow or collapse
+- [ ] **MAP-04**: Analysis results page map is correctly positioned without layout issues on all viewports
+- [ ] **MAP-05**: Map automatically zooms to and centers on user's analyzed property location on results load
 
 ### User Profile
 
@@ -115,13 +117,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RESP-07 | Phase 9: Analyze Page Responsive & UX Polish | Pending |
 | UX-01 | Phase 9: Analyze Page Responsive & UX Polish | Pending |
 | UX-02 | Phase 9: Analyze Page Responsive & UX Polish | Pending |
+| MAP-04 | Phase 10: Analysis Results Page Responsive & Map Focus | Pending |
+| MAP-05 | Phase 10: Analysis Results Page Responsive & Map Focus | Pending |
 
 **Coverage:**
-- v1.2 requirements: 28 total
-- Mapped to phases: 28
+- v1.2 requirements: 30 total
+- Mapped to phases: 30
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-05*
-*Last updated: 2026-02-08 after Phase 9 added*
+*Last updated: 2026-02-08 after Phase 10 added*
 
