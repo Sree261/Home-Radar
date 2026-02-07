@@ -214,10 +214,10 @@ Plans:
   2. Map automatically zooms to and centers on the user's analyzed property location when results load
   3. Map placement remains stable when filtering amenities or interacting with the results panel
   4. No horizontal scrolling or content overflow on the analysis results page at any viewport width
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 10-01: TBD
+- [ ] 10-01-PLAN.md — ResultsMap auto-fit-bounds and results page responsive layout fixes
 
 ## Progress
 
