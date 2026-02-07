@@ -66,6 +66,7 @@ Plans:
 - [x] **Phase 6: User Flows** - Navigation, redirects, and auth guards work correctly across the app
 - [ ] **Phase 7: Google OAuth** - Users can sign in with Google as alternative to email/password
 - [ ] **Phase 8: UI Polish & Hamburger Refinements** - Hamburger icon position, menu cleanup, and landing navbar spacing
+- [ ] **Phase 9: Analyze Page Responsive & UX Polish** - Map zoom button overlap fix, amenity selection auto-scroll, sticky search/browse buttons
 
 ## Phase Details
 
@@ -190,10 +191,23 @@ Plans:
 Plans:
 - [ ] 08-01: TBD
 
+### Phase 9: Analyze Page Responsive & UX Polish
+**Goal**: Fix responsive issues on the analyze page at iPhone SE viewport and improve UX for amenity selection flow
+**Depends on**: Phase 8 (UI Polish & Hamburger Refinements)
+**Requirements**: RESP-07, UX-01, UX-02
+**Success Criteria** (what must be TRUE):
+  1. Map zoom (+/-) buttons do not overlap the search bar at iPhone SE viewport (320px)
+  2. When a user selects a preset, the view auto-scrolls to the Active Amenities section
+  3. Search and Browse buttons remain visible (sticky) when scrolling through amenity selection, preventing the need to scroll back up
+**Plans**: TBD
+
+Plans:
+- [ ] 09-01: TBD
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 
 > [!NOTE]
 > Phase 8 executes before Phase 7 (Google OAuth) as it addresses UI polish items.
@@ -207,6 +221,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
 | 5. User Profile | v1.2 | 2/2 | Complete | 2026-02-07 |
 | 6. User Flows | v1.2 | 8/8 | Complete | 2026-02-08 |
 | 8. UI Polish & Hamburger Refinements | v1.2 | 0/1 | Not started | - |
+| 9. Analyze Page Responsive & UX Polish | v1.2 | 0/1 | Not started | - |
 | 7. Google OAuth | v1.2 | 0/2 | Not started | - |
 
 ---

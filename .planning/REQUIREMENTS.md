@@ -15,6 +15,12 @@ Requirements for Responsive Design & Polish milestone.
 - [ ] **RESP-04**: Hamburger icon positioned on left side on all dashboard pages (except landing page)
 - [ ] **RESP-05**: Analyze page hamburger menu excludes "Analyze Location" button
 - [ ] **RESP-06**: Landing page navbar text/button spacing correct at 320px viewport (iPhone SE)
+- [ ] **RESP-07**: Map zoom (+/-) buttons do not overlap search bar at iPhone SE viewport (320px)
+
+### Amenity Selection UX
+
+- [ ] **UX-01**: Auto-scroll to Active Amenities section when a preset is selected
+- [ ] **UX-02**: Search and Browse buttons remain sticky/visible when scrolling through amenity selection area
 
 ### Page Responsiveness
 
@@ -106,12 +112,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RESP-06 | Phase 8: UI Polish & Hamburger Refinements | Pending |
 | OAUTH-01 | Phase 7: Google OAuth | Pending |
 | OAUTH-02 | Phase 7: Google OAuth | Pending |
+| RESP-07 | Phase 9: Analyze Page Responsive & UX Polish | Pending |
+| UX-01 | Phase 9: Analyze Page Responsive & UX Polish | Pending |
+| UX-02 | Phase 9: Analyze Page Responsive & UX Polish | Pending |
 
 **Coverage:**
-- v1.2 requirements: 25 total
-- Mapped to phases: 25
+- v1.2 requirements: 28 total
+- Mapped to phases: 28
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-05*
-*Last updated: 2026-02-07 after Phase 5 completion*
+*Last updated: 2026-02-08 after Phase 9 added*
+
