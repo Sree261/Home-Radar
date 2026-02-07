@@ -313,20 +313,20 @@ export default function AnalyzePage() {
               : "Review your location analysis below."}
           </p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-2 sm:gap-3">
           {viewMode === "results" && (
             <>
               <button
                 onClick={handleBackToSelect}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#233648] hover:bg-[#233648] text-sm font-medium transition-colors"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#233648] hover:bg-[#233648] text-sm font-medium transition-colors min-h-[44px]"
               >
                 <span className="material-symbols-outlined text-[20px]">arrow_back</span>
-                Back to Search
+                Back<span className="hidden sm:inline"> to Search</span>
               </button>
               {isSaved ? (
                 <a
                   href="/history"
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-green-500/20 border border-green-500/30 text-green-400 text-sm font-medium transition-colors hover:bg-green-500/30"
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-green-500/20 border border-green-500/30 text-green-400 text-sm font-medium transition-colors hover:bg-green-500/30 min-h-[44px]"
                 >
                   <span className="material-symbols-outlined text-[20px] fill-1">check_circle</span>
                   View Saved
@@ -335,7 +335,7 @@ export default function AnalyzePage() {
                 <button
                   onClick={handleSaveProperty}
                   disabled={isSavingProperty}
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#233648] hover:bg-[#233648] text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#233648] hover:bg-[#233648] text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]"
                 >
                   {isSavingProperty ? (
                     <>

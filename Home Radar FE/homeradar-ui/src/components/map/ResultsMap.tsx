@@ -1,22 +1,22 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import {
-  Map,
+  Map as GoogleMap,
   AdvancedMarker,
   InfoWindow,
-  useMap,
 } from "@vis.gl/react-google-maps";
 import type {
   PropertyAnalysisResponse,
   AmenityResult,
-  ScoreBreakdown,
 } from "@/types";
 import { getAmenityStyle } from "@/lib/amenityConfig";
 
 interface ResultsMapProps {
   result: PropertyAnalysisResponse;
   className?: string;
+  visibleCategories: Set<string>;
+  onToggleCategory?: (category: string) => void;
 }
 
 // Wrapper to match expected return shape for markers
@@ -34,65 +34,48 @@ function getCategoryStyle(category: string) {
  * - InfoWindow popups with amenity details
  * - Interactive legend with category filters
  */
-export function ResultsMap({ result, className = "" }: ResultsMapProps) {
-  const [selectedAmenity, setSelectedAmenity] = useState<AmenityResult | null>(
+export function ResultsMap({ result, className = "", visibleCategories }: ResultsMapProps) {
+  const [selectedAmenities, setSelectedAmenities] = useState<AmenityResult[] | null>(
     null
   );
-  const [showLegend, setShowLegend] = useState(true);
-  const [activeCategories, setActiveCategories] = useState<Set<string>>(new Set());
 
-  // Get unique categories with counts
-  const categoriesWithCounts = useMemo(() => {
-    return Object.entries(result.amenitiesByCategory).map(([category, amenities]) => ({
-      category,
-      count: amenities.length,
-      style: getCategoryStyle(category),
-    }));
-  }, [result.amenitiesByCategory]);
+  // Map camera state (controlled)
+  const [cameraProps, setCameraProps] = useState({
+    center: { lat: result.coordinates.lat, lng: result.coordinates.lon },
+    zoom: 14
+  });
 
-  // Toggle category filter
-  const toggleCategory = (category: string) => {
-    setActiveCategories(prev => {
-      const next = new Set(prev);
-      if (next.has(category)) {
-        next.delete(category);
-      } else {
-        next.add(category);
-      }
-      return next;
+  // Update center if result property changes
+  useEffect(() => {
+    // eslint-disable-next-line
+    setCameraProps({
+      center: { lat: result.coordinates.lat, lng: result.coordinates.lon },
+      zoom: 14
     });
-  };
+  }, [result.coordinates.lat, result.coordinates.lon]);
 
-  // Flatten and filter amenities based on active categories
-  const filteredAmenities = useMemo(() => {
-    const amenities: AmenityResult[] = [];
+  // Group and filter amenities based on active categories
+  const groupedAmenities = useMemo(() => {
+    const map = new Map<string, AmenityResult[]>();
     Object.entries(result.amenitiesByCategory).forEach(([category, categoryAmenities]) => {
       // If no filters active, show all; otherwise only show active categories
-      if (activeCategories.size === 0 || activeCategories.has(category)) {
-        amenities.push(...categoryAmenities);
+      if (visibleCategories.size === 0 || visibleCategories.has(category)) {
+        categoryAmenities.forEach(amenity => {
+          const existing = map.get(amenity.placeId) || [];
+          map.set(amenity.placeId, [...existing, amenity]);
+        });
       }
     });
-    return amenities;
-  }, [result.amenitiesByCategory, activeCategories]);
-
-  // Get unique categories for reference
-  const categories = useMemo(() => {
-    return Object.keys(result.amenitiesByCategory);
-  }, [result.amenitiesByCategory]);
-
-  // Calculate map bounds to fit all markers
-  const mapCenter = {
-    lat: result.coordinates.lat,
-    lng: result.coordinates.lon,
-  };
+    return map;
+  }, [result.amenitiesByCategory, visibleCategories]);
 
   return (
     <div className={`relative ${className}`}>
       {/* Map */}
-      <div className="w-full h-[500px] rounded-xl overflow-hidden border border-[#233648]">
-        <Map
-          defaultCenter={mapCenter}
-          defaultZoom={14}
+      <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden border border-[#233648]">
+        <GoogleMap
+          {...cameraProps}
+          onCameraChanged={(ev) => setCameraProps(ev.detail)}
           mapId="homeradar-results-map"
           gestureHandling="greedy"
           disableDefaultUI={false}
@@ -103,7 +86,7 @@ export function ResultsMap({ result, className = "" }: ResultsMapProps) {
           styles={mapStyles}
         >
           {/* Property marker */}
-          <AdvancedMarker position={mapCenter}>
+          <AdvancedMarker position={{ lat: result.coordinates.lat, lng: result.coordinates.lon }}>
             <div className="relative">
               <div className="absolute -top-14 left-1/2 -translate-x-1/2 bg-[#d946ef] text-white px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap shadow-lg z-10">
                 Your Property
@@ -118,46 +101,37 @@ export function ResultsMap({ result, className = "" }: ResultsMapProps) {
           </AdvancedMarker>
 
           {/* Amenity markers */}
-          {filteredAmenities.map((amenity: AmenityResult) => (
+          {Array.from(groupedAmenities.entries()).map(([placeId, amenities]) => (
             <AmenityMarker
-              key={amenity.placeId}
-              amenity={amenity}
-              onClick={() => setSelectedAmenity(amenity)}
-              isSelected={selectedAmenity?.placeId === amenity.placeId}
+              key={placeId}
+              amenities={amenities}
+              onClick={() => setSelectedAmenities(amenities)}
+              isSelected={selectedAmenities?.[0].placeId === placeId}
             />
           ))}
 
           {/* InfoWindow for selected amenity */}
-          {selectedAmenity && (
+          {selectedAmenities && selectedAmenities.length > 0 && (
             <InfoWindow
               position={{
-                lat: selectedAmenity.coordinates.lat,
-                lng: selectedAmenity.coordinates.lon,
+                lat: selectedAmenities[0].coordinates.lat,
+                lng: selectedAmenities[0].coordinates.lon,
               }}
-              onCloseClick={() => setSelectedAmenity(null)}
+              onCloseClick={() => setSelectedAmenities(null)}
             >
               <AmenityInfoContent
-                amenity={selectedAmenity}
-                scoreBreakdown={result.scoreBreakdown.find(
-                  (s) => s.category === selectedAmenity.category
-                )}
+                amenities={selectedAmenities}
               />
             </InfoWindow>
           )}
-
-          {/* Fit bounds to all markers */}
-          <MapBoundsHandler
-            propertyLocation={mapCenter}
-            amenities={filteredAmenities}
-          />
-        </Map>
+        </GoogleMap>
       </div>
 
       {/* Score overlay */}
-      <div className="absolute top-4 left-4 bg-[#111a22]/95 backdrop-blur-sm rounded-xl border border-[#233648] p-4 shadow-xl">
+      <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-[#111a22]/95 backdrop-blur-sm rounded-xl border border-[#233648] p-3 sm:p-4 shadow-xl max-w-[200px] sm:max-w-none">
         <div className="flex items-center gap-3">
           <div
-            className={`w-14 h-14 rounded-full flex items-center justify-center text-xl font-bold ${result.overallScore >= 70
+            className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-lg sm:text-xl font-bold ${result.overallScore >= 70
               ? "bg-green-500/20 text-green-400"
               : result.overallScore >= 50
                 ? "bg-yellow-500/20 text-yellow-400"
@@ -167,7 +141,7 @@ export function ResultsMap({ result, className = "" }: ResultsMapProps) {
             {Math.round(result.overallScore)}
           </div>
           <div>
-            <p className="text-white font-semibold">Overall Score</p>
+            <p className="text-white font-semibold text-sm sm:text-base">Overall Score</p>
             <p className="text-[#92adc9] text-sm">
               {result.totalAmenitiesFound} amenities found
             </p>
@@ -182,93 +156,6 @@ export function ResultsMap({ result, className = "" }: ResultsMapProps) {
           </div>
         )}
       </div>
-
-      {/* Legend toggle button */}
-      <button
-        onClick={() => setShowLegend(!showLegend)}
-        className="absolute top-4 right-4 bg-[#111a22]/95 backdrop-blur-sm rounded-lg border border-[#233648] p-2 shadow-xl hover:bg-[#1a2633] transition-colors"
-      >
-        <span className="material-symbols-outlined text-white">
-          {showLegend ? "visibility_off" : "visibility"}
-        </span>
-      </button>
-
-      {/* Interactive Legend - Horizontal at bottom */}
-      {showLegend && (
-        <div className="absolute bottom-4 left-4 right-4 flex justify-center pointer-events-none">
-          <div className="pointer-events-auto bg-[#111a22]/95 backdrop-blur-sm rounded-xl border border-[#233648] px-4 py-3 shadow-xl max-w-[90%]">
-            <div className="flex items-center justify-between gap-4 mb-2">
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[#137fec] text-sm">filter_alt</span>
-                <p className="text-white font-semibold text-xs uppercase tracking-wider">Filter Amenities</p>
-              </div>
-              {activeCategories.size > 0 && (
-                <button
-                  onClick={() => setActiveCategories(new Set())}
-                  className="text-[10px] text-[#137fec] hover:underline flex items-center gap-1"
-                >
-                  <span className="material-symbols-outlined text-xs">close</span>
-                  Clear All
-                </button>
-              )}
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              {/* Property marker - always visible */}
-              <div className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-[#d946ef]/20 border border-[#d946ef]/30">
-                <div className="w-4 h-4 bg-[#d946ef] rounded-full flex items-center justify-center">
-                  <span className="material-symbols-outlined text-white text-[10px]">
-                    home
-                  </span>
-                </div>
-                <span className="text-[#d946ef] text-xs font-medium">Target</span>
-              </div>
-
-              <div className="w-px h-5 bg-[#233648] mx-1" />
-
-              {/* Category filter pills */}
-              {categoriesWithCounts.map(({ category, count, style }) => {
-                const isActive = activeCategories.has(category);
-                return (
-                  <button
-                    key={category}
-                    onClick={() => toggleCategory(category)}
-                    className={`flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium transition-all ${isActive
-                      ? "ring-2 ring-white/50 scale-105"
-                      : activeCategories.size > 0
-                        ? "opacity-40 hover:opacity-100"
-                        : "hover:scale-105"
-                      }`}
-                    style={{
-                      backgroundColor: `${style.bg}20`,
-                      borderColor: `${style.bg}50`,
-                      borderWidth: "1px",
-                      borderStyle: "solid",
-                    }}
-                  >
-                    <div
-                      className="w-4 h-4 rounded-full flex items-center justify-center"
-                      style={{ backgroundColor: style.bg }}
-                    >
-                      <span className="material-symbols-outlined text-white text-[10px]">
-                        {style.icon}
-                      </span>
-                    </div>
-                    <span style={{ color: style.bg }} className="capitalize">
-                      {category.replace(/_/g, " ")}
-                    </span>
-                    <span
-                      className="ml-0.5 px-1.5 py-0.5 rounded-full text-[10px]"
-                      style={{ backgroundColor: `${style.bg}30`, color: style.bg }}
-                    >
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -277,25 +164,30 @@ export function ResultsMap({ result, className = "" }: ResultsMapProps) {
  * Individual amenity marker component
  */
 interface AmenityMarkerProps {
-  amenity: AmenityResult;
+  amenities: AmenityResult[];
   onClick: () => void;
   isSelected: boolean;
 }
 
-function AmenityMarker({ amenity, onClick, isSelected }: AmenityMarkerProps) {
-  const style = getCategoryStyle(amenity.category);
+function AmenityMarker({ amenities, onClick, isSelected }: AmenityMarkerProps) {
+  // Use the first amenity for visual style (icon/color)
+  const mainAmenity = amenities[0];
+  const style = getCategoryStyle(mainAmenity.category);
+
+  // Check if any of the amenities at this location are the closest in their category
+  const isAnyClosest = amenities.some(a => a.isClosest);
 
   return (
     <AdvancedMarker
       position={{
-        lat: amenity.coordinates.lat,
-        lng: amenity.coordinates.lon,
+        lat: mainAmenity.coordinates.lat,
+        lng: mainAmenity.coordinates.lon,
       }}
       onClick={onClick}
     >
       <div
         className={`w-8 h-8 rounded-full flex items-center justify-center shadow-lg cursor-pointer transition-transform ${isSelected ? "scale-125 ring-2 ring-white" : "hover:scale-110"
-          } ${amenity.isClosest ? "ring-2 ring-yellow-400" : ""}`}
+          } ${isAnyClosest ? "ring-2 ring-yellow-400" : ""}`}
         style={{ backgroundColor: style.bg }}
       >
         <span
@@ -304,6 +196,11 @@ function AmenityMarker({ amenity, onClick, isSelected }: AmenityMarkerProps) {
         >
           {style.icon}
         </span>
+        {amenities.length > 1 && (
+          <div className="absolute -top-1 -right-1 w-4 h-4 bg-white rounded-full flex items-center justify-center text-[10px] font-bold text-gray-800 border box-content border-gray-300">
+            {amenities.length}
+          </div>
+        )}
       </div>
     </AdvancedMarker>
   );
@@ -313,37 +210,43 @@ function AmenityMarker({ amenity, onClick, isSelected }: AmenityMarkerProps) {
  * InfoWindow content for amenity details
  */
 interface AmenityInfoContentProps {
-  amenity: AmenityResult;
-  scoreBreakdown?: ScoreBreakdown;
+  amenities: AmenityResult[];
 }
 
-function AmenityInfoContent({ amenity, scoreBreakdown }: AmenityInfoContentProps) {
+function AmenityInfoContent({ amenities }: AmenityInfoContentProps) {
+  const mainAmenity = amenities[0];
+
   return (
-    <div className="p-1 min-w-[200px] max-w-[280px]">
-      <h3 className="font-semibold text-gray-900 text-sm mb-1">{amenity.name}</h3>
-      <p className="text-gray-500 text-xs capitalize mb-2">
-        {amenity.category.replace(/_/g, " ")}
-      </p>
+    <div className="p-1 min-w-[180px] max-w-[260px] sm:min-w-[200px] sm:max-w-[280px] max-h-[300px] overflow-y-auto">
+      <h3 className="font-semibold text-gray-900 text-sm mb-1">{mainAmenity.name}</h3>
+
+      <div className="flex flex-wrap gap-1 mb-2">
+        {amenities.map(a => (
+          <span key={a.category} className="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 capitalize">
+            {a.category.replace(/_/g, " ")}
+          </span>
+        ))}
+      </div>
 
       <div className="space-y-1 text-xs">
         {/* Distance */}
         <div className="flex items-center gap-2 text-gray-700">
           <span className="material-symbols-outlined text-sm">straighten</span>
-          <span>{(amenity.distance / 1000).toFixed(2)} km away</span>
+          <span>{(mainAmenity.distance / 1000).toFixed(2)} km away</span>
         </div>
 
         {/* Rating */}
-        {amenity.rating && (
+        {mainAmenity.rating && (
           <div className="flex items-center gap-2 text-gray-700">
             <span className="material-symbols-outlined text-sm text-yellow-500">
               star
             </span>
             <span>
-              {amenity.rating.toFixed(1)}
-              {amenity.reviewCount && (
+              {mainAmenity.rating.toFixed(1)}
+              {mainAmenity.reviewCount && (
                 <span className="text-gray-500">
                   {" "}
-                  ({amenity.reviewCount} reviews)
+                  ({mainAmenity.reviewCount} reviews)
                 </span>
               )}
             </span>
@@ -351,50 +254,55 @@ function AmenityInfoContent({ amenity, scoreBreakdown }: AmenityInfoContentProps
         )}
 
         {/* Walking time */}
-        {amenity.walkingTime && (
+        {mainAmenity.walkingTime && (
           <div className="flex items-center gap-2 text-gray-700">
             <span className="material-symbols-outlined text-sm">
               directions_walk
             </span>
-            <span>{amenity.walkingTime.durationText}</span>
+            <span>{mainAmenity.walkingTime.durationText}</span>
           </div>
         )}
 
         {/* Driving time */}
-        {amenity.drivingTime && (
+        {mainAmenity.drivingTime && (
           <div className="flex items-center gap-2 text-gray-700">
             <span className="material-symbols-outlined text-sm">
               directions_car
             </span>
-            <span>{amenity.drivingTime.durationText}</span>
+            <span>{mainAmenity.drivingTime.durationText}</span>
           </div>
         )}
 
-        {/* Score contribution */}
-        {amenity.isClosest && (
-          <div className="mt-2 pt-2 border-t border-gray-200">
-            <div className="flex items-center justify-between">
-              <span className="text-gray-600">Score contribution:</span>
-              <span
-                className={`font-semibold ${amenity.score >= 70
-                  ? "text-green-600"
-                  : amenity.score >= 50
-                    ? "text-yellow-600"
-                    : "text-red-600"
-                  }`}
-              >
-                {Math.round(amenity.score)}
-              </span>
+        {/* Categories Details List */}
+        <div className="mt-3 pt-2 border-t border-gray-200 space-y-2">
+          {amenities.map(amenity => (
+            <div key={amenity.category} className="bg-slate-50 p-2 rounded border border-slate-100">
+              <div className="flex items-center justify-between mb-1">
+                <span className="font-medium capitalize text-slate-700">{amenity.category.replace(/_/g, " ")}</span>
+                {amenity.isClosest && (
+                  <span className="text-[10px] bg-yellow-100 text-yellow-800 px-1.5 py-0.5 rounded">Closest</span>
+                )}
+              </div>
+
+              {amenity.isClosest && (
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-gray-500">Score contribution:</span>
+                  <span
+                    className={`font-semibold ${amenity.score >= 70
+                      ? "text-green-600"
+                      : amenity.score >= 50
+                        ? "text-yellow-600"
+                        : "text-red-600"
+                      }`}
+                  >
+                    {Math.round(amenity.score)}
+                  </span>
+                </div>
+              )}
             </div>
-          </div>
-        )}
-      </div>
-
-      {amenity.isClosest && (
-        <div className="mt-2 bg-yellow-50 text-yellow-800 text-xs px-2 py-1 rounded">
-          Closest in category
+          ))}
         </div>
-      )}
+      </div>
     </div>
   );
 }
@@ -402,34 +310,11 @@ function AmenityInfoContent({ amenity, scoreBreakdown }: AmenityInfoContentProps
 /**
  * Automatically adjusts map bounds to fit all markers
  */
-interface MapBoundsHandlerProps {
-  propertyLocation: { lat: number; lng: number };
-  amenities: AmenityResult[];
-}
 
-function MapBoundsHandler({ propertyLocation, amenities }: MapBoundsHandlerProps) {
-  const map = useMap();
+/**
+ * Handles map camera updates
+ */
 
-  // Fit bounds when amenities change
-  useMemo(() => {
-    if (!map || amenities.length === 0) return;
-
-    const bounds = new google.maps.LatLngBounds();
-    bounds.extend(propertyLocation);
-
-    amenities.forEach((amenity) => {
-      bounds.extend({
-        lat: amenity.coordinates.lat,
-        lng: amenity.coordinates.lon,
-      });
-    });
-
-    // Add some padding
-    map.fitBounds(bounds, { top: 100, right: 220, bottom: 20, left: 200 });
-  }, [map, propertyLocation, amenities]);
-
-  return null;
-}
 
 /**
  * Dark map styles matching the app theme
