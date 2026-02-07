@@ -96,14 +96,14 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
 
         {/* Footer - Settings & User */}
         <div className="p-3 border-t border-[#233648]">
-          {/* Account Settings */}
+          {/* Profile */}
           <Link
-            href="/settings"
+            href="/profile"
             className="flex items-center gap-3 min-h-[44px] px-3 py-3 rounded-lg text-[#92adc9] hover:bg-[#1c2a36] hover:text-white transition-colors group mb-3"
             onClick={onClose}
           >
-            <span className="material-symbols-outlined text-xl">settings</span>
-            <span className="font-medium text-sm">Account Settings</span>
+            <span className="material-symbols-outlined text-xl">person</span>
+            <span className="font-medium text-sm">Profile</span>
           </Link>
 
           {/* User Info */}
