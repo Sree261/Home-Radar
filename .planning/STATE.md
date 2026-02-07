@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-05)
 
 **Core value:** Users can quickly understand how well a location fits their lifestyle based on the amenities that matter to them.
-**Current focus:** v1.2 Phase 2 - Auth & Public Pages (Complete)
+**Current focus:** v1.2 Phase 3 - Dashboard & History Pages (In progress)
 
 ## Current Position
 
-Phase: 2 of 7 (Auth & Public Pages)
-Plan: 2 of 2 in current phase
+Phase: 3 of 7 (Dashboard & History Pages)
+Plan: 1 of 1 in current phase
 Status: Phase complete
-Last activity: 2026-02-07 - Phase 2 complete (verified)
+Last activity: 2026-02-07 - Completed 03-01-PLAN.md
 
-Progress: [███░░░░░░░] 29% (Phase 2: 2/2 complete)
+Progress: [████░░░░░░] 43% (Phase 3: 1/1 complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5 (v1.2)
+- Total plans completed: 6 (v1.2)
 - Average duration: 8 min
-- Total execution time: 0.7 hours
+- Total execution time: 0.8 hours
 
 **By Phase:**
 
@@ -29,10 +29,11 @@ Progress: [███░░░░░░░] 29% (Phase 2: 2/2 complete)
 |-------|-------|-------|----------|
 | 01-responsive-shell | 3/3 | 34 min | 11 min |
 | 02-auth-public-pages | 2/2 | 10 min | 5 min |
+| 03-dashboard-history-pages | 1/1 | 7 min | 7 min |
 
 **Recent Trend:**
-- Last plan: 02-02 (6 min)
-- Trend: Fast execution on focused responsive work
+- Last plan: 03-01 (7 min)
+- Trend: Consistent fast execution on focused responsive work
 
 *Updated after each plan completion*
 
@@ -71,6 +72,13 @@ Recent decisions affecting current work:
 - Stack form controls vertically on mobile (flex-col sm:flex-row) for touch-friendly spacing
 - Add explicit min-h-[44px] touch targets even when h-12 present as defensive measure
 
+**From 03-01:**
+- Use flex-wrap for pill collections that need to wrap on mobile
+- Use w-full sm:w-auto pattern for mobile full-width, desktop auto-width controls
+- Use self-end sm:self-auto for mobile right-alignment
+- Hide labels on mobile with hidden sm:inline to save horizontal space
+- Increase toggle sizes beyond minimal measurements for better touch accessibility
+
 ### Pending Todos
 
 None yet.
@@ -83,7 +91,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-07T09:50:00Z
-Stopped at: Phase 2 complete (verified)
+Last session: 2026-02-07T10:53:02Z
+Stopped at: Completed 03-01-PLAN.md
 Resume file: None
-Next: Phase 2 complete - ready for Phase 3
+Next: Phase 3 complete - ready for Phase 4
