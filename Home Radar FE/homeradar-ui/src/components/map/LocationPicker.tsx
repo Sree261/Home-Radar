@@ -127,7 +127,7 @@ export function LocationPicker({
 
       {/* Hint text when no location selected */}
       {!selectedLocation && (
-        <div className="absolute bottom-4 left-4 right-4 z-10 flex justify-center pointer-events-none">
+        <div className="absolute bottom-4 left-16 sm:left-4 right-4 z-10 flex justify-center pointer-events-none">
           <div className="bg-[#16212b]/90 backdrop-blur-sm px-4 py-2 rounded-lg border border-[#233648]">
             <p className="text-[#92adc9] text-sm">
               Click on the map or search above to select a location
@@ -138,7 +138,7 @@ export function LocationPicker({
 
       {/* Selected address display */}
       {selectedLocation && (
-        <div className="absolute bottom-4 left-4 right-4 z-20 pointer-events-none flex justify-center">
+        <div className="absolute bottom-4 left-16 sm:left-4 right-4 z-20 pointer-events-none flex justify-center">
           <div className="pointer-events-auto flex items-center gap-3 px-4 py-2.5 bg-[#16212b]/95 backdrop-blur-sm rounded-lg border border-[#233648] shadow-xl max-w-lg">
             <span className="material-symbols-outlined text-[#137fec]">
               location_on
@@ -160,7 +160,7 @@ export function LocationPicker({
       )}
 
       {/* Custom Zoom Controls */}
-      <div className="absolute bottom-24 right-4 flex flex-col gap-1 z-10">
+      <div className="absolute bottom-24 left-4 sm:left-auto sm:right-4 flex flex-col gap-1 z-10">
         <ZoomButton direction="in" />
         <ZoomButton direction="out" />
       </div>
