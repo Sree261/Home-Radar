@@ -215,11 +215,40 @@ export default function HistoryPage() {
                     <div className="flex justify-center py-20">
                         <span className="material-symbols-outlined text-4xl text-[#137fec] animate-spin">progress_activity</span>
                     </div>
-                ) : filteredProperties.length === 0 && !isLoading ? (
-                    <div className="text-center py-20">
-                        <span className="material-symbols-outlined text-4xl text-[#233648] mb-2">history_edu</span>
-                        <p className="text-[#92adc9]">No saved properties found.</p>
-                        <p className="text-xs text-[#5f748a] mt-1">Properties you analyze and save will appear here.</p>
+                ) : properties.length === 0 ? (
+                    // No properties at all - show enhanced empty state with CTA
+                    <div className="flex flex-col items-center justify-center py-12 md:py-20 px-4 max-w-md mx-auto">
+                        <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#137fec]/10 flex items-center justify-center mb-4 md:mb-6">
+                            <span className="material-symbols-outlined text-4xl md:text-5xl text-[#137fec]">home_work</span>
+                        </div>
+                        <h3 className="text-xl md:text-2xl font-bold text-white mb-2 md:mb-3">No Properties Yet</h3>
+                        <p className="text-[#92adc9] text-center text-sm md:text-base mb-4 md:mb-6 leading-relaxed">
+                            Start analyzing locations to build your saved properties collection.
+                            Each analysis gives you a detailed fitment score based on your preferences.
+                        </p>
+                        <Link
+                            href="/analyze"
+                            className="flex items-center gap-2 px-6 py-3 rounded-lg bg-[#137fec] hover:bg-[#1171d4] text-white font-medium transition-colors min-h-[44px]"
+                        >
+                            <span className="material-symbols-outlined">radar</span>
+                            Analyze Your First Property
+                        </Link>
+                    </div>
+                ) : filteredProperties.length === 0 ? (
+                    // Has properties but no search/filter matches - show clear filters state
+                    <div className="flex flex-col items-center justify-center py-12 md:py-20 px-4">
+                        <span className="material-symbols-outlined text-4xl text-[#233648] mb-4">search_off</span>
+                        <h3 className="text-xl font-bold text-white mb-2">No Matches Found</h3>
+                        <p className="text-[#92adc9] text-center text-sm mb-4">
+                            No saved properties match your current search or filters.
+                        </p>
+                        <button
+                            onClick={() => { setSearchQuery(""); setActiveFilters(new Set()); }}
+                            className="flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#233648] hover:border-[#137fec] text-[#92adc9] hover:text-white transition-colors min-h-[44px]"
+                        >
+                            <span className="material-symbols-outlined text-sm">filter_alt_off</span>
+                            Clear All Filters
+                        </button>
                     </div>
                 ) : (
                     <div className={`grid gap-6 ${viewMode === "grid" ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" : "grid-cols-1"}`}>
