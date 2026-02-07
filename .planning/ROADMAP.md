@@ -59,7 +59,7 @@ Plans:
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
 - [x] **Phase 1: Responsive Shell** - Dashboard layout and navigation adapt to mobile viewports
-- [ ] **Phase 2: Auth & Public Pages** - Landing, login, and register pages work on mobile and desktop
+- [x] **Phase 2: Auth & Public Pages** - Landing, login, and register pages work on mobile and desktop
 - [ ] **Phase 3: Dashboard & History Pages** - Dashboard home and saved properties pages work on mobile and desktop
 - [ ] **Phase 4: Analyze Page & Results Map** - Full analyze workflow and map behavior correct on mobile and desktop
 - [ ] **Phase 5: User Profile** - Profile page displays data and buttons trigger intended actions
@@ -97,8 +97,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 02-01-PLAN.md -- Landing page responsive: touch targets, optimized hero image, mobile CTA stacking
-- [ ] 02-02-PLAN.md -- Login + Register pages responsive: touch targets, mobile form layout, autocomplete
+- [x] 02-01-PLAN.md -- Landing page responsive: touch targets, optimized hero image, mobile CTA stacking
+- [x] 02-02-PLAN.md -- Login + Register pages responsive: touch targets, mobile form layout, autocomplete
 
 ### Phase 3: Dashboard & History Pages
 **Goal**: Users on any device can see their dashboard home and browse saved property history without layout issues
@@ -185,7 +185,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
 | 1. Responsive Shell | v1.2 | 3/3 | Complete | 2026-02-05 |
-| 2. Auth & Public Pages | v1.2 | 0/2 | Not started | - |
+| 2. Auth & Public Pages | v1.2 | 2/2 | Complete | 2026-02-07 |
 | 3. Dashboard & History Pages | v1.2 | 0/2 | Not started | - |
 | 4. Analyze Page & Results Map | v1.2 | 0/3 | Not started | - |
 | 5. User Profile | v1.2 | 0/2 | Not started | - |

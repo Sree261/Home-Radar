@@ -15,9 +15,9 @@ Requirements for Responsive Design & Polish milestone.
 
 ### Page Responsiveness
 
-- [ ] **PAGE-01**: Landing page displays correctly on mobile and desktop viewports
-- [ ] **PAGE-02**: Login page form and layout work on mobile and desktop
-- [ ] **PAGE-03**: Register page form and layout work on mobile and desktop
+- [x] **PAGE-01**: Landing page displays correctly on mobile and desktop viewports
+- [x] **PAGE-02**: Login page form and layout work on mobile and desktop
+- [x] **PAGE-03**: Register page form and layout work on mobile and desktop
 - [ ] **PAGE-04**: Dashboard home page displays correctly on mobile and desktop
 - [ ] **PAGE-05**: Analyze page configuration step (location picker, preset bundles, category browser, preference cards) works on mobile and desktop
 - [ ] **PAGE-06**: Analyze page results step (map + results panel/sheet) works on mobile and desktop without content being cut off or overlapping
@@ -81,9 +81,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RESP-01 | Phase 1: Responsive Shell | Complete |
 | RESP-02 | Phase 1: Responsive Shell | Complete |
 | RESP-03 | Phase 1: Responsive Shell | Complete |
-| PAGE-01 | Phase 2: Auth & Public Pages | Pending |
-| PAGE-02 | Phase 2: Auth & Public Pages | Pending |
-| PAGE-03 | Phase 2: Auth & Public Pages | Pending |
+| PAGE-01 | Phase 2: Auth & Public Pages | Complete |
+| PAGE-02 | Phase 2: Auth & Public Pages | Complete |
+| PAGE-03 | Phase 2: Auth & Public Pages | Complete |
 | PAGE-04 | Phase 3: Dashboard & History Pages | Pending |
 | PAGE-05 | Phase 4: Analyze Page & Results Map | Pending |
 | PAGE-06 | Phase 4: Analyze Page & Results Map | Pending |
