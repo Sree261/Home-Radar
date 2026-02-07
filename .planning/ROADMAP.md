@@ -124,12 +124,11 @@ Plans:
   3. Results map is centered on the analyzed property location on mobile (not offset or showing empty space)
   4. Results map zoom level on mobile shows the property and relevant nearby amenities without being excessively zoomed out
   5. Map container sizes correctly on mobile -- no overflow causing horizontal scroll, no collapse to zero height
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
-- [ ] 04-03: TBD
+- [ ] 04-01-PLAN.md — Configuration step responsive: touch targets, sticky footer padding, sub-component fixes
+- [ ] 04-02-PLAN.md — Results mode responsive: map overlay, bottom sheet, results panel, loading screen
 
 ### Phase 5: User Profile
 **Goal**: Users can view their profile information and take actions (edit, save, etc.) with buttons that actually work
@@ -187,7 +186,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 1. Responsive Shell | v1.2 | 3/3 | Complete | 2026-02-05 |
 | 2. Auth & Public Pages | v1.2 | 2/2 | Complete | 2026-02-07 |
 | 3. Dashboard & History Pages | v1.2 | 2/2 | Complete | 2026-02-07 |
-| 4. Analyze Page & Results Map | v1.2 | 0/3 | Not started | - |
+| 4. Analyze Page & Results Map | v1.2 | 0/2 | Not started | - |
 | 5. User Profile | v1.2 | 0/2 | Not started | - |
 | 6. User Flows | v1.2 | 0/3 | Not started | - |
 | 7. Google OAuth | v1.2 | 0/2 | Not started | - |
