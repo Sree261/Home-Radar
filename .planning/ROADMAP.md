@@ -187,10 +187,10 @@ Plans:
   3. "Analyze Location" button is not visible in the hamburger menu when on the analyze page
   4. Landing page navbar displays "Home Radar" text and login button with adequate spacing at 320px viewport (iPhone SE)
   5. "Home Radar" text is fully visible without letter masking at minimum viewport width
-**Plans**: TBD
+**Plans**: 1 plan (4 tasks)
 
 Plans:
-- [ ] 08-01: TBD
+- [ ] 08-01-PLAN.md — Hamburger left positioning, sidebar link filtering, landing navbar spacing
 
 ### Phase 9: Analyze Page Responsive & UX Polish
 **Goal**: Fix responsive issues on the analyze page at iPhone SE viewport and improve UX for amenity selection flow
@@ -235,7 +235,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 4. Analyze Page & Results Map | v1.2 | 2/2 | Complete | 2026-02-07 |
 | 5. User Profile | v1.2 | 2/2 | Complete | 2026-02-07 |
 | 6. User Flows | v1.2 | 8/8 | Complete | 2026-02-08 |
-| 8. UI Polish & Hamburger Refinements | v1.2 | 0/1 | Not started | - |
+| 8. UI Polish & Hamburger Refinements | v1.2 | 0/1 | Planned | - |
 | 9. Analyze Page Responsive & UX Polish | v1.2 | 0/1 | Not started | - |
 | 10. Analysis Results Page Responsive & Map Focus | v1.2 | 0/1 | Not started | - |
 | 7. Google OAuth | v1.2 | 0/2 | Not started | - |
