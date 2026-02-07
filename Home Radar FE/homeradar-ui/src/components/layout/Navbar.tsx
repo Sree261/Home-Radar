@@ -15,11 +15,11 @@ export function Navbar({ showAuthButtons = true }: NavbarProps) {
   return (
     <header className="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#233648] px-4 md:px-6 py-3 bg-[#111a22] z-40 relative shadow-md">
       {/* Logo */}
-      <Link href="/" className="flex items-center gap-4">
+      <Link href="/" className="flex items-center gap-2">
         <div className="size-8 text-[#137fec] flex items-center justify-center">
           <span className="material-symbols-outlined text-3xl">radar</span>
         </div>
-        <h2 className="text-white text-xl font-bold leading-tight tracking-[-0.015em]">
+        <h2 className="text-white text-xl font-bold leading-tight tracking-[-0.015em] whitespace-nowrap">
           Home Radar
         </h2>
       </Link>
@@ -83,15 +83,15 @@ export function Navbar({ showAuthButtons = true }: NavbarProps) {
             <div className="flex gap-3">
               <Link
                 href="/login"
-                className="flex items-center justify-center rounded-lg h-11 px-4 bg-transparent border border-[#233648] hover:border-[#137fec] text-white text-sm font-medium transition-colors"
+                className="flex items-center justify-center rounded-lg h-11 px-3 sm:px-4 bg-transparent border border-[#233648] hover:border-[#137fec] text-white text-sm font-medium transition-colors"
               >
                 Login
               </Link>
               <Link
                 href="/register"
-                className="flex items-center justify-center rounded-lg h-11 px-4 bg-[#137fec] hover:bg-[#1171d4] text-white text-sm font-bold transition-colors shadow-lg shadow-blue-500/20"
+                className="flex items-center justify-center rounded-lg h-11 px-3 sm:px-4 bg-[#137fec] hover:bg-[#1171d4] text-white text-sm font-bold transition-colors shadow-lg shadow-blue-500/20"
               >
-                Get Started
+                Start
               </Link>
             </div>
           )

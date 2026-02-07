@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/authStore";
 
 interface NavItem {
@@ -23,6 +23,7 @@ interface SidebarProps {
 
 export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const { user, _hasHydrated, logout } = useAuthStore();
 
   const isActive = (href: string) => {
@@ -71,27 +72,35 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
 
         {/* Navigation Links */}
         <nav className="flex-1 flex flex-col gap-1 p-3 overflow-y-auto">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex items-center gap-3 min-h-[44px] px-3 py-3 rounded-lg transition-all group ${isActive(item.href)
+          {navItems
+            .filter(item => {
+              // Hide the analyze link when already on the analyze page
+              if (item.href === '/analyze' && pathname.startsWith('/analyze')) {
+                return false;
+              }
+              return true;
+            })
+            .map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`flex items-center gap-3 min-h-[44px] px-3 py-3 rounded-lg transition-all group ${isActive(item.href)
                   ? "bg-[#137fec]/10 text-[#137fec] border border-[#137fec]/20"
                   : "text-[#92adc9] hover:bg-[#1c2a36] hover:text-white"
-                }`}
-              onClick={onClose}
-            >
-              <span
-                className={`material-symbols-outlined text-2xl ${isActive(item.href)
+                  }`}
+                onClick={onClose}
+              >
+                <span
+                  className={`material-symbols-outlined text-2xl ${isActive(item.href)
                     ? ""
                     : "group-hover:scale-110 transition-transform"
-                  }`}
-              >
-                {item.icon}
-              </span>
-              <span className="font-medium text-sm">{item.label}</span>
-            </Link>
-          ))}
+                    }`}
+                >
+                  {item.icon}
+                </span>
+                <span className="font-medium text-sm">{item.label}</span>
+              </Link>
+            ))}
         </nav>
 
         {/* Footer - Settings & User */}
@@ -124,7 +133,10 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
               </span>
             </div>
             <button
-              onClick={() => logout()}
+              onClick={() => {
+                logout();
+                router.push('/');
+              }}
               className="flex touch-target items-center justify-center rounded-lg hover:bg-[#233648] text-[#92adc9] hover:text-white transition-colors"
               title="Logout"
             >
