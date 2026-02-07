@@ -60,6 +60,10 @@ export default function AnalyzePage() {
   // Tab state for Search vs Browse
   const [discoveryTab, setDiscoveryTab] = useState<"search" | "browse">("search");
 
+  // Refs for auto-scroll
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const activeAmenitiesRef = useRef<HTMLDivElement>(null);
+
   // Fetch available categories on mount
   useEffect(() => {
     const fetchCategories = async () => {
@@ -154,6 +158,14 @@ export default function AnalyzePage() {
     }));
 
     setPreferences(newPreferences);
+
+    // Auto-scroll to Active Amenities section after preset applies
+    setTimeout(() => {
+      activeAmenitiesRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 100);
   }, [preferences.length, setPreferences]);
 
   const handleAnalyze = async () => {
@@ -374,15 +386,14 @@ export default function AnalyzePage() {
           {viewMode === "select" ? (
             <>
               {/* Scrollable Container for Select Mode */}
-              <div className="flex-1 overflow-y-auto pb-24 lg:pb-0">
+              <div ref={scrollContainerRef} className="flex-1 overflow-y-auto pb-24 lg:pb-0">
                 {/* Preset Bundles Section */}
                 <div className="p-5 border-b border-[#233648]">
                   <PresetBundles onSelectPreset={handlePresetSelect} />
                 </div>
 
-                {/* Discovery Tabs + Content */}
-                <div className="p-5 border-b border-[#233648]">
-                  {/* Tab Switcher */}
+                {/* Sticky Discovery Tabs */}
+                <div className="sticky top-0 z-20 bg-[#111a22] p-5 pb-0 border-b border-[#233648]">
                   <div className="flex gap-1 p-1 mb-4 rounded-lg bg-[#0f1721]">
                     <button
                       onClick={() => setDiscoveryTab("search")}
@@ -405,8 +416,10 @@ export default function AnalyzePage() {
                       Browse
                     </button>
                   </div>
+                </div>
 
-                  {/* Tab Content */}
+                {/* Discovery Tab Content */}
+                <div className="p-5 border-b border-[#233648]">
                   {discoveryTab === "search" ? (
                     <div className="relative" ref={searchRef}>
                       <div className="relative flex w-full items-center rounded-lg bg-[#1c2936] border border-transparent focus-within:border-[#137fec] transition-all">
@@ -464,7 +477,7 @@ export default function AnalyzePage() {
                 </div>
 
                 {/* Active Amenities Section in Select Mode */}
-                <div className="p-5 space-y-3">
+                <div ref={activeAmenitiesRef} className="p-5 space-y-3">
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="text-sm font-bold uppercase tracking-wider text-[#92adc9]">
                       Active Amenities ({preferences.length})
