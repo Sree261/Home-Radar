@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-05)
 
 **Core value:** Users can quickly understand how well a location fits their lifestyle based on the amenities that matter to them.
-**Current focus:** v1.2 Phase 5 - User Profile (Complete) — ready for Phase 6
+**Current focus:** v1.2 Phase 8 - UI Polish & Hamburger Refinements — ready for planning
 
 ## Current Position
 
-Phase: 5 of 7 (User Profile)
-Plan: 2 of 2 in current phase
-Status: Phase complete
-Last activity: 2026-02-07 - Completed 05-02-PLAN.md
+Phase: 8 of 8 (UI Polish & Hamburger Refinements)
+Plan: 0 of 1 in current phase
+Status: Not started
+Last activity: 2026-02-08 - Added Phase 8 to roadmap
 
-Progress: [████████░░] 69% (11/16 plans complete across milestone)
+Progress: [█████████░] 81% (13/16 plans complete across milestone)
 
 ## Performance Metrics
 
@@ -124,7 +124,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-07T17:10:50Z
-Stopped at: Completed 05-02-PLAN.md (Phase 5 complete)
-Resume file: None
-Next: Phase 6 (User Flows)
+Last session: 2026-02-07T23:47:00Z
+Stopped at: Created 06-PLAN.md (Phase 6 planned)
+Resume file: .planning/phases/06-user-flows/PLAN.md
+Next: Execute Phase 6 tasks

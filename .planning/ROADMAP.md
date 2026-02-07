@@ -63,8 +63,9 @@ Plans:
 - [x] **Phase 3: Dashboard & History Pages** - Dashboard home and saved properties pages work on mobile and desktop
 - [x] **Phase 4: Analyze Page & Results Map** - Full analyze workflow and map behavior correct on mobile and desktop
 - [x] **Phase 5: User Profile** - Profile page displays data and buttons trigger intended actions
-- [ ] **Phase 6: User Flows** - Navigation, redirects, and auth guards work correctly across the app
+- [x] **Phase 6: User Flows** - Navigation, redirects, and auth guards work correctly across the app
 - [ ] **Phase 7: Google OAuth** - Users can sign in with Google as alternative to email/password
+- [ ] **Phase 8: UI Polish & Hamburger Refinements** - Hamburger icon position, menu cleanup, and landing navbar spacing
 
 ## Phase Details
 
@@ -154,12 +155,10 @@ Plans:
   3. Visiting any dashboard route while unauthenticated redirects to the login page
   4. Logging out clears the session and redirects to the landing or login page (user cannot access protected routes after logout without re-authenticating)
   5. Every navigation link in sidebar, navbar, and page content leads to a working destination (no 404s, no dead links)
-**Plans**: TBD
+**Plans**: 1 plan (8 tasks)
 
 Plans:
-- [ ] 06-01: TBD
-- [ ] 06-02: TBD
-- [ ] 06-03: TBD
+- [ ] 06-PLAN.md — Route constants, logout enhancement, auth protection, redirect handling, verification
 
 ### Phase 7: Google OAuth
 **Goal**: Users can sign in with their Google account as an alternative to email/password, with the account properly created or linked in the backend
@@ -176,10 +175,28 @@ Plans:
 - [ ] 07-01: TBD
 - [ ] 07-02: TBD
 
+### Phase 8: UI Polish & Hamburger Refinements
+**Goal**: Refine hamburger menu positioning and landing page navbar responsiveness for consistent mobile UX
+**Depends on**: Phase 1 (Responsive Shell), Phase 2 (Landing page)
+**Requirements**: RESP-04, RESP-05, RESP-06
+**Success Criteria** (what must be TRUE):
+  1. Hamburger icon is positioned on the left side of the screen on all dashboard pages (analyze, history, profile)
+  2. Hamburger icon remains on the right side on the landing page only
+  3. "Analyze Location" button is not visible in the hamburger menu when on the analyze page
+  4. Landing page navbar displays "Home Radar" text and login button with adequate spacing at 320px viewport (iPhone SE)
+  5. "Home Radar" text is fully visible without letter masking at minimum viewport width
+**Plans**: TBD
+
+Plans:
+- [ ] 08-01: TBD
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
+
+> [!NOTE]
+> Phase 8 executes before Phase 7 (Google OAuth) as it addresses UI polish items.
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
@@ -188,7 +205,8 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 3. Dashboard & History Pages | v1.2 | 2/2 | Complete | 2026-02-07 |
 | 4. Analyze Page & Results Map | v1.2 | 2/2 | Complete | 2026-02-07 |
 | 5. User Profile | v1.2 | 2/2 | Complete | 2026-02-07 |
-| 6. User Flows | v1.2 | 0/3 | Not started | - |
+| 6. User Flows | v1.2 | 8/8 | Complete | 2026-02-08 |
+| 8. UI Polish & Hamburger Refinements | v1.2 | 0/1 | Not started | - |
 | 7. Google OAuth | v1.2 | 0/2 | Not started | - |
 
 ---

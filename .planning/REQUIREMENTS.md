@@ -12,6 +12,9 @@ Requirements for Responsive Design & Polish milestone.
 - [x] **RESP-01**: Dashboard layout adapts from sidebar navigation (desktop) to mobile-friendly navigation (mobile)
 - [x] **RESP-02**: Navbar adapts to mobile viewport with accessible menu/controls
 - [x] **RESP-03**: All typography, spacing, and touch targets scale appropriately for mobile devices
+- [ ] **RESP-04**: Hamburger icon positioned on left side on all dashboard pages (except landing page)
+- [ ] **RESP-05**: Analyze page hamburger menu excludes "Analyze Location" button
+- [ ] **RESP-06**: Landing page navbar text/button spacing correct at 320px viewport (iPhone SE)
 
 ### Page Responsiveness
 
@@ -98,12 +101,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FLOW-03 | Phase 6: User Flows | Pending |
 | FLOW-04 | Phase 6: User Flows | Pending |
 | FLOW-05 | Phase 6: User Flows | Pending |
+| RESP-04 | Phase 8: UI Polish & Hamburger Refinements | Pending |
+| RESP-05 | Phase 8: UI Polish & Hamburger Refinements | Pending |
+| RESP-06 | Phase 8: UI Polish & Hamburger Refinements | Pending |
 | OAUTH-01 | Phase 7: Google OAuth | Pending |
 | OAUTH-02 | Phase 7: Google OAuth | Pending |
 
 **Coverage:**
-- v1.2 requirements: 22 total
-- Mapped to phases: 22
+- v1.2 requirements: 25 total
+- Mapped to phases: 25
 - Unmapped: 0
 
 ---
