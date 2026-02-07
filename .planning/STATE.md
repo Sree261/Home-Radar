@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 ## Current Position
 
 Phase: 5 of 7 (User Profile)
-Plan: 1 of 2 in current phase
-Status: In progress
-Last activity: 2026-02-07 - Completed 05-01-PLAN.md
+Plan: 2 of 2 in current phase
+Status: Phase complete
+Last activity: 2026-02-07 - Completed 05-02-PLAN.md
 
-Progress: [███████░░░] 63% (10/16 plans complete across milestone)
+Progress: [████████░░] 69% (11/16 plans complete across milestone)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10 (v1.2)
+- Total plans completed: 11 (v1.2)
 - Average duration: 6.7 min
-- Total execution time: 1.2 hours
+- Total execution time: 1.3 hours
 
 **By Phase:**
 
@@ -31,11 +31,11 @@ Progress: [███████░░░] 63% (10/16 plans complete across mile
 | 02-auth-public-pages | 2/2 | 10 min | 5 min |
 | 03-dashboard-history-pages | 2/2 | 15 min | 7.5 min |
 | 04-analyze-page-results-map | 2/2 | 11 min | 5.5 min |
-| 05-user-profile | 1/2 | 3 min | 3 min |
+| 05-user-profile | 2/2 | 10 min | 5 min |
 
 **Recent Trend:**
-- Last plan: 05-01 (3 min)
-- Trend: Backend/API plans execute faster than UI plans
+- Last plan: 05-02 (7 min)
+- Trend: Phase 5 complete - profile management fully implemented
 
 *Updated after each plan completion*
 
@@ -107,6 +107,13 @@ Recent decisions affecting current work:
 - Use @AuthenticationPrincipal pattern for JWT-authenticated endpoints
 - Frontend validation rules mirror backend constraints
 
+**From 05-02:**
+- Explicit field extraction in handleSaved prevents type mismatch (UserProfileResponse has createdAt, User type does not)
+- Profile page fetches via userApi.getMe() for fresh data (not solely from authStore)
+- Email field shown as disabled with helper text for clarity
+- Edit button: icon-only on mobile, text+icon on desktop for space optimization
+- Sidebar "Account Settings" renamed to "Profile" with person icon
+
 ### Pending Todos
 
 None yet.
@@ -117,7 +124,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-07T16:59:21Z
-Stopped at: Completed 05-01-PLAN.md
+Last session: 2026-02-07T17:10:50Z
+Stopped at: Completed 05-02-PLAN.md (Phase 5 complete)
 Resume file: None
-Next: 05-02 (Profile UI)
+Next: Phase 6 (Amenity Bundle Presets) - see .planning/phases/06-amenity-presets/
