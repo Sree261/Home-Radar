@@ -61,7 +61,7 @@ Plans:
 - [x] **Phase 1: Responsive Shell** - Dashboard layout and navigation adapt to mobile viewports
 - [x] **Phase 2: Auth & Public Pages** - Landing, login, and register pages work on mobile and desktop
 - [x] **Phase 3: Dashboard & History Pages** - Dashboard home and saved properties pages work on mobile and desktop
-- [ ] **Phase 4: Analyze Page & Results Map** - Full analyze workflow and map behavior correct on mobile and desktop
+- [x] **Phase 4: Analyze Page & Results Map** - Full analyze workflow and map behavior correct on mobile and desktop
 - [ ] **Phase 5: User Profile** - Profile page displays data and buttons trigger intended actions
 - [ ] **Phase 6: User Flows** - Navigation, redirects, and auth guards work correctly across the app
 - [ ] **Phase 7: Google OAuth** - Users can sign in with Google as alternative to email/password
@@ -127,8 +127,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — Configuration step responsive: touch targets, sticky footer padding, sub-component fixes
-- [ ] 04-02-PLAN.md — Results mode responsive: map overlay, bottom sheet, results panel, loading screen
+- [x] 04-01-PLAN.md — Configuration step responsive: touch targets, sticky footer padding, sub-component fixes
+- [x] 04-02-PLAN.md — Results mode responsive: map overlay, bottom sheet, results panel, loading screen
 
 ### Phase 5: User Profile
 **Goal**: Users can view their profile information and take actions (edit, save, etc.) with buttons that actually work
@@ -186,7 +186,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 1. Responsive Shell | v1.2 | 3/3 | Complete | 2026-02-05 |
 | 2. Auth & Public Pages | v1.2 | 2/2 | Complete | 2026-02-07 |
 | 3. Dashboard & History Pages | v1.2 | 2/2 | Complete | 2026-02-07 |
-| 4. Analyze Page & Results Map | v1.2 | 0/2 | Not started | - |
+| 4. Analyze Page & Results Map | v1.2 | 2/2 | Complete | 2026-02-07 |
 | 5. User Profile | v1.2 | 0/2 | Not started | - |
 | 6. User Flows | v1.2 | 0/3 | Not started | - |
 | 7. Google OAuth | v1.2 | 0/2 | Not started | - |

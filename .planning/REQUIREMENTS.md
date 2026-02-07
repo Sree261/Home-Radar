@@ -19,15 +19,15 @@ Requirements for Responsive Design & Polish milestone.
 - [x] **PAGE-02**: Login page form and layout work on mobile and desktop
 - [x] **PAGE-03**: Register page form and layout work on mobile and desktop
 - [x] **PAGE-04**: Dashboard home page displays correctly on mobile and desktop
-- [ ] **PAGE-05**: Analyze page configuration step (location picker, preset bundles, category browser, preference cards) works on mobile and desktop
-- [ ] **PAGE-06**: Analyze page results step (map + results panel/sheet) works on mobile and desktop without content being cut off or overlapping
+- [x] **PAGE-05**: Analyze page configuration step (location picker, preset bundles, category browser, preference cards) works on mobile and desktop
+- [x] **PAGE-06**: Analyze page results step (map + results panel/sheet) works on mobile and desktop without content being cut off or overlapping
 - [x] **PAGE-07**: History/saved properties page displays correctly on mobile and desktop
 
 ### Results Map
 
-- [ ] **MAP-01**: Results map is properly centered on the analyzed property location on mobile
-- [ ] **MAP-02**: Results map zoom level is appropriate for mobile viewport (shows relevant amenities without being too zoomed out)
-- [ ] **MAP-03**: Map container sizes correctly on mobile without overflow or collapse
+- [x] **MAP-01**: Results map is properly centered on the analyzed property location on mobile
+- [x] **MAP-02**: Results map zoom level is appropriate for mobile viewport (shows relevant amenities without being too zoomed out)
+- [x] **MAP-03**: Map container sizes correctly on mobile without overflow or collapse
 
 ### User Profile
 
@@ -85,12 +85,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PAGE-02 | Phase 2: Auth & Public Pages | Complete |
 | PAGE-03 | Phase 2: Auth & Public Pages | Complete |
 | PAGE-04 | Phase 3: Dashboard & History Pages | Complete |
-| PAGE-05 | Phase 4: Analyze Page & Results Map | Pending |
-| PAGE-06 | Phase 4: Analyze Page & Results Map | Pending |
+| PAGE-05 | Phase 4: Analyze Page & Results Map | Complete |
+| PAGE-06 | Phase 4: Analyze Page & Results Map | Complete |
 | PAGE-07 | Phase 3: Dashboard & History Pages | Complete |
-| MAP-01 | Phase 4: Analyze Page & Results Map | Pending |
-| MAP-02 | Phase 4: Analyze Page & Results Map | Pending |
-| MAP-03 | Phase 4: Analyze Page & Results Map | Pending |
+| MAP-01 | Phase 4: Analyze Page & Results Map | Complete |
+| MAP-02 | Phase 4: Analyze Page & Results Map | Complete |
+| MAP-03 | Phase 4: Analyze Page & Results Map | Complete |
 | PROF-01 | Phase 5: User Profile | Pending |
 | PROF-02 | Phase 5: User Profile | Pending |
 | FLOW-01 | Phase 6: User Flows | Pending |
@@ -108,4 +108,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-05*
-*Last updated: 2026-02-07 after Phase 3 completion*
+*Last updated: 2026-02-07 after Phase 4 completion*
