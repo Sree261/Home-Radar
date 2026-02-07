@@ -94,11 +94,11 @@ Plans:
   2. Login form fields, labels, and submit button are usable on mobile without zooming or misalignment
   3. Register form fields, labels, and submit button are usable on mobile without zooming or misalignment
   4. Navigation from landing page to login/register and back works on both viewport sizes
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
+- [ ] 02-01-PLAN.md -- Landing page responsive: touch targets, optimized hero image, mobile CTA stacking
+- [ ] 02-02-PLAN.md -- Login + Register pages responsive: touch targets, mobile form layout, autocomplete
 
 ### Phase 3: Dashboard & History Pages
 **Goal**: Users on any device can see their dashboard home and browse saved property history without layout issues
@@ -194,4 +194,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 
 ---
 *Roadmap created: 2026-02-05 (v1.2)*
-*Last updated: 2026-02-05*
+*Last updated: 2026-02-07*
