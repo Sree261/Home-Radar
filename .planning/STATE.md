@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-05)
 
 **Core value:** Users can quickly understand how well a location fits their lifestyle based on the amenities that matter to them.
-**Current focus:** v1.2 Phase 3 - Dashboard & History Pages (Complete)
+**Current focus:** v1.2 Phase 4 - Analyze Page & Results Map (Complete)
 
 ## Current Position
 
 Phase: 4 of 7 (Analyze Page & Results Map)
-Plan: 1 of 2 in current phase
-Status: In progress
-Last activity: 2026-02-07 - Completed 04-01-PLAN.md
+Plan: 2 of 2 in current phase
+Status: Phase complete
+Last activity: 2026-02-07 - Completed 04-02-PLAN.md
 
-Progress: [████░░░░░░] 50% (Phase 4: 1/2 complete)
+Progress: [████░░░░░░] 100% (Phase 4: 2/2 complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8 (v1.2)
-- Average duration: 7.6 min
-- Total execution time: 1.0 hours
+- Total plans completed: 9 (v1.2)
+- Average duration: 7.2 min
+- Total execution time: 1.1 hours
 
 **By Phase:**
 
@@ -30,10 +30,10 @@ Progress: [████░░░░░░] 50% (Phase 4: 1/2 complete)
 | 01-responsive-shell | 3/3 | 34 min | 11 min |
 | 02-auth-public-pages | 2/2 | 10 min | 5 min |
 | 03-dashboard-history-pages | 2/2 | 15 min | 7.5 min |
-| 04-analyze-page-results-map | 1/2 | 6 min | 6 min |
+| 04-analyze-page-results-map | 2/2 | 11 min | 5.5 min |
 
 **Recent Trend:**
-- Last plan: 04-01 (6 min)
+- Last plan: 04-02 (5 min)
 - Trend: Faster execution with established patterns
 
 *Updated after each plan completion*
@@ -92,18 +92,24 @@ Recent decisions affecting current work:
 - Use size-11 (44px) standard for icon-only action buttons on mobile
 - Add min-h-[44px] to all interactive elements as defensive measure (even when visual height exceeds 44px)
 
+**From 04-02:**
+- Use min(value, vh) for viewport-proportional fixed heights (e.g., min(450px, 55vh) for bottom sheet)
+- Use max-w-[200px] sm:max-w-none for compact map overlays on mobile
+- Use percentage-based inset positioning (10%, 20%, 30%) for scalable animations
+- Hide desktop nav on mobile with hidden sm:flex pattern
+- Responsive button text (e.g., "Back" on mobile, "Back to Search" on desktop)
+
 ### Pending Todos
 
 None yet.
 
 ### Blockers/Concerns
 
-- ResultsSheet.tsx exists as mobile-specific component; Plan 04-02 will integrate with results mode
 - OAuth backend (Spring OAuth2 Client) exists but unwired; Phase 7 needs state assessment
 
 ## Session Continuity
 
-Last session: 2026-02-07T11:45:00Z
-Stopped at: Completed 04-01-PLAN.md
+Last session: 2026-02-07T11:54:34Z
+Stopped at: Completed 04-02-PLAN.md (Phase 4 complete)
 Resume file: None
-Next: Plan 04-02 (Results mode responsive)
+Next: Phase 5 (User Profile)
