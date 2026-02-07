@@ -18,10 +18,10 @@ Requirements for Responsive Design & Polish milestone.
 - [x] **PAGE-01**: Landing page displays correctly on mobile and desktop viewports
 - [x] **PAGE-02**: Login page form and layout work on mobile and desktop
 - [x] **PAGE-03**: Register page form and layout work on mobile and desktop
-- [ ] **PAGE-04**: Dashboard home page displays correctly on mobile and desktop
+- [x] **PAGE-04**: Dashboard home page displays correctly on mobile and desktop
 - [ ] **PAGE-05**: Analyze page configuration step (location picker, preset bundles, category browser, preference cards) works on mobile and desktop
 - [ ] **PAGE-06**: Analyze page results step (map + results panel/sheet) works on mobile and desktop without content being cut off or overlapping
-- [ ] **PAGE-07**: History/saved properties page displays correctly on mobile and desktop
+- [x] **PAGE-07**: History/saved properties page displays correctly on mobile and desktop
 
 ### Results Map
 
@@ -84,10 +84,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PAGE-01 | Phase 2: Auth & Public Pages | Complete |
 | PAGE-02 | Phase 2: Auth & Public Pages | Complete |
 | PAGE-03 | Phase 2: Auth & Public Pages | Complete |
-| PAGE-04 | Phase 3: Dashboard & History Pages | Pending |
+| PAGE-04 | Phase 3: Dashboard & History Pages | Complete |
 | PAGE-05 | Phase 4: Analyze Page & Results Map | Pending |
 | PAGE-06 | Phase 4: Analyze Page & Results Map | Pending |
-| PAGE-07 | Phase 3: Dashboard & History Pages | Pending |
+| PAGE-07 | Phase 3: Dashboard & History Pages | Complete |
 | MAP-01 | Phase 4: Analyze Page & Results Map | Pending |
 | MAP-02 | Phase 4: Analyze Page & Results Map | Pending |
 | MAP-03 | Phase 4: Analyze Page & Results Map | Pending |
@@ -108,4 +108,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-05*
-*Last updated: 2026-02-05 after roadmap creation*
+*Last updated: 2026-02-07 after Phase 3 completion*

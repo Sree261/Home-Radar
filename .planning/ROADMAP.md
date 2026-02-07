@@ -60,7 +60,7 @@ Plans:
 
 - [x] **Phase 1: Responsive Shell** - Dashboard layout and navigation adapt to mobile viewports
 - [x] **Phase 2: Auth & Public Pages** - Landing, login, and register pages work on mobile and desktop
-- [ ] **Phase 3: Dashboard & History Pages** - Dashboard home and saved properties pages work on mobile and desktop
+- [x] **Phase 3: Dashboard & History Pages** - Dashboard home and saved properties pages work on mobile and desktop
 - [ ] **Phase 4: Analyze Page & Results Map** - Full analyze workflow and map behavior correct on mobile and desktop
 - [ ] **Phase 5: User Profile** - Profile page displays data and buttons trigger intended actions
 - [ ] **Phase 6: User Flows** - Navigation, redirects, and auth guards work correctly across the app
@@ -111,8 +111,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — History page header and search/filter bar responsive + dashboard home page verification
-- [ ] 03-02-PLAN.md — History page property cards, touch-accessible delete, and enhanced empty state
+- [x] 03-01-PLAN.md — History page header and search/filter bar responsive + dashboard home page verification
+- [x] 03-02-PLAN.md — History page property cards, touch-accessible delete, and enhanced empty state
 
 ### Phase 4: Analyze Page & Results Map
 **Goal**: Users can complete the full analysis workflow on mobile -- configure preferences, run analysis, view scored results on the map -- without content being cut off, overlapping, or the map misbehaving
@@ -186,7 +186,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 |-------|-----------|----------------|--------|-----------|
 | 1. Responsive Shell | v1.2 | 3/3 | Complete | 2026-02-05 |
 | 2. Auth & Public Pages | v1.2 | 2/2 | Complete | 2026-02-07 |
-| 3. Dashboard & History Pages | v1.2 | 0/2 | Planned | - |
+| 3. Dashboard & History Pages | v1.2 | 2/2 | Complete | 2026-02-07 |
 | 4. Analyze Page & Results Map | v1.2 | 0/3 | Not started | - |
 | 5. User Profile | v1.2 | 0/2 | Not started | - |
 | 6. User Flows | v1.2 | 0/3 | Not started | - |
