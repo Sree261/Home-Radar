@@ -1,23 +1,46 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useAuthStore } from "@/stores/authStore";
 
 export default function LoginPage() {
+  return (
+    <Suspense>
+      <LoginContent />
+    </Suspense>
+  );
+}
+
+function LoginContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { login, isLoading, error, clearError } = useAuthStore();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
 
+  // Preserve redirect param for register link
+  const redirectParam = searchParams.get('redirect');
+  const registerHref = redirectParam
+    ? `/register?redirect=${encodeURIComponent(redirectParam)}`
+    : '/register';
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       await login(email, password);
-      router.push("/analyze");
+
+      // Get and validate redirect parameter
+      const rawRedirect = searchParams.get('redirect');
+      // Only accept internal paths (starting with /) to prevent open redirects
+      const redirect = rawRedirect && rawRedirect.startsWith('/') && rawRedirect.length < 200
+        ? rawRedirect
+        : '/analyze';
+
+      router.push(redirect);
     } catch {
       // Error is handled by the store
     }
@@ -227,7 +250,7 @@ export default function LoginPage() {
           <p className="mt-8 text-center text-[#92adc9]">
             Don&apos;t have an account?{" "}
             <Link
-              href="/register"
+              href={registerHref}
               className="text-[#137fec] hover:underline font-medium min-h-[44px] inline-flex items-center"
             >
               Sign up for free

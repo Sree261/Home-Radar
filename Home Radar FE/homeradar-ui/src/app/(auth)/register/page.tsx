@@ -1,18 +1,33 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useAuthStore } from "@/stores/authStore";
 
 export default function RegisterPage() {
+  return (
+    <Suspense>
+      <RegisterContent />
+    </Suspense>
+  );
+}
+
+function RegisterContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { register, isLoading, error, clearError } = useAuthStore();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [validationError, setValidationError] = useState("");
+
+  // Preserve redirect param for login link
+  const redirectParam = searchParams.get('redirect');
+  const loginHref = redirectParam
+    ? `/login?redirect=${encodeURIComponent(redirectParam)}`
+    : '/login';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,7 +45,15 @@ export default function RegisterPage() {
 
     try {
       await register(email, password, name);
-      router.push("/analyze");
+
+      // Get and validate redirect parameter
+      const rawRedirect = searchParams.get('redirect');
+      // Only accept internal paths (starting with /) to prevent open redirects
+      const redirect = rawRedirect && rawRedirect.startsWith('/') && rawRedirect.length < 200
+        ? rawRedirect
+        : '/analyze';
+
+      router.push(redirect);
     } catch {
       // Error is handled by the store
     }
@@ -187,7 +210,7 @@ export default function RegisterPage() {
           <p className="text-center text-[#92adc9]">
             Already have an account?{" "}
             <Link
-              href="/login"
+              href={loginHref}
               className="text-[#137fec] hover:underline font-medium min-h-[44px] inline-flex items-center"
             >
               Sign in
