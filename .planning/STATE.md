@@ -5,7 +5,7 @@
 See: .planning/PROJECT.md (updated 2026-02-05)
 
 **Core value:** Users can quickly understand how well a location fits their lifestyle based on the amenities that matter to them.
-**Current focus:** v1.2 Phase 9 complete — Phase 10 next
+**Current focus:** v1.2 Phase 10 complete — only Phase 7 (Google OAuth) remains
 
 ## Current Position
 
@@ -144,5 +144,5 @@ None yet.
 Last session: 2026-02-08T18:18:04Z
 Stopped at: Completed 10-01-PLAN.md
 Resume file: .planning/phases/10-analysis-results-responsive-map-focus/10-01-SUMMARY.md
-Next: Phase 10 has remaining plans (check ROADMAP.md for 10-02, 10-03)
+Next: Phase 7 (Google OAuth) — only remaining phase in v1.2
 
