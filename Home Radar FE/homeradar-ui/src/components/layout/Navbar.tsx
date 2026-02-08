@@ -91,7 +91,7 @@ export function Navbar({ showAuthButtons = true }: NavbarProps) {
                 href="/register"
                 className="flex items-center justify-center rounded-lg h-11 px-3 sm:px-4 bg-[#137fec] hover:bg-[#1171d4] text-white text-sm font-bold transition-colors shadow-lg shadow-blue-500/20"
               >
-                Start
+                Sign Up
               </Link>
             </div>
           )
