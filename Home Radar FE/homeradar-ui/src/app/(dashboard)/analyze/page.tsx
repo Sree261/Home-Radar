@@ -312,9 +312,9 @@ export default function AnalyzePage() {
 
   return (
     <MapProvider>
-      {/* Header */}
-      {/* Header */}
-      <header className="h-auto py-3 lg:h-16 flex-shrink-0 border-b border-[#233648] bg-[#111a22] z-30 px-4 lg:px-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 lg:gap-0">
+      <div className="flex flex-col h-full overflow-x-hidden">
+        {/* Header */}
+        <header className="h-auto py-3 lg:h-16 flex-shrink-0 border-b border-[#233648] bg-[#111a22] z-30 px-4 lg:px-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 lg:gap-0">
         <div>
           <h1 className="text-xl font-bold tracking-tight">
             {viewMode === "select" ? "Search Configuration" : "Analysis Results"}
@@ -631,7 +631,11 @@ export default function AnalyzePage() {
         </div>
 
         {/* Right Panel - Map */}
-        <div className={`flex-1 relative bg-[#0d141c] overflow-hidden flex flex-col min-h-[40vh] ${viewMode === 'results' ? 'h-full' : 'h-[40vh] lg:h-auto'}`}>
+        <div className={`flex-1 relative bg-[#0d141c] overflow-hidden flex flex-col ${
+          viewMode === 'results'
+            ? 'h-full min-h-0'
+            : 'min-h-[40vh] h-[40vh] lg:h-auto'
+        }`}>
           {/* Error Display */}
           {error && (
             <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 bg-red-500/90 text-white px-4 py-2 rounded-lg shadow-lg">
@@ -659,7 +663,7 @@ export default function AnalyzePage() {
             </div>
           ) : (
             analysisResult && (
-              <div className="flex-1 p-4">
+              <div className="flex-1 p-2 sm:p-4">
                 <ResultsMap
                   result={analysisResult}
                   className="h-full"
@@ -685,19 +689,19 @@ export default function AnalyzePage() {
       )}
 
       {/* Mobile Sticky Footer for Analysis */}
-      {viewMode === "select" && (
-        <div className="fixed bottom-0 left-0 right-0 p-4 bg-[#111a22] border-t border-[#233648] lg:hidden z-50">
-          <button
-            onClick={handleAnalyze}
-            disabled={!selectedLocation || preferences.length === 0}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#137fec] hover:bg-[#137fec]/90 text-white font-bold shadow-lg shadow-[#137fec]/20 transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <span className="material-symbols-outlined text-[20px]">radar</span>
-            Analyze Location
-          </button>
-        </div>
-      )}
-
+        {viewMode === "select" && (
+          <div className="fixed bottom-0 left-0 right-0 p-4 bg-[#111a22] border-t border-[#233648] lg:hidden z-50">
+            <button
+              onClick={handleAnalyze}
+              disabled={!selectedLocation || preferences.length === 0}
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#137fec] hover:bg-[#137fec]/90 text-white font-bold shadow-lg shadow-[#137fec]/20 transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <span className="material-symbols-outlined text-[20px]">radar</span>
+              Analyze Location
+            </button>
+          </div>
+        )}
+      </div>
     </MapProvider>
   );
 }
