@@ -5,6 +5,7 @@ import {
   Map as GoogleMap,
   AdvancedMarker,
   InfoWindow,
+  useMap,
 } from "@vis.gl/react-google-maps";
 import type {
   PropertyAnalysisResponse,
@@ -39,20 +40,50 @@ export function ResultsMap({ result, className = "", visibleCategories }: Result
     null
   );
 
-  // Map camera state (controlled)
-  const [cameraProps, setCameraProps] = useState({
-    center: { lat: result.coordinates.lat, lng: result.coordinates.lon },
-    zoom: 14
-  });
+  // Get map instance for programmatic control
+  const map = useMap();
 
-  // Update center if result property changes
+  // Default camera settings (uncontrolled)
+  const defaultCenter = { lat: result.coordinates.lat, lng: result.coordinates.lon };
+  const defaultZoom = 14;
+
+  // Auto-fit map bounds to show property + visible amenities
   useEffect(() => {
-    // eslint-disable-next-line
-    setCameraProps({
-      center: { lat: result.coordinates.lat, lng: result.coordinates.lon },
-      zoom: 14
+    if (!map) return;
+
+    const bounds = new google.maps.LatLngBounds();
+
+    // Always include the property location
+    bounds.extend({ lat: result.coordinates.lat, lng: result.coordinates.lon });
+
+    // Include visible amenity locations
+    let amenityCount = 0;
+    Object.entries(result.amenitiesByCategory).forEach(([category, amenities]) => {
+      if (visibleCategories.size === 0 || visibleCategories.has(category)) {
+        amenities.forEach(amenity => {
+          bounds.extend({ lat: amenity.coordinates.lat, lng: amenity.coordinates.lon });
+          amenityCount++;
+        });
+      }
     });
-  }, [result.coordinates.lat, result.coordinates.lon]);
+
+    // Only fitBounds if we have amenities to show (otherwise just center on property)
+    if (amenityCount > 0) {
+      map.fitBounds(bounds, { top: 80, right: 20, bottom: 20, left: 20 });
+
+      // Cap maximum zoom to prevent over-zooming when amenities are very close
+      const listener = google.maps.event.addListenerOnce(map, 'idle', () => {
+        const currentZoom = map.getZoom();
+        if (currentZoom && currentZoom > 16) {
+          map.setZoom(16);
+        }
+      });
+    } else {
+      // No amenities visible, center on property with default zoom
+      map.setCenter({ lat: result.coordinates.lat, lng: result.coordinates.lon });
+      map.setZoom(14);
+    }
+  }, [map, result.coordinates.lat, result.coordinates.lon, result.amenitiesByCategory, visibleCategories]);
 
   // Group and filter amenities based on active categories
   const groupedAmenities = useMemo(() => {
@@ -74,8 +105,8 @@ export function ResultsMap({ result, className = "", visibleCategories }: Result
       {/* Map */}
       <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden border border-[#233648]">
         <GoogleMap
-          {...cameraProps}
-          onCameraChanged={(ev) => setCameraProps(ev.detail)}
+          defaultCenter={defaultCenter}
+          defaultZoom={defaultZoom}
           mapId="homeradar-results-map"
           gestureHandling="greedy"
           disableDefaultUI={false}
