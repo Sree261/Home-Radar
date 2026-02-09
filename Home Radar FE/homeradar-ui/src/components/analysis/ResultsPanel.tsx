@@ -45,6 +45,13 @@ export function ResultsPanel({ result, visibleCategories, onToggleCategory }: Re
         return { label: "Needs Review", color: "text-red-400" };
     };
 
+    const getScoreDescription = (score: number) => {
+        if (score >= 85) return "This location is an excellent match for your lifestyle preferences.";
+        if (score >= 70) return "This location aligns well with most of your preferences.";
+        if (score >= 50) return "This location meets some of your preferences but has room for improvement.";
+        return "This location may not meet your key preferences. Review the breakdown below.";
+    };
+
     const scoreInfo = getScoreLabel(result.overallScore || 0);
 
     return (
@@ -92,7 +99,7 @@ export function ResultsPanel({ result, visibleCategories, onToggleCategory }: Re
                     <div>
                         <h3 className={`text-lg font-bold ${scoreInfo.color}`}>{scoreInfo.label}</h3>
                         <p className="text-sm text-[#92adc9]">
-                            This location aligns strongly with your preferences for commute and amenities.
+                            {getScoreDescription(result.overallScore || 0)}
                         </p>
                     </div>
                 </div>
@@ -124,7 +131,7 @@ export function ResultsPanel({ result, visibleCategories, onToggleCategory }: Re
 
                 {/* Filter Pills */}
                 <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-4">
-                    {Array.from(new Set(scoreBreakdown.map(s => s.category))).slice(0, 5).map(category => (
+                    {Array.from(new Set(scoreBreakdown.map(s => s.category))).map(category => (
                         <button
                             key={category}
                             onClick={() => onToggleCategory(category)}
@@ -181,8 +188,8 @@ export function ResultsPanel({ result, visibleCategories, onToggleCategory }: Re
                                     <div className="px-3 pb-3 border-t border-[#233648]">
                                         <div className="pt-3">
                                             <div className="flex items-center justify-between text-xs text-[#92adc9] mb-1">
-                                                <span>Driving Time Analysis</span>
-                                                <span>Target: &lt; 10m</span>
+                                                <span>Category Score</span>
+                                                <span>{Math.round(score)}%</span>
                                             </div>
                                             <div className="h-2 bg-[#233648] rounded-full overflow-hidden">
                                                 <div
@@ -190,11 +197,11 @@ export function ResultsPanel({ result, visibleCategories, onToggleCategory }: Re
                                                     style={{ width: `${Math.min(score, 100)}%` }}
                                                 />
                                             </div>
-                                            <div className="flex justify-between mt-1 text-[10px]">
-                                                <span className="text-green-400">Best: 5m</span>
-                                                <span className="text-yellow-400">Optimal: 7m</span>
-                                                <span className="text-red-400">Worst: 15m</span>
-                                            </div>
+                                            {item.closestDistance && (
+                                                <div className="mt-1 text-[10px] text-[#92adc9]">
+                                                    Closest: {(item.closestDistance / 1609.34).toFixed(1)} mi
+                                                </div>
+                                            )}
                                         </div>
                                         <p className="text-[11px] text-[#92adc9] mt-2">{item.message}</p>
 
@@ -259,7 +266,7 @@ export function ResultsPanel({ result, visibleCategories, onToggleCategory }: Re
                 {/* Pro Tip */}
                 <div className="mt-4 p-3 rounded-lg bg-[#137fec]/10 border border-[#137fec]/20">
                     <p className="text-xs text-[#92adc9]">
-                        <span className="font-bold text-[#137fec]">Pro Tip:</span> Adjust your &ldquo;Max Tolerance&rdquo; in settings to recalculate these fitment scores based on new commute patterns.
+                        <span className="font-bold text-[#137fec]">Pro Tip:</span> Use filter pills above to focus on specific amenity categories, or adjust your preferences and re-analyze for updated scores.
                     </p>
                 </div>
             </div>
