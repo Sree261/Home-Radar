@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 ## Current Position
 
 Phase: 11 of 11 (Analyze Results Page UX Improvements)
-Plan: 1 of 1 in current phase
+Plan: 2 of 2 in current phase
 Status: Complete
-Last activity: 2026-02-09 - Phase 11-01 complete (data accuracy fixes and touch gestures)
+Last activity: 2026-02-09 - Phase 11-02 complete (panel-map cross-interaction)
 
-Progress: [█████████░] 94% (17/18 plans complete across milestone)
+Progress: [██████████] 100% (18/18 plans complete across milestone)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 17 (v1.2)
-- Average duration: 6.0 min
-- Total execution time: 1.8 hours
+- Total plans completed: 18 (v1.2)
+- Average duration: 5.8 min
+- Total execution time: 1.9 hours
 
 **By Phase:**
 
@@ -36,14 +36,14 @@ Progress: [█████████░] 94% (17/18 plans complete across mile
 | 08-ui-polish-hamburger-refinements | 1/1 | 8 min | 8 min |
 | 09-analyze-page-responsive-ux-polish | 1/1 | 5 min | 5 min |
 | 10-analysis-results-responsive-map-focus | 1/1 | 6 min | 6 min |
-| 11-analyze-results-page-ux-improvements | 1/1 | 4 min | 4 min |
+| 11-analyze-results-page-ux-improvements | 2/2 | 8 min | 4 min |
 
 **Recent Trend:**
-- Last plan: 11-01 (4 min)
-- Trend: Phase 11 complete - data accuracy fixes and touch drag gestures
+- Last plan: 11-02 (4 min)
+- Trend: Phase 11 complete - cross-interaction between panel and map
 
 *Updated after each plan completion*
-| Phase 11 P01 | 4 | 3 tasks | 2 files |
+| Phase 11 P02 | 4 | 1 task | 4 files |
 
 ## Accumulated Context
 
@@ -141,6 +141,13 @@ Recent decisions affecting current work:
 - 50px drag threshold for mobile bottom sheet expand/collapse balances sensitivity vs accidental triggers
 - Disable CSS transition during active drag to prevent visual jank
 
+**From 11-02:**
+- Lifted state pattern for cross-component coordination (selectedPlaceId and highlightedCategory in parent)
+- Auto-clear highlights after 3 seconds to prevent permanent selection state
+- Dual selection logic: map markers check both internal state and external prop for flexible highlighting
+- Programmatic scroll with delay: useEffect watching prop, setTimeout before scrollIntoView
+- Place items in panel use hover styling to indicate clickability
+
 ### Roadmap Evolution
 
 - Phase 11 added: Analyze Results Page UX Improvements
@@ -155,8 +162,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-09T07:35:22Z
-Stopped at: Completed 11-01-PLAN.md (data accuracy and touch gestures)
-Resume file: .planning/phases/11-analyze-results-page-ux-improvements/11-01-SUMMARY.md
+Last session: 2026-02-09T07:42:25Z
+Stopped at: Completed 11-02-PLAN.md (panel-map cross-interaction)
+Resume file: .planning/phases/11-analyze-results-page-ux-improvements/11-02-SUMMARY.md
 Next: Phase 7 (Google OAuth) — only remaining phase in v1.2
 
