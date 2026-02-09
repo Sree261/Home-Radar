@@ -68,6 +68,7 @@ Plans:
 - [ ] **Phase 8: UI Polish & Hamburger Refinements** - Hamburger icon position, menu cleanup, and landing navbar spacing
 - [x] **Phase 9: Analyze Page Responsive & UX Polish** - Map zoom button overlap fix, amenity selection auto-scroll, sticky search/browse buttons
 - [x] **Phase 10: Analysis Results Page Responsive & Map Focus** - Fix map placement issues on results page and ensure map zooms to user's analyzed location
+- [ ] **Phase 11: Analyze Results Page UX Improvements** - Fix data accuracy, amenity clarity, map-panel cross-interaction, and mobile drag gestures
 
 ## Phase Details
 
@@ -219,10 +220,27 @@ Plans:
 Plans:
 - [x] 10-01-PLAN.md — ResultsMap auto-fit-bounds and results page responsive layout fixes
 
+### Phase 11: Analyze Results Page UX Improvements
+**Goal:** Improve the analysis results page UX with accurate data display, better amenity clarity, map-panel cross-interaction, and mobile swipe gestures
+**Depends on:** Phase 10
+**Success Criteria** (what must be TRUE):
+  1. Score description dynamically reflects actual score (not always "aligns strongly")
+  2. Expanded amenity details show real data, not hardcoded driving times
+  3. All amenity categories appear as filter pills (no artificial limit)
+  4. Category name is the primary identifier in each breakdown item
+  5. Clicking a place in the panel highlights its marker on the map
+  6. Clicking a map marker scrolls the panel to that category
+  7. Mobile bottom sheet supports touch drag gestures
+**Plans:** 2 plans
+
+Plans:
+- [ ] 11-01-PLAN.md — Fix data accuracy, amenity clarity, filter pills, and mobile drag gesture
+- [ ] 11-02-PLAN.md — Map-panel cross-interaction (bidirectional highlight and scroll)
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 11
 
 > [!NOTE]
 > Phase 8 executes before Phase 7 (Google OAuth) as it addresses UI polish items.
@@ -238,6 +256,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 8. UI Polish & Hamburger Refinements | v1.2 | 1/1 | Complete | 2026-02-08 |
 | 9. Analyze Page Responsive & UX Polish | v1.2 | 1/1 | Complete | 2026-02-07 |
 | 10. Analysis Results Page Responsive & Map Focus | v1.2 | 1/1 | Complete | 2026-02-08 |
+| 11. Analyze Results Page UX Improvements | v1.2 | 0/2 | Not started | - |
 | 7. Google OAuth | v1.2 | 0/2 | Not started | - |
 
 ---
