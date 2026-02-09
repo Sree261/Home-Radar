@@ -9,9 +9,11 @@ interface ResultsSheetProps {
     className?: string;
     visibleCategories: Set<string>;
     onToggleCategory: (category: string) => void;
+    onPlaceClick?: (placeId: string) => void;
+    highlightedCategory?: string | null;
 }
 
-export function ResultsSheet({ result, className = "", visibleCategories, onToggleCategory }: ResultsSheetProps) {
+export function ResultsSheet({ result, className = "", visibleCategories, onToggleCategory, onPlaceClick, highlightedCategory }: ResultsSheetProps) {
     const [isExpanded, setIsExpanded] = useState(false);
     const [dragOffset, setDragOffset] = useState(0);
     const touchStartY = useRef(0);
@@ -89,6 +91,8 @@ export function ResultsSheet({ result, className = "", visibleCategories, onTogg
                     result={result}
                     visibleCategories={visibleCategories}
                     onToggleCategory={onToggleCategory}
+                    onPlaceClick={onPlaceClick}
+                    highlightedCategory={highlightedCategory}
                 />
 
                 {/* Expand Gradient Overlay (only when collapsed) */}

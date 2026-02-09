@@ -18,6 +18,8 @@ interface ResultsMapProps {
   className?: string;
   visibleCategories: Set<string>;
   onToggleCategory?: (category: string) => void;
+  selectedPlaceId?: string | null;
+  onMarkerClick?: (category: string) => void;
 }
 
 // Wrapper to match expected return shape for markers
@@ -35,7 +37,7 @@ function getCategoryStyle(category: string) {
  * - InfoWindow popups with amenity details
  * - Interactive legend with category filters
  */
-export function ResultsMap({ result, className = "", visibleCategories }: ResultsMapProps) {
+export function ResultsMap({ result, className = "", visibleCategories, selectedPlaceId, onMarkerClick }: ResultsMapProps) {
   const [selectedAmenities, setSelectedAmenities] = useState<AmenityResult[] | null>(
     null
   );
@@ -69,13 +71,27 @@ export function ResultsMap({ result, className = "", visibleCategories }: Result
 
     // Only fitBounds if we have amenities to show (otherwise just center on property)
     if (amenityCount > 0) {
-      map.fitBounds(bounds, { top: 80, right: 20, bottom: 20, left: 20 });
+      // Adjust padding based on screen size (handled via media queries in JS or fixed safe values)
+      // Mobile needs more bottom padding because of the ResultsSheet
+      const isMobile = window.innerWidth < 640;
+      map.fitBounds(bounds, {
+        top: 80,
+        right: 20,
+        bottom: isMobile ? 280 : 20, // More padding on bottom for mobile sheet
+        left: 20
+      });
 
-      // Cap maximum zoom to prevent over-zooming when amenities are very close
+      // Cap maximum zoom (too close) and minimum zoom (too wide)
       const listener = google.maps.event.addListenerOnce(map, 'idle', () => {
         const currentZoom = map.getZoom();
-        if (currentZoom && currentZoom > 16) {
-          map.setZoom(16);
+        if (currentZoom) {
+          if (currentZoom > 16) {
+            map.setZoom(16);
+          } else if (currentZoom < 13) {
+            // Prevent zooming out too far - keeps focus on property even if some amenities are off-screen
+            map.setZoom(13);
+            map.setCenter({ lat: result.coordinates.lat, lng: result.coordinates.lon });
+          }
         }
       });
     } else {
@@ -136,8 +152,11 @@ export function ResultsMap({ result, className = "", visibleCategories }: Result
             <AmenityMarker
               key={placeId}
               amenities={amenities}
-              onClick={() => setSelectedAmenities(amenities)}
-              isSelected={selectedAmenities?.[0].placeId === placeId}
+              onClick={() => {
+                setSelectedAmenities(amenities);
+                onMarkerClick?.(amenities[0].category);
+              }}
+              isSelected={selectedAmenities?.[0].placeId === placeId || selectedPlaceId === placeId}
             />
           ))}
 
@@ -159,7 +178,7 @@ export function ResultsMap({ result, className = "", visibleCategories }: Result
       </div>
 
       {/* Score overlay */}
-      <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-[#111a22]/95 backdrop-blur-sm rounded-xl border border-[#233648] p-3 sm:p-4 shadow-xl max-w-[200px] sm:max-w-none">
+      <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-[#111a22]/95 backdrop-blur-sm rounded-xl border border-[#233648] p-2 sm:p-4 shadow-xl max-w-[160px] sm:max-w-none">
         <div className="flex items-center gap-3">
           <div
             className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-lg sm:text-xl font-bold ${result.overallScore >= 70
@@ -174,7 +193,7 @@ export function ResultsMap({ result, className = "", visibleCategories }: Result
           <div>
             <p className="text-white font-semibold text-sm sm:text-base">Overall Score</p>
             <p className="text-[#92adc9] text-sm">
-              {result.totalAmenitiesFound} amenities found
+              {result.totalAmenitiesFound} found
             </p>
           </div>
         </div>

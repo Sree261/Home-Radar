@@ -1,18 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { PropertyAnalysisResponse } from "@/types";
 
 interface ResultsPanelProps {
     result: PropertyAnalysisResponse | null;
     visibleCategories: Set<string>;
     onToggleCategory: (category: string) => void;
+    onPlaceClick?: (placeId: string) => void;
+    highlightedCategory?: string | null;
 }
 
 /**
  * Results Panel - Shows score breakdown with enhanced design
  */
-export function ResultsPanel({ result, visibleCategories, onToggleCategory }: ResultsPanelProps) {
+export function ResultsPanel({ result, visibleCategories, onToggleCategory, onPlaceClick, highlightedCategory }: ResultsPanelProps) {
     const [expandedItems, setExpandedItems] = useState<Set<number>>(new Set([0]));
 
     if (!result) return null;
@@ -37,6 +39,20 @@ export function ResultsPanel({ result, visibleCategories, onToggleCategory }: Re
     const filteredBreakdown = visibleCategories.size > 0
         ? scoreBreakdown.filter(item => visibleCategories.has(item.category))
         : scoreBreakdown;
+
+    // Handle highlighted category from map marker click
+    useEffect(() => {
+        if (!highlightedCategory) return;
+        const index = filteredBreakdown.findIndex(item => item.category === highlightedCategory);
+        if (index === -1) return;
+        // Expand the item
+        setExpandedItems(prev => new Set(prev).add(index));
+        // Scroll to it
+        setTimeout(() => {
+            const el = document.getElementById(`breakdown-${highlightedCategory}`);
+            el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 100);
+    }, [highlightedCategory, filteredBreakdown]);
 
     const getScoreLabel = (score: number) => {
         if (score >= 85) return { label: "Excellent Match", color: "text-green-400" };
@@ -155,7 +171,7 @@ export function ResultsPanel({ result, visibleCategories, onToggleCategory }: Re
                         const places = amenitiesMap[item.category] || [];
 
                         return (
-                            <div key={i} className="rounded-lg bg-[#16212b] border border-[#233648] overflow-hidden">
+                            <div key={i} id={`breakdown-${item.category}`} className="rounded-lg bg-[#16212b] border border-[#233648] overflow-hidden">
                                 <button
                                     onClick={() => toggleExpanded(i)}
                                     className="w-full p-3 flex items-center justify-between hover:bg-[#1c2a36] transition-colors min-h-[44px]"
@@ -214,7 +230,11 @@ export function ResultsPanel({ result, visibleCategories, onToggleCategory }: Re
                                                     .sort((a, b) => (a.distance ?? Infinity) - (b.distance ?? Infinity))
                                                     .slice(0, 5)
                                                     .map((place, idx) => (
-                                                        <div key={place.placeId} className="flex items-start justify-between text-[11px] py-2 border-t border-[#233648]/50">
+                                                        <div
+                                                            key={place.placeId}
+                                                            onClick={() => onPlaceClick?.(place.placeId)}
+                                                            className="flex items-start justify-between text-[11px] py-2 border-t border-[#233648]/50 cursor-pointer hover:bg-[#1c2a36] transition-colors rounded px-2 -mx-2"
+                                                        >
                                                             <div className="flex-1">
                                                                 <p className="text-white font-medium">{place.name}</p>
                                                                 <div className="flex items-center gap-3 mt-1">

@@ -56,9 +56,17 @@ export default function AnalyzePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [showSuggestions, setShowSuggestions] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   // Tab state for Search vs Browse
   const [discoveryTab, setDiscoveryTab] = useState<"search" | "browse">("search");
+
+  // Pending preset confirmation state
+  const [pendingPreset, setPendingPreset] = useState<PresetBundle | null>(null);
+
+  // Cross-interaction state for map and panel synchronization
+  const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
+  const [highlightedCategory, setHighlightedCategory] = useState<string | null>(null);
 
   // Refs for auto-scroll
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -76,6 +84,13 @@ export default function AnalyzePage() {
     };
     fetchCategories();
   }, []);
+
+  // Auto-focus search input when switching to Search tab
+  useEffect(() => {
+    if (discoveryTab === "search" && searchInputRef.current) {
+      searchInputRef.current.focus();
+    }
+  }, [discoveryTab]);
 
   // Close suggestions on outside click
   useEffect(() => {
@@ -136,15 +151,17 @@ export default function AnalyzePage() {
 
   // Handler for preset bundle selection
   const handlePresetSelect = useCallback((bundle: PresetBundle) => {
-    // If there are existing preferences, clear them first
+    // If there are existing preferences, show inline confirmation
     if (preferences.length > 0) {
-      const confirmed = window.confirm(
-        `This will replace your ${preferences.length} current amenities with the "${bundle.name}" preset. Continue?`
-      );
-      if (!confirmed) return;
+      setPendingPreset(bundle);
+      return;
     }
+    // No existing preferences, apply directly
+    applyPreset(bundle);
+  }, [preferences.length]);
 
-    // Convert preset amenities to PreferenceCardData format
+  // Apply preset (called directly or after confirmation)
+  const applyPreset = useCallback((bundle: PresetBundle) => {
     const newPreferences: PreferenceCardData[] = bundle.amenities.map((entry) => ({
       amenityType: entry.amenityType,
       displayName: entry.amenityType.replace(/_/g, " "),
@@ -158,6 +175,7 @@ export default function AnalyzePage() {
     }));
 
     setPreferences(newPreferences);
+    setPendingPreset(null);
 
     // Auto-scroll to Active Amenities section after preset applies
     setTimeout(() => {
@@ -166,7 +184,12 @@ export default function AnalyzePage() {
         block: "start",
       });
     }, 100);
-  }, [preferences.length, setPreferences]);
+  }, [setPreferences]);
+
+  // Cancel pending preset
+  const cancelPendingPreset = useCallback(() => {
+    setPendingPreset(null);
+  }, []);
 
   const handleAnalyze = async () => {
     if (!selectedLocation) return;
@@ -244,6 +267,8 @@ export default function AnalyzePage() {
     setIsSaved(false);
     setSaveError(null);
     setVisibleCategories(new Set());
+    setSelectedPlaceId(null);
+    setHighlightedCategory(null);
   };
 
   const toggleCategory = (category: string) => {
@@ -257,6 +282,18 @@ export default function AnalyzePage() {
       return next;
     });
   };
+
+  const handlePlaceSelect = useCallback((placeId: string) => {
+    setSelectedPlaceId(placeId);
+    // Auto-clear after 3 seconds so the highlight isn't permanent
+    setTimeout(() => setSelectedPlaceId(null), 3000);
+  }, []);
+
+  const handleMarkerCategoryHighlight = useCallback((category: string) => {
+    setHighlightedCategory(category);
+    // Auto-clear after 3 seconds
+    setTimeout(() => setHighlightedCategory(null), 3000);
+  }, []);
 
   const handleSaveProperty = async () => {
     if (!analysisResult) return;
@@ -315,380 +352,410 @@ export default function AnalyzePage() {
       <div className="flex flex-col h-full overflow-x-hidden">
         {/* Header */}
         <header className="h-auto py-3 lg:h-16 flex-shrink-0 border-b border-[#233648] bg-[#111a22] z-30 px-4 lg:px-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 lg:gap-0">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight">
-            {viewMode === "select" ? "Search Configuration" : "Analysis Results"}
-          </h1>
-          <p className="text-xs text-[#92adc9]">
-            {viewMode === "select"
-              ? "Refine your search parameters."
-              : "Review your location analysis below."}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2 sm:gap-3">
-          {viewMode === "results" && (
-            <>
-              <button
-                onClick={handleBackToSelect}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#233648] hover:bg-[#233648] text-sm font-medium transition-colors min-h-[44px]"
-              >
-                <span className="material-symbols-outlined text-[20px]">arrow_back</span>
-                Back<span className="hidden sm:inline"> to Search</span>
-              </button>
-              {isSaved ? (
-                <a
-                  href="/history"
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-green-500/20 border border-green-500/30 text-green-400 text-sm font-medium transition-colors hover:bg-green-500/30 min-h-[44px]"
-                >
-                  <span className="material-symbols-outlined text-[20px] fill-1">check_circle</span>
-                  View Saved
-                </a>
-              ) : (
+          <div>
+            <h1 className="text-xl font-bold tracking-tight">
+              {viewMode === "select" ? "Search Configuration" : "Analysis Results"}
+            </h1>
+            <p className="text-xs text-[#92adc9]">
+              {viewMode === "select"
+                ? "Refine your search parameters."
+                : "Review your location analysis below."}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 sm:gap-3">
+            {viewMode === "results" && (
+              <>
                 <button
-                  onClick={handleSaveProperty}
-                  disabled={isSavingProperty}
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#233648] hover:bg-[#233648] text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]"
+                  onClick={handleBackToSelect}
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#233648] hover:bg-[#233648] text-sm font-medium transition-colors min-h-[44px]"
                 >
-                  {isSavingProperty ? (
-                    <>
-                      <span className="material-symbols-outlined text-[20px] animate-spin">progress_activity</span>
-                      Saving...
-                    </>
-                  ) : (
-                    <>
-                      <span className="material-symbols-outlined text-pink-500 text-[20px] fill-1">favorite</span>
-                      Save Property
-                    </>
-                  )}
+                  <span className="material-symbols-outlined text-[20px]">arrow_back</span>
+                  Back<span className="hidden sm:inline"> to Search</span>
                 </button>
-              )}
-            </>
-          )}
-          {viewMode === "select" && (
-            <>
-              <button
-                onClick={handleAnalyze}
-                disabled={!selectedLocation || preferences.length === 0}
-                className="hidden lg:flex items-center gap-2 px-4 lg:px-6 py-2 rounded-lg bg-[#137fec] hover:bg-[#137fec]/90 text-white text-xs lg:text-sm font-bold shadow-lg shadow-[#137fec]/20 transition-all hover:translate-y-[-1px] disabled:opacity-50 disabled:cursor-not-allowed w-full lg:w-auto justify-center"
-              >
-                <span className="material-symbols-outlined text-[18px] lg:text-[20px]">radar</span>
-                Analyze Location
-              </button>
-            </>
-          )}
-        </div>
-      </header>
+                {isSaved ? (
+                  <a
+                    href="/history"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-green-500/20 border border-green-500/30 text-green-400 text-sm font-medium transition-colors hover:bg-green-500/30 min-h-[44px]"
+                  >
+                    <span className="material-symbols-outlined text-[20px] fill-1">check_circle</span>
+                    View Saved
+                  </a>
+                ) : (
+                  <button
+                    onClick={handleSaveProperty}
+                    disabled={isSavingProperty}
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#233648] hover:bg-[#233648] text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]"
+                  >
+                    {isSavingProperty ? (
+                      <>
+                        <span className="material-symbols-outlined text-[20px] animate-spin">progress_activity</span>
+                        Saving...
+                      </>
+                    ) : (
+                      <>
+                        <span className="material-symbols-outlined text-pink-500 text-[20px] fill-1">favorite</span>
+                        Save Property
+                      </>
+                    )}
+                  </button>
+                )}
+              </>
+            )}
+            {viewMode === "select" && (
+              <>
+                <button
+                  onClick={handleAnalyze}
+                  disabled={!selectedLocation || preferences.length === 0}
+                  className="hidden lg:flex items-center gap-2 px-4 lg:px-6 py-2 rounded-lg bg-[#137fec] hover:bg-[#137fec]/90 text-white text-xs lg:text-sm font-bold shadow-lg shadow-[#137fec]/20 transition-all hover:translate-y-[-1px] disabled:opacity-50 disabled:cursor-not-allowed w-full lg:w-auto justify-center"
+                >
+                  <span className="material-symbols-outlined text-[18px] lg:text-[20px]">radar</span>
+                  Analyze Location
+                </button>
+              </>
+            )}
+          </div>
+        </header>
 
-      {/* Content */}
-      <div className="flex flex-col-reverse lg:flex-row flex-1 overflow-hidden">
-        {/* Left Panel - Preferences */}
-        <div className={`w-full lg:w-[420px] lg:max-w-[420px] lg:border-r border-t lg:border-t-0 border-[#233648] flex-col bg-[#111a22] z-10 shadow-xl lg:flex-none flex-1 overflow-hidden ${viewMode === 'results' ? 'hidden lg:flex' : 'flex h-[60vh] lg:h-auto'}`}>
-          {viewMode === "select" ? (
-            <>
-              {/* Scrollable Container for Select Mode */}
-              <div ref={scrollContainerRef} className="flex-1 overflow-y-auto pb-24 lg:pb-0">
-                {/* Preset Bundles Section */}
-                <div className="p-5 border-b border-[#233648]">
-                  <PresetBundles onSelectPreset={handlePresetSelect} />
-                </div>
+        {/* Content */}
+        <div className="flex flex-col-reverse lg:flex-row flex-1 overflow-hidden">
+          {/* Left Panel - Preferences */}
+          <div className={`w-full lg:w-[420px] lg:max-w-[420px] lg:border-r border-t lg:border-t-0 border-[#233648] flex-col bg-[#111a22] z-10 shadow-xl lg:flex-none flex-1 overflow-hidden ${viewMode === 'results' ? 'hidden lg:flex' : 'flex h-[60vh] lg:h-auto'}`}>
+            {viewMode === "select" ? (
+              <>
+                {/* Scrollable Container for Select Mode */}
+                <div ref={scrollContainerRef} className="flex-1 overflow-y-auto pb-24 lg:pb-0">
+                  {/* Preset Bundles Section */}
+                  <div className="p-5 pb-20 lg:pb-5 border-b border-[#233648] relative">
+                    <PresetBundles onSelectPreset={handlePresetSelect} disabled={!!pendingPreset} />
 
-                {/* Sticky Discovery Tabs */}
-                <div className="sticky top-0 z-20 bg-[#111a22] p-5 pb-0 border-b border-[#233648]">
-                  <div className="flex gap-1 p-1 mb-4 rounded-lg bg-[#0f1721]">
-                    <button
-                      onClick={() => setDiscoveryTab("search")}
-                      className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-md text-xs font-medium transition-all min-h-[44px] ${discoveryTab === "search"
-                        ? "bg-[#137fec] text-white shadow-sm"
-                        : "text-[#92adc9] hover:bg-[#233648] hover:text-white"
-                        }`}
-                    >
-                      <span className="material-symbols-outlined text-sm">search</span>
-                      Search
-                    </button>
-                    <button
-                      onClick={() => setDiscoveryTab("browse")}
-                      className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-md text-xs font-medium transition-all min-h-[44px] ${discoveryTab === "browse"
-                        ? "bg-[#137fec] text-white shadow-sm"
-                        : "text-[#92adc9] hover:bg-[#233648] hover:text-white"
-                        }`}
-                    >
-                      <span className="material-symbols-outlined text-sm">category</span>
-                      Browse
-                    </button>
-                  </div>
-                </div>
-
-                {/* Discovery Tab Content */}
-                <div className="p-5 border-b border-[#233648]">
-                  {discoveryTab === "search" ? (
-                    <div className="relative" ref={searchRef}>
-                      <div className="relative flex w-full items-center rounded-lg bg-[#1c2936] border border-transparent focus-within:border-[#137fec] transition-all">
-                        <div className="pl-3 text-[#5f748a]">
-                          <span className="material-symbols-outlined text-xl">search</span>
-                        </div>
-                        <input
-                          className="w-full h-10 bg-transparent border-none focus:ring-0 text-sm px-3 placeholder:text-[#5f748a] text-white"
-                          placeholder="Type amenity name (e.g. Gym)..."
-                          value={searchQuery}
-                          onChange={(e) => {
-                            setSearchQuery(e.target.value);
-                            setShowSuggestions(true);
-                          }}
-                          onFocus={() => setShowSuggestions(true)}
-                        />
-                        {searchQuery && (
+                    {/* Inline Confirmation UI */}
+                    {pendingPreset && (
+                      <div className="mt-4 p-4 rounded-xl bg-[#1c2936] border border-[#233648] animate-in fade-in slide-in-from-top-2 duration-200">
+                        <p className="text-sm text-white mb-3">
+                          Replace your <span className="font-bold text-[#137fec]">{preferences.length}</span> current amenities with the{" "}
+                          <span className="font-bold">&quot;{pendingPreset.name}&quot;</span> preset?
+                        </p>
+                        <div className="flex gap-2">
                           <button
-                            onClick={() => setSearchQuery("")}
-                            className="pr-2 text-[#5f748a] hover:text-white min-w-[44px] min-h-[44px] flex items-center justify-center"
+                            onClick={() => applyPreset(pendingPreset)}
+                            className="flex-1 py-2 px-4 rounded-lg bg-[#137fec] hover:bg-[#137fec]/90 text-white text-sm font-bold transition-colors min-h-[44px]"
                           >
-                            <span className="material-symbols-outlined text-xl">close</span>
+                            Replace
                           </button>
+                          <button
+                            onClick={cancelPendingPreset}
+                            className="flex-1 py-2 px-4 rounded-lg border border-[#233648] hover:bg-[#233648] text-white text-sm font-medium transition-colors min-h-[44px]"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Sticky Discovery Tabs */}
+                  <div className="sticky top-0 z-20 bg-[#111a22] p-5 pb-0 border-b border-[#233648]">
+                    <div className="flex gap-1 p-1 mb-4 rounded-lg bg-[#0f1721]">
+                      <button
+                        onClick={() => setDiscoveryTab("search")}
+                        className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-md text-xs font-medium transition-all min-h-[44px] ${discoveryTab === "search"
+                          ? "bg-[#137fec] text-white shadow-sm"
+                          : "text-[#92adc9] hover:bg-[#233648] hover:text-white"
+                          }`}
+                      >
+                        <span className="material-symbols-outlined text-sm">search</span>
+                        Search
+                      </button>
+                      <button
+                        onClick={() => setDiscoveryTab("browse")}
+                        className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-md text-xs font-medium transition-all min-h-[44px] ${discoveryTab === "browse"
+                          ? "bg-[#137fec] text-white shadow-sm"
+                          : "text-[#92adc9] hover:bg-[#233648] hover:text-white"
+                          }`}
+                      >
+                        <span className="material-symbols-outlined text-sm">category</span>
+                        Browse
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Discovery Tab Content */}
+                  <div className="p-5 border-b border-[#233648]">
+                    {discoveryTab === "search" ? (
+                      <div className="relative" ref={searchRef}>
+                        <div className="relative flex w-full items-center rounded-lg bg-[#1c2936] border border-transparent focus-within:border-[#137fec] transition-all">
+                          <div className="pl-3 text-[#5f748a]">
+                            <span className="material-symbols-outlined text-xl">search</span>
+                          </div>
+                          <input
+                            ref={searchInputRef}
+                            className="w-full h-10 bg-transparent border-none focus:ring-0 text-sm px-3 placeholder:text-[#5f748a] text-white"
+                            placeholder="Type amenity name (e.g. Gym)..."
+                            value={searchQuery}
+                            onChange={(e) => {
+                              setSearchQuery(e.target.value);
+                              setShowSuggestions(true);
+                            }}
+                            onFocus={() => setShowSuggestions(true)}
+                          />
+                          {searchQuery && (
+                            <button
+                              onClick={() => setSearchQuery("")}
+                              className="pr-2 text-[#5f748a] hover:text-white min-w-[44px] min-h-[44px] flex items-center justify-center"
+                            >
+                              <span className="material-symbols-outlined text-xl">close</span>
+                            </button>
+                          )}
+                        </div>
+
+                        {/* Search suggestions dropdown */}
+                        {showSuggestions && searchQuery && filteredCategories.length > 0 && (
+                          <ul className="absolute z-50 w-full mt-1 bg-[#1c2936] border border-[#233648] rounded-lg shadow-xl max-h-48 overflow-auto">
+                            {filteredCategories.slice(0, 8).map((cat) => {
+                              const config = getAmenityConfig(cat.name);
+                              return (
+                                <li
+                                  key={cat.id}
+                                  onClick={() => addPreference(cat)}
+                                  className="px-3 py-3 min-h-[44px] hover:bg-[#233648] cursor-pointer transition-colors flex items-center gap-3"
+                                >
+                                  <div className={`p-1.5 rounded ${colorClasses[config.color]}`}>
+                                    <span className="material-symbols-outlined text-sm">{config.icon}</span>
+                                  </div>
+                                  <span className="text-sm text-white">{cat.name}</span>
+                                </li>
+                              );
+                            })}
+                          </ul>
                         )}
                       </div>
-
-                      {/* Search suggestions dropdown */}
-                      {showSuggestions && searchQuery && filteredCategories.length > 0 && (
-                        <ul className="absolute z-50 w-full mt-1 bg-[#1c2936] border border-[#233648] rounded-lg shadow-xl max-h-48 overflow-auto">
-                          {filteredCategories.slice(0, 8).map((cat) => {
-                            const config = getAmenityConfig(cat.name);
-                            return (
-                              <li
-                                key={cat.id}
-                                onClick={() => addPreference(cat)}
-                                className="px-3 py-3 min-h-[44px] hover:bg-[#233648] cursor-pointer transition-colors flex items-center gap-3"
-                              >
-                                <div className={`p-1.5 rounded ${colorClasses[config.color]}`}>
-                                  <span className="material-symbols-outlined text-sm">{config.icon}</span>
-                                </div>
-                                <span className="text-sm text-white">{cat.name}</span>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      )}
-                    </div>
-                  ) : (
-                    <CategoryBrowser
-                      onSelectAmenity={addPreferenceByType}
-                      onRemoveAmenity={removePreference}
-                      selectedAmenities={preferences.map((p) => p.amenityType)}
-                    />
-                  )}
-                </div>
-
-                {/* Active Amenities Section in Select Mode */}
-                <div ref={activeAmenitiesRef} className="p-5 space-y-3">
-                  <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-sm font-bold uppercase tracking-wider text-[#92adc9]">
-                      Active Amenities ({preferences.length})
-                    </h3>
-                    <button
-                      onClick={() => setPreferences([])}
-                      className="text-xs text-[#137fec] hover:underline min-h-[44px] flex items-center px-2"
-                    >
-                      Reset All
-                    </button>
+                    ) : (
+                      <CategoryBrowser
+                        onSelectAmenity={addPreferenceByType}
+                        onRemoveAmenity={removePreference}
+                        selectedAmenities={preferences.map((p) => p.amenityType)}
+                      />
+                    )}
                   </div>
 
-                  {preferences.length === 0 ? (
-                    <div className="text-center py-8 text-[#92adc9]">
-                      <span className="material-symbols-outlined text-4xl mb-2 block opacity-50">
-                        filter_list_off
-                      </span>
-                      <p className="text-sm">No filters added yet</p>
-                      <p className="text-xs mt-1">Search above to add amenities</p>
+                  {/* Active Amenities Section in Select Mode */}
+                  <div ref={activeAmenitiesRef} className="p-5 space-y-3">
+                    <div className="flex items-center justify-between mb-2">
+                      <h3 className="text-sm font-bold uppercase tracking-wider text-[#92adc9]">
+                        Active Amenities ({preferences.length})
+                      </h3>
+                      <button
+                        onClick={() => setPreferences([])}
+                        className="text-xs text-[#137fec] hover:underline min-h-[44px] flex items-center px-2"
+                      >
+                        Reset All
+                      </button>
                     </div>
-                  ) : (
-                    preferences.map((pref) => {
-                      const config = getAmenityConfig(pref.amenityType);
-                      return (
-                        <div
-                          key={pref.amenityType}
-                          className="rounded-xl border border-[#233648] bg-[#16212b] p-4 shadow-sm hover:border-[#137fec]/30 transition-all"
-                        >
-                          {/* Header */}
-                          <div className="flex items-start justify-between mb-3">
-                            <div className="flex items-center gap-3">
-                              <div className={`p-2 rounded-lg ${colorClasses[config.color]}`}>
-                                <span className="material-symbols-outlined text-lg">{config.icon}</span>
-                              </div>
-                              <div>
-                                <h4 className="font-bold text-base leading-tight">{pref.displayName}</h4>
-                                <p className="text-[10px] text-[#92adc9] capitalize">{pref.amenityType.replace(/_/g, " ")}</p>
-                              </div>
-                            </div>
-                            <button
-                              onClick={() => removePreference(pref.amenityType)}
-                              className="text-slate-400 hover:text-red-500 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center opacity-100 sm:opacity-100"
-                            >
-                              <span className="material-symbols-outlined text-lg">close</span>
-                            </button>
-                          </div>
 
-                          {/* Priority Selector */}
-                          <div className="mb-3">
-                            <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5 block">
-                              Priority
-                            </label>
-                            <div className="grid grid-cols-3 bg-[#0f1721] rounded-lg p-1 gap-1">
-                              {(["MUST_HAVE", "IMPORTANT", "NICE_TO_HAVE"] as Priority[]).map((p) => (
-                                <button
-                                  key={p}
-                                  onClick={() => updatePreference(pref.amenityType, { priority: p })}
-                                  className={`text-[10px] py-1.5 rounded font-medium transition-colors min-h-[44px] ${pref.priority === p
-                                    ? p === "MUST_HAVE"
-                                      ? "bg-[#137fec] text-white font-bold shadow-sm"
-                                      : "bg-slate-700 text-white font-bold shadow-sm"
-                                    : "hover:bg-white/5 text-slate-400"
-                                    }`}
-                                >
-                                  {priorityLabels[p]}
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-
-                          {/* Distance Slider */}
-                          <div className="space-y-3">
-                            <div className="space-y-2">
-                              <div className="flex justify-between items-center text-xs">
-                                <span className="font-medium text-slate-300">Max Distance</span>
-                                <span className="font-bold text-white">
-                                  {metersToMiles(pref.maxDistance)}{" "}
-                                  <span className="text-[10px] font-normal text-slate-500">mi</span>
-                                </span>
+                    {preferences.length === 0 ? (
+                      <div className="text-center py-8 text-[#92adc9]">
+                        <span className="material-symbols-outlined text-4xl mb-2 block opacity-50">
+                          filter_list_off
+                        </span>
+                        <p className="text-sm">No filters added yet</p>
+                        <p className="text-xs mt-1">Search above to add amenities</p>
+                      </div>
+                    ) : (
+                      preferences.map((pref) => {
+                        const config = getAmenityConfig(pref.amenityType);
+                        return (
+                          <div
+                            key={pref.amenityType}
+                            className="rounded-xl border border-[#233648] bg-[#16212b] p-4 shadow-sm hover:border-[#137fec]/30 transition-all"
+                          >
+                            {/* Header */}
+                            <div className="flex items-start justify-between mb-3">
+                              <div className="flex items-center gap-3">
+                                <div className={`p-2 rounded-lg ${colorClasses[config.color]}`}>
+                                  <span className="material-symbols-outlined text-lg">{config.icon}</span>
+                                </div>
+                                <div>
+                                  <h4 className="font-bold text-base leading-tight">{pref.displayName}</h4>
+                                  <p className="text-[10px] text-[#92adc9] capitalize">{pref.amenityType.replace(/_/g, " ")}</p>
+                                </div>
                               </div>
-                              <input
-                                type="range"
-                                min="0.1"
-                                max="20"
-                                step="0.1"
-                                value={parseFloat(metersToMiles(pref.maxDistance))}
-                                onChange={(e) =>
-                                  updatePreference(pref.amenityType, {
-                                    maxDistance: milesToMeters(parseFloat(e.target.value)),
-                                  })
-                                }
-                                className="w-full"
-                              />
+                              <button
+                                onClick={() => removePreference(pref.amenityType)}
+                                className="text-slate-400 hover:text-red-500 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center opacity-100 sm:opacity-100"
+                              >
+                                <span className="material-symbols-outlined text-lg">close</span>
+                              </button>
                             </div>
 
-                            {/* Rating & Reviews */}
-                            <div className="grid grid-cols-2 gap-3">
-                              <div>
-                                <label className="text-[10px] font-medium text-[#92adc9] block mb-1">
-                                  Min Rating
-                                </label>
-                                <div className="flex items-center px-2 py-1.5 rounded bg-[#101922] border border-[#233648] min-h-[44px]">
-                                  <span className="material-symbols-outlined text-yellow-500 text-sm mr-1.5">
-                                    star
+                            {/* Priority Selector */}
+                            <div className="mb-3">
+                              <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5 block">
+                                Priority
+                              </label>
+                              <div className="grid grid-cols-3 bg-[#0f1721] rounded-lg p-1 gap-1">
+                                {(["MUST_HAVE", "IMPORTANT", "NICE_TO_HAVE"] as Priority[]).map((p) => (
+                                  <button
+                                    key={p}
+                                    onClick={() => updatePreference(pref.amenityType, { priority: p })}
+                                    className={`text-[10px] py-1.5 rounded font-medium transition-colors min-h-[44px] ${pref.priority === p
+                                      ? p === "MUST_HAVE"
+                                        ? "bg-[#137fec] text-white font-bold shadow-sm"
+                                        : "bg-slate-700 text-white font-bold shadow-sm"
+                                      : "hover:bg-white/5 text-slate-400"
+                                      }`}
+                                  >
+                                    {priorityLabels[p]}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+
+                            {/* Distance Slider */}
+                            <div className="space-y-3">
+                              <div className="space-y-2">
+                                <div className="flex justify-between items-center text-xs">
+                                  <span className="font-medium text-slate-300">Max Distance</span>
+                                  <span className="font-bold text-white">
+                                    {metersToMiles(pref.maxDistance)}{" "}
+                                    <span className="text-[10px] font-normal text-slate-500">mi</span>
                                   </span>
-                                  <input
-                                    type="number"
-                                    min="1"
-                                    max="5"
-                                    step="0.1"
-                                    value={pref.minRating || ""}
-                                    onChange={(e) =>
+                                </div>
+                                <input
+                                  type="range"
+                                  min="0.1"
+                                  max="20"
+                                  step="0.1"
+                                  value={parseFloat(metersToMiles(pref.maxDistance))}
+                                  onChange={(e) =>
+                                    updatePreference(pref.amenityType, {
+                                      maxDistance: milesToMeters(parseFloat(e.target.value)),
+                                    })
+                                  }
+                                  className="w-full"
+                                />
+                              </div>
+
+                              {/* Rating & Reviews */}
+                              <div className="grid grid-cols-2 gap-3">
+                                <div>
+                                  <label className="text-[10px] font-medium text-[#92adc9] block mb-1">
+                                    Min Rating
+                                  </label>
+                                  <div className="flex items-center px-2 py-1.5 rounded bg-[#101922] border border-[#233648] min-h-[44px]">
+                                    <span className="material-symbols-outlined text-yellow-500 text-sm mr-1.5">
+                                      star
+                                    </span>
+                                    <input
+                                      type="number"
+                                      min="1"
+                                      max="5"
+                                      step="0.1"
+                                      value={pref.minRating || ""}
+                                      onChange={(e) =>
+                                        updatePreference(pref.amenityType, {
+                                          minRating: e.target.value ? parseFloat(e.target.value) : undefined,
+                                        })
+                                      }
+                                      className="w-full bg-transparent border-none p-0 text-xs font-bold focus:ring-0"
+                                      placeholder="Any"
+                                    />
+                                  </div>
+                                </div>
+                                <div>
+                                  <label className="text-[10px] font-medium text-[#92adc9] block mb-1">
+                                    Reviews
+                                  </label>
+                                  <ReviewsPresetFilter
+                                    value={pref.minReviews}
+                                    onChange={(value) =>
                                       updatePreference(pref.amenityType, {
-                                        minRating: e.target.value ? parseFloat(e.target.value) : undefined,
+                                        minReviews: value,
                                       })
                                     }
-                                    className="w-full bg-transparent border-none p-0 text-xs font-bold focus:ring-0"
-                                    placeholder="Any"
                                   />
                                 </div>
                               </div>
-                              <div>
-                                <label className="text-[10px] font-medium text-[#92adc9] block mb-1">
-                                  Reviews
-                                </label>
-                                <ReviewsPresetFilter
-                                  value={pref.minReviews}
-                                  onChange={(value) =>
-                                    updatePreference(pref.amenityType, {
-                                      minReviews: value,
-                                    })
-                                  }
-                                />
-                              </div>
                             </div>
                           </div>
-                        </div>
-                      );
-                    })
-                  )}
+                        );
+                      })
+                    )}
+                  </div>
                 </div>
+              </>
+            ) : (
+              <ResultsPanel
+                result={analysisResult}
+                visibleCategories={visibleCategories}
+                onToggleCategory={toggleCategory}
+                onPlaceClick={handlePlaceSelect}
+                highlightedCategory={highlightedCategory}
+              />
+            )}
+          </div>
+
+          {/* Right Panel - Map */}
+          <div className={`flex-1 relative bg-[#0d141c] overflow-hidden flex flex-col ${viewMode === 'results'
+            ? 'h-full min-h-0'
+            : 'min-h-[40vh] h-[40vh] lg:h-auto'
+            }`}>
+            {/* Error Display */}
+            {error && (
+              <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 bg-red-500/90 text-white px-4 py-2 rounded-lg shadow-lg">
+                {error}
+                <button onClick={() => setError(null)} className="ml-3 hover:text-red-200">
+                  <span className="material-symbols-outlined text-sm">close</span>
+                </button>
               </div>
-            </>
-          ) : (
-            <ResultsPanel
+            )}
+
+            {/* Save Success/Error Notifications */}
+            {saveError && (
+              <div className="absolute top-16 left-1/2 -translate-x-1/2 z-30 bg-red-500/90 text-white px-4 py-2 rounded-lg shadow-lg">
+                {saveError}
+              </div>
+            )}
+
+            {viewMode === "select" ? (
+              <div className="flex-1 p-4">
+                <LocationPicker
+                  onLocationSelect={setSelectedLocation}
+                  initialLocation={selectedLocation}
+                  className="h-full flex flex-col"
+                />
+              </div>
+            ) : (
+              analysisResult && (
+                <div className="flex-1 p-2 sm:p-4">
+                  <ResultsMap
+                    result={analysisResult}
+                    className="h-full"
+                    visibleCategories={visibleCategories}
+                    onToggleCategory={toggleCategory}
+                    selectedPlaceId={selectedPlaceId}
+                    onMarkerClick={handleMarkerCategoryHighlight}
+                  />
+                </div>
+              )
+            )}
+          </div>
+
+        </div>
+
+        {/* Mobile Results Sheet - Placed outside flex container to ensure fixed positioning works */}
+        {viewMode === "results" && (
+          <div className="lg:hidden">
+            <ResultsSheet
               result={analysisResult}
               visibleCategories={visibleCategories}
               onToggleCategory={toggleCategory}
+              onPlaceClick={handlePlaceSelect}
+              highlightedCategory={highlightedCategory}
             />
-          )}
-        </div>
+          </div>
+        )}
 
-        {/* Right Panel - Map */}
-        <div className={`flex-1 relative bg-[#0d141c] overflow-hidden flex flex-col ${
-          viewMode === 'results'
-            ? 'h-full min-h-0'
-            : 'min-h-[40vh] h-[40vh] lg:h-auto'
-        }`}>
-          {/* Error Display */}
-          {error && (
-            <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 bg-red-500/90 text-white px-4 py-2 rounded-lg shadow-lg">
-              {error}
-              <button onClick={() => setError(null)} className="ml-3 hover:text-red-200">
-                <span className="material-symbols-outlined text-sm">close</span>
-              </button>
-            </div>
-          )}
-
-          {/* Save Success/Error Notifications */}
-          {saveError && (
-            <div className="absolute top-16 left-1/2 -translate-x-1/2 z-30 bg-red-500/90 text-white px-4 py-2 rounded-lg shadow-lg">
-              {saveError}
-            </div>
-          )}
-
-          {viewMode === "select" ? (
-            <div className="flex-1 p-4">
-              <LocationPicker
-                onLocationSelect={setSelectedLocation}
-                initialLocation={selectedLocation}
-                className="h-full flex flex-col"
-              />
-            </div>
-          ) : (
-            analysisResult && (
-              <div className="flex-1 p-2 sm:p-4">
-                <ResultsMap
-                  result={analysisResult}
-                  className="h-full"
-                  visibleCategories={visibleCategories}
-                  onToggleCategory={toggleCategory}
-                />
-              </div>
-            )
-          )}
-        </div>
-
-      </div>
-
-      {/* Mobile Results Sheet - Placed outside flex container to ensure fixed positioning works */}
-      {viewMode === "results" && (
-        <div className="lg:hidden">
-          <ResultsSheet
-            result={analysisResult}
-            visibleCategories={visibleCategories}
-            onToggleCategory={toggleCategory}
-          />
-        </div>
-      )}
-
-      {/* Mobile Sticky Footer for Analysis */}
+        {/* Mobile Sticky Footer for Analysis */}
         {viewMode === "select" && (
           <div className="fixed bottom-0 left-0 right-0 p-4 bg-[#111a22] border-t border-[#233648] lg:hidden z-50">
             <button
