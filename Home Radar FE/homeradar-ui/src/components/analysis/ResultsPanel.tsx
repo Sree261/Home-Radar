@@ -165,7 +165,7 @@ export function ResultsPanel({ result, visibleCategories, onToggleCategory }: Re
                                         <div className="text-left">
                                             <div className="flex items-center gap-2">
                                                 <span className="font-medium text-white text-sm capitalize">
-                                                    {item.closestPlaceName || item.category.replace(/_/g, " ")}
+                                                    {item.category.replace(/_/g, " ")}
                                                 </span>
                                                 <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${score >= 80 ? "bg-green-500/20 text-green-400" :
                                                     score >= 60 ? "bg-yellow-500/20 text-yellow-400" :
@@ -175,7 +175,8 @@ export function ResultsPanel({ result, visibleCategories, onToggleCategory }: Re
                                                 </span>
                                             </div>
                                             <p className="text-[11px] text-[#92adc9]">
-                                                {item.closestDistance ? `${(item.closestDistance / 1609.34).toFixed(1)} mi` : ""} • {item.category.replace(/_/g, " ")}
+                                                {item.closestDistance ? `${(item.closestDistance / 1609.34).toFixed(1)} mi` : ""}
+                                                {item.closestPlaceName ? ` • ${item.closestPlaceName}` : ""}
                                             </p>
                                         </div>
                                     </div>
