@@ -9,18 +9,18 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 
 ## Current Position
 
-Phase: 11 of 11 (Analyze Results Page UX Improvements)
-Plan: 2 of 2 in current phase
+Phase: 7 of 11 (Google OAuth)
+Plan: 1 of 1 in current phase
 Status: Complete
-Last activity: 2026-02-09 - Phase 11-02 complete (panel-map cross-interaction)
+Last activity: 2026-02-09 - Phase 07-01 complete (Google OAuth backend integration)
 
-Progress: [██████████] 100% (18/18 plans complete across milestone)
+Progress: [██████████] 100% (19/19 plans complete across milestone)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 18 (v1.2)
-- Average duration: 5.8 min
+- Total plans completed: 19 (v1.2)
+- Average duration: 5.6 min
 - Total execution time: 1.9 hours
 
 **By Phase:**
@@ -33,17 +33,18 @@ Progress: [██████████] 100% (18/18 plans complete across mil
 | 04-analyze-page-results-map | 2/2 | 11 min | 5.5 min |
 | 05-user-profile | 2/2 | 10 min | 5 min |
 | 06-user-flows | 1/1 | 7 min | 7 min |
+| 07-google-oauth | 1/1 | 3 min | 3 min |
 | 08-ui-polish-hamburger-refinements | 1/1 | 8 min | 8 min |
 | 09-analyze-page-responsive-ux-polish | 1/1 | 5 min | 5 min |
 | 10-analysis-results-responsive-map-focus | 1/1 | 6 min | 6 min |
 | 11-analyze-results-page-ux-improvements | 2/2 | 8 min | 4 min |
 
 **Recent Trend:**
-- Last plan: 11-02 (4 min)
-- Trend: Phase 11 complete - cross-interaction between panel and map
+- Last plan: 07-01 (3 min)
+- Trend: Phase 7 complete - Google OAuth backend integration
 
 *Updated after each plan completion*
-| Phase 11 P02 | 4 | 1 task | 4 files |
+| Phase 07 P01 | 3 | 2 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -148,6 +149,12 @@ Recent decisions affecting current work:
 - Programmatic scroll with delay: useEffect watching prop, setTimeout before scrollIntoView
 - Place items in panel use hover styling to indicate clickability
 
+**From 07-01:**
+- Use client-side Google Identity Services + backend token verification instead of Spring OAuth2 redirect flow (SPA architecture requires JWT exchange, not redirects)
+- Prevent email collision between LOCAL and GOOGLE providers with 409 conflict error (no silent account merging)
+- Store Google's sub (subject) as oauthId, not email (Google user ID is immutable, email can change)
+- Set password=null for OAuth users to prevent LOCAL login attempts
+
 ### Roadmap Evolution
 
 - Phase 11 added: Analyze Results Page UX Improvements
@@ -158,12 +165,12 @@ None yet.
 
 ### Blockers/Concerns
 
-- OAuth backend (Spring OAuth2 Client) exists but unwired; Phase 7 needs state assessment
+None - all v1.2 milestone phases complete.
 
 ## Session Continuity
 
-Last session: 2026-02-09T07:42:25Z
-Stopped at: Completed 11-02-PLAN.md (panel-map cross-interaction)
-Resume file: .planning/phases/11-analyze-results-page-ux-improvements/11-02-SUMMARY.md
-Next: Phase 7 (Google OAuth) — only remaining phase in v1.2
+Last session: 2026-02-09T11:34:37Z
+Stopped at: Completed 07-01-PLAN.md (Google OAuth backend integration)
+Resume file: .planning/phases/07-google-oauth/07-01-SUMMARY.md
+Next: v1.2 milestone complete - all 19 plans executed
 
