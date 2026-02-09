@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, useRef, useCallback, Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -22,6 +22,7 @@ function LoginContent() {
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
   const [googleButtonReady, setGoogleButtonReady] = useState(false);
+  const googleBtnRef = useRef<HTMLDivElement>(null);
 
   // Preserve redirect param for register link
   const redirectParam = searchParams.get('redirect');
@@ -47,7 +48,7 @@ function LoginContent() {
     }
   };
 
-  const handleGoogleResponse = async (response: { credential: string }) => {
+  const handleGoogleResponse = useCallback(async (response: { credential: string }) => {
     try {
       await googleLogin(response.credential);
 
@@ -61,12 +62,12 @@ function LoginContent() {
     } catch {
       // Error is handled by the store
     }
-  };
+  }, [googleLogin, searchParams, router]);
 
   // Initialize Google Sign-In
   useEffect(() => {
     const initializeGoogleSignIn = () => {
-      if (typeof window !== 'undefined' && window.google) {
+      if (typeof window !== 'undefined' && window.google && googleBtnRef.current) {
         const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
         if (!clientId) {
           console.warn('NEXT_PUBLIC_GOOGLE_CLIENT_ID not configured');
@@ -78,16 +79,13 @@ function LoginContent() {
           callback: handleGoogleResponse,
         });
 
-        const buttonDiv = document.getElementById('google-signin-btn');
-        if (buttonDiv) {
-          window.google.accounts.id.renderButton(buttonDiv, {
-            theme: 'filled_black',
-            size: 'large',
-            width: '400',
-            text: 'signin_with',
-          });
-          setGoogleButtonReady(true);
-        }
+        window.google.accounts.id.renderButton(googleBtnRef.current, {
+          theme: 'filled_black',
+          size: 'large',
+          width: '400',
+          text: 'signin_with',
+        });
+        setGoogleButtonReady(true);
       }
     };
 
@@ -104,7 +102,7 @@ function LoginContent() {
 
       return () => clearInterval(checkGoogle);
     }
-  }, []);
+  }, [handleGoogleResponse]);
 
   return (
     <div className="min-h-[100dvh] flex flex-col lg:flex-row bg-[#101922]">
@@ -271,8 +269,10 @@ function LoginContent() {
 
           {/* Google Sign-In Button */}
           <div className="w-full flex justify-center">
-            <div id="google-signin-btn" className="w-full max-w-[400px]">
-              {/* Fallback button while Google button loads */}
+            <div className="w-full max-w-[400px]">
+              {/* GIS renders into this div — React must not manage its children */}
+              <div ref={googleBtnRef} className={googleButtonReady ? '' : 'hidden'} />
+              {/* Fallback button shown while GIS loads */}
               {!googleButtonReady && (
                 <button
                   type="button"

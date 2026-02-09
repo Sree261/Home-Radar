@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, useRef, useCallback, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuthStore } from "@/stores/authStore";
@@ -23,6 +23,7 @@ function RegisterContent() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [validationError, setValidationError] = useState("");
   const [googleButtonReady, setGoogleButtonReady] = useState(false);
+  const googleBtnRef = useRef<HTMLDivElement>(null);
 
   // Preserve redirect param for login link
   const redirectParam = searchParams.get('redirect');
@@ -60,7 +61,7 @@ function RegisterContent() {
     }
   };
 
-  const handleGoogleResponse = async (response: { credential: string }) => {
+  const handleGoogleResponse = useCallback(async (response: { credential: string }) => {
     try {
       await googleLogin(response.credential);
 
@@ -74,12 +75,12 @@ function RegisterContent() {
     } catch {
       // Error is handled by the store
     }
-  };
+  }, [googleLogin, searchParams, router]);
 
   // Initialize Google Sign-In
   useEffect(() => {
     const initializeGoogleSignIn = () => {
-      if (typeof window !== 'undefined' && window.google) {
+      if (typeof window !== 'undefined' && window.google && googleBtnRef.current) {
         const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
         if (!clientId) {
           console.warn('NEXT_PUBLIC_GOOGLE_CLIENT_ID not configured');
@@ -91,16 +92,13 @@ function RegisterContent() {
           callback: handleGoogleResponse,
         });
 
-        const buttonDiv = document.getElementById('google-signup-btn');
-        if (buttonDiv) {
-          window.google.accounts.id.renderButton(buttonDiv, {
-            theme: 'filled_black',
-            size: 'large',
-            width: '400',
-            text: 'signup_with',
-          });
-          setGoogleButtonReady(true);
-        }
+        window.google.accounts.id.renderButton(googleBtnRef.current, {
+          theme: 'filled_black',
+          size: 'large',
+          width: '400',
+          text: 'signup_with',
+        });
+        setGoogleButtonReady(true);
       }
     };
 
@@ -117,7 +115,7 @@ function RegisterContent() {
 
       return () => clearInterval(checkGoogle);
     }
-  }, []);
+  }, [handleGoogleResponse]);
 
   const displayError = validationError || error;
 
@@ -268,8 +266,10 @@ function RegisterContent() {
 
           {/* Google Sign-Up Button */}
           <div className="w-full flex justify-center mb-6">
-            <div id="google-signup-btn" className="w-full max-w-[400px]">
-              {/* Fallback button while Google button loads */}
+            <div className="w-full max-w-[400px]">
+              {/* GIS renders into this div — React must not manage its children */}
+              <div ref={googleBtnRef} className={googleButtonReady ? '' : 'hidden'} />
+              {/* Fallback button shown while GIS loads */}
               {!googleButtonReady && (
                 <button
                   type="button"
