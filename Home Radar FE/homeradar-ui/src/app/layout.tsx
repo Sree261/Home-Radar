@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Space_Grotesk, Noto_Sans } from "next/font/google";
 import { AuthHydrationProvider } from "@/components/providers/AuthHydrationProvider";
 import "./globals.css";
@@ -47,6 +48,8 @@ export default function RootLayout({
         className={`${spaceGrotesk.variable} ${notoSans.variable} font-display antialiased bg-[#101922] text-white min-h-dvh overflow-x-hidden`}
         suppressHydrationWarning
       >
+        {/* Google Identity Services */}
+        <Script src="https://accounts.google.com/gsi/client" strategy="afterInteractive" />
         <AuthHydrationProvider>{children}</AuthHydrationProvider>
       </body>
     </html>

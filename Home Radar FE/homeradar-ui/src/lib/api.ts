@@ -74,6 +74,13 @@ export const authApi = {
     });
   },
 
+  googleLogin: async (idToken: string): Promise<AuthResponse> => {
+    return fetchApi<AuthResponse>("/api/auth/google", {
+      method: "POST",
+      body: JSON.stringify({ idToken }),
+    });
+  },
+
   logout: () => {
     if (typeof window !== "undefined") {
       localStorage.removeItem("token");
