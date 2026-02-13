@@ -44,11 +44,8 @@ export const useAuthStore = create<AuthState>()(
         try {
           const response = await authApi.login({ email, password });
           localStorage.setItem("token", response.token);
-          if (response.refreshToken) {
-            localStorage.setItem("refreshToken", response.refreshToken);
-          }
           set({
-            user: response.user,
+            user: { id: 0, email: response.email, name: response.name, emailVerified: false, authProvider: "LOCAL" },
             token: response.token,
             isAuthenticated: true,
             isLoading: false,
@@ -67,11 +64,8 @@ export const useAuthStore = create<AuthState>()(
         try {
           const response = await authApi.register({ email, password, name });
           localStorage.setItem("token", response.token);
-          if (response.refreshToken) {
-            localStorage.setItem("refreshToken", response.refreshToken);
-          }
           set({
-            user: response.user,
+            user: { id: 0, email: response.email, name: response.name, emailVerified: false, authProvider: "LOCAL" },
             token: response.token,
             isAuthenticated: true,
             isLoading: false,
@@ -91,11 +85,8 @@ export const useAuthStore = create<AuthState>()(
         try {
           const response = await authApi.googleLogin(idToken);
           localStorage.setItem("token", response.token);
-          if (response.refreshToken) {
-            localStorage.setItem("refreshToken", response.refreshToken);
-          }
           set({
-            user: response.user,
+            user: { id: 0, email: response.email, name: response.name, emailVerified: true, authProvider: "GOOGLE" },
             token: response.token,
             isAuthenticated: true,
             isLoading: false,
