@@ -103,44 +103,38 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
             ))}
         </nav>
 
-        {/* Footer - Settings & User */}
+        {/* Footer - User Info & Logout */}
         <div className="p-3 border-t border-[#233648]">
-          {/* Profile */}
-          <Link
-            href="/profile"
-            className="flex items-center gap-3 min-h-[44px] px-3 py-3 rounded-lg text-[#92adc9] hover:bg-[#1c2a36] hover:text-white transition-colors group mb-3"
-            onClick={onClose}
-          >
-            <span className="material-symbols-outlined text-xl">person</span>
-            <span className="font-medium text-sm">Profile</span>
-          </Link>
-
-          {/* User Info */}
           <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#1c2a36]/50">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#137fec] to-purple-500 flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
-              {_hasHydrated
-                ? user?.name?.charAt(0).toUpperCase() || "U"
-                : "U"}
-            </div>
-            <div className="flex flex-col overflow-hidden flex-1">
-              <span className="text-sm font-medium leading-tight text-white truncate">
-                {_hasHydrated ? user?.name || "Alex Morgan" : "User"}
-              </span>
-              <span className="text-xs text-[#92adc9] truncate">
-                {_hasHydrated
-                  ? user?.email || "alex.m@example.com"
-                  : "user@example.com"}
-              </span>
-            </div>
+            <Link
+              href="/profile"
+              onClick={onClose}
+              className="flex items-center gap-3 flex-1 overflow-hidden rounded-md hover:bg-[#233648]/50 -m-1 p-1 transition-colors"
+            >
+              <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#137fec] to-purple-500 flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
+                {_hasHydrated ? user?.name?.charAt(0).toUpperCase() || "U" : "U"}
+              </div>
+              <div className="flex flex-col overflow-hidden flex-1">
+                <span className="text-sm font-medium leading-tight text-white truncate">
+                  {_hasHydrated ? user?.name || "User" : "User"}
+                </span>
+                {(_hasHydrated ? user?.email : null) && (
+                  <span className="text-xs text-[#92adc9] truncate">
+                    {user?.email}
+                  </span>
+                )}
+              </div>
+            </Link>
             <button
               onClick={() => {
                 logout();
                 router.push('/');
               }}
-              className="flex touch-target items-center justify-center rounded-lg hover:bg-[#233648] text-[#92adc9] hover:text-white transition-colors"
-              title="Logout"
+              className="flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-lg hover:bg-red-500/10 text-[#92adc9] hover:text-red-400 transition-colors flex-shrink-0"
+              title="Log out"
             >
               <span className="material-symbols-outlined text-lg">logout</span>
+              <span className="text-xs font-medium">Log out</span>
             </button>
           </div>
         </div>
