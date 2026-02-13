@@ -1,0 +1,25 @@
+# Local Development Profile
+# Activate with: SPRING_PROFILES_ACTIVE=local or --spring.profiles.active=local
+
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://ep-green-violet-a1qjdone-pooler.ap-southeast-1.aws.neon.tech/homeradar?sslmode=require
+    username: neondb_owner
+    password: npg_EPzh8QMUAc6s
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+# Logging - verbose for development
+logging:
+  level:
+    root: INFO
+    com.sree.homeradar: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

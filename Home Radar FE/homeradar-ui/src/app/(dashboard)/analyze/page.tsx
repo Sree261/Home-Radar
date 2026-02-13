@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import type { Priority, PreferenceInput, PropertyAnalysisResponse, AmenityCategory, PreferenceCardData } from "@/types";
 import { MapProvider } from "@/components/providers";
 import { LocationPicker, ResultsMap, type SelectedLocation } from "@/components/map";
-import { LoadingScreen, PresetBundles, CategoryBrowser, ReviewsPresetFilter, ResultsPanel, ResultsSheet } from "@/components/analysis";
+import { LoadingScreen, PresetBundles, CategoryBrowser, ReviewsPresetFilter, ResultsPanel, ResultsSheet, ConfigSheet } from "@/components/analysis";
 import { analysisApi, categoriesApi } from "@/lib/api";
 import { saveProperty, isPropertySaved } from "@/lib/api/savedProperties";
 import { getAmenityStyle, colorClasses } from "@/lib/amenityConfig";
@@ -71,6 +71,8 @@ export default function AnalyzePage() {
   // Refs for auto-scroll
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const activeAmenitiesRef = useRef<HTMLDivElement>(null);
+  const confirmationRef = useRef<HTMLDivElement>(null);
+  const presetsRef = useRef<HTMLDivElement>(null);
 
   // Fetch available categories on mount
   useEffect(() => {
@@ -101,6 +103,29 @@ export default function AnalyzePage() {
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Auto-scroll to confirmation when preset is selected (mobile only)
+  useEffect(() => {
+    if (pendingPreset && confirmationRef.current) {
+      // Only scroll on mobile viewports
+      const isMobile = window.innerWidth < 640;
+      if (isMobile) {
+        setTimeout(() => {
+          confirmationRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+        }, 100);
+      }
+    }
+  }, [pendingPreset]);
+
+  // Reset scroll position to top on mount (mobile ConfigSheet should show presets first)
+  useEffect(() => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0;
+    }
   }, []);
 
   // Filter categories based on search
@@ -189,6 +214,17 @@ export default function AnalyzePage() {
   // Cancel pending preset
   const cancelPendingPreset = useCallback(() => {
     setPendingPreset(null);
+
+    // Scroll back to presets on mobile
+    const isMobile = window.innerWidth < 640;
+    if (isMobile) {
+      setTimeout(() => {
+        presetsRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }, 100);
+    }
   }, []);
 
   const handleAnalyze = async () => {
@@ -418,33 +454,45 @@ export default function AnalyzePage() {
 
         {/* Content */}
         <div className="flex flex-col-reverse lg:flex-row flex-1 overflow-hidden">
-          {/* Left Panel - Preferences */}
-          <div className={`w-full lg:w-[420px] lg:max-w-[420px] lg:border-r border-t lg:border-t-0 border-[#233648] flex-col bg-[#111a22] z-10 shadow-xl lg:flex-none flex-1 overflow-hidden ${viewMode === 'results' ? 'hidden lg:flex' : 'flex h-[60vh] lg:h-auto'}`}>
+          {/* Left Panel - Preferences (Desktop Only) */}
+          <div className={`hidden lg:flex w-full lg:w-[420px] lg:max-w-[420px] lg:border-r border-t lg:border-t-0 border-[#233648] flex-col bg-[#111a22] z-10 shadow-xl lg:flex-none flex-1 overflow-hidden ${viewMode === 'results' ? 'lg:flex' : 'flex'}`}>
             {viewMode === "select" ? (
               <>
                 {/* Scrollable Container for Select Mode */}
                 <div ref={scrollContainerRef} className="flex-1 overflow-y-auto pb-24 lg:pb-0">
                   {/* Preset Bundles Section */}
-                  <div className="p-5 pb-20 lg:pb-5 border-b border-[#233648] relative">
-                    <PresetBundles onSelectPreset={handlePresetSelect} disabled={!!pendingPreset} />
+                  <div ref={presetsRef} className="p-5 pb-20 lg:pb-5 border-b border-[#233648] relative">
+                    <PresetBundles
+                      onSelectPreset={handlePresetSelect}
+                      disabled={!!pendingPreset}
+                      selectedBundleId={pendingPreset?.id}
+                    />
 
                     {/* Inline Confirmation UI */}
                     {pendingPreset && (
-                      <div className="mt-4 p-4 rounded-xl bg-[#1c2936] border border-[#233648] animate-in fade-in slide-in-from-top-2 duration-200">
-                        <p className="text-sm text-white mb-3">
-                          Replace your <span className="font-bold text-[#137fec]">{preferences.length}</span> current amenities with the{" "}
-                          <span className="font-bold">&quot;{pendingPreset.name}&quot;</span> preset?
-                        </p>
+                      <div ref={confirmationRef} className="mt-4 p-4 rounded-xl bg-[#137fec]/10 border-2 border-[#137fec] animate-in fade-in slide-in-from-top-2 duration-200">
+                        <div className="flex items-start gap-3 mb-3">
+                          <span className="material-symbols-outlined text-2xl text-[#137fec] flex-shrink-0">check_circle</span>
+                          <div className="flex-1">
+                            <p className="text-sm font-bold text-white mb-1">
+                              Apply "{pendingPreset.name}" preset?
+                            </p>
+                            <p className="text-xs text-[#92adc9]">
+                              This will replace your {preferences.length} current {preferences.length === 1 ? 'amenity' : 'amenities'}
+                            </p>
+                          </div>
+                        </div>
                         <div className="flex gap-2">
                           <button
                             onClick={() => applyPreset(pendingPreset)}
-                            className="flex-1 py-2 px-4 rounded-lg bg-[#137fec] hover:bg-[#137fec]/90 text-white text-sm font-bold transition-colors min-h-[44px]"
+                            className="flex-1 py-3 px-4 rounded-lg bg-[#137fec] hover:bg-[#137fec]/90 text-white text-sm font-bold transition-colors min-h-[44px] flex items-center justify-center gap-2"
                           >
-                            Replace
+                            <span className="material-symbols-outlined text-lg">check</span>
+                            Apply Preset
                           </button>
                           <button
                             onClick={cancelPendingPreset}
-                            className="flex-1 py-2 px-4 rounded-lg border border-[#233648] hover:bg-[#233648] text-white text-sm font-medium transition-colors min-h-[44px]"
+                            className="flex-1 py-3 px-4 rounded-lg border border-[#233648] hover:bg-[#233648] text-white text-sm font-medium transition-colors min-h-[44px]"
                           >
                             Cancel
                           </button>
@@ -752,6 +800,285 @@ export default function AnalyzePage() {
               onPlaceClick={handlePlaceSelect}
               highlightedCategory={highlightedCategory}
             />
+          </div>
+        )}
+
+        {/* Mobile Config Sheet - Placed outside flex container to ensure fixed positioning works */}
+        {viewMode === "select" && (
+          <div className="lg:hidden">
+            <ConfigSheet>
+              <div ref={scrollContainerRef} className="flex-1 overflow-y-auto">
+                {/* Preset Bundles Section */}
+                <div ref={presetsRef} className="p-5 pb-20 lg:pb-5 border-b border-[#233648] relative">
+                  <PresetBundles
+                    onSelectPreset={handlePresetSelect}
+                    disabled={!!pendingPreset}
+                    selectedBundleId={pendingPreset?.id}
+                  />
+
+                  {/* Inline Confirmation UI */}
+                  {pendingPreset && (
+                    <div ref={confirmationRef} className="mt-4 p-4 rounded-xl bg-[#137fec]/10 border-2 border-[#137fec] animate-in fade-in slide-in-from-top-2 duration-200">
+                      <div className="flex items-start gap-3 mb-3">
+                        <span className="material-symbols-outlined text-2xl text-[#137fec] flex-shrink-0">check_circle</span>
+                        <div className="flex-1">
+                          <p className="text-sm font-bold text-white mb-1">
+                            Apply "{pendingPreset.name}" preset?
+                          </p>
+                          <p className="text-xs text-[#92adc9]">
+                            This will replace your {preferences.length} current {preferences.length === 1 ? 'amenity' : 'amenities'}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => applyPreset(pendingPreset)}
+                          className="flex-1 py-3 px-4 rounded-lg bg-[#137fec] hover:bg-[#137fec]/90 text-white text-sm font-bold transition-colors min-h-[44px] flex items-center justify-center gap-2"
+                        >
+                          <span className="material-symbols-outlined text-lg">check</span>
+                          Apply Preset
+                        </button>
+                        <button
+                          onClick={cancelPendingPreset}
+                          className="flex-1 py-3 px-4 rounded-lg border border-[#233648] hover:bg-[#233648] text-white text-sm font-medium transition-colors min-h-[44px]"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Sticky Discovery Tabs */}
+                <div className="sticky top-0 z-20 bg-[#111a22] p-5 pb-0 border-b border-[#233648]">
+                  <div className="flex gap-1 p-1 mb-4 rounded-lg bg-[#0f1721]">
+                    <button
+                      onClick={() => setDiscoveryTab("search")}
+                      className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-md text-xs font-medium transition-all min-h-[44px] ${discoveryTab === "search"
+                        ? "bg-[#137fec] text-white shadow-sm"
+                        : "text-[#92adc9] hover:bg-[#233648] hover:text-white"
+                        }`}
+                    >
+                      <span className="material-symbols-outlined text-sm">search</span>
+                      Search
+                    </button>
+                    <button
+                      onClick={() => setDiscoveryTab("browse")}
+                      className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-md text-xs font-medium transition-all min-h-[44px] ${discoveryTab === "browse"
+                        ? "bg-[#137fec] text-white shadow-sm"
+                        : "text-[#92adc9] hover:bg-[#233648] hover:text-white"
+                        }`}
+                    >
+                      <span className="material-symbols-outlined text-sm">category</span>
+                      Browse
+                    </button>
+                  </div>
+                </div>
+
+                {/* Discovery Tab Content */}
+                <div className="p-5 border-b border-[#233648]">
+                  {discoveryTab === "search" ? (
+                    <div className="relative" ref={searchRef}>
+                      <div className="relative flex w-full items-center rounded-lg bg-[#1c2936] border border-transparent focus-within:border-[#137fec] transition-all">
+                        <div className="pl-3 text-[#5f748a]">
+                          <span className="material-symbols-outlined text-xl">search</span>
+                        </div>
+                        <input
+                          ref={searchInputRef}
+                          className="w-full h-10 bg-transparent border-none focus:ring-0 text-sm px-3 placeholder:text-[#5f748a] text-white"
+                          placeholder="Type amenity name (e.g. Gym)..."
+                          value={searchQuery}
+                          onChange={(e) => {
+                            setSearchQuery(e.target.value);
+                            setShowSuggestions(true);
+                          }}
+                          onFocus={() => setShowSuggestions(true)}
+                        />
+                        {searchQuery && (
+                          <button
+                            onClick={() => setSearchQuery("")}
+                            className="pr-2 text-[#5f748a] hover:text-white min-w-[44px] min-h-[44px] flex items-center justify-center"
+                          >
+                            <span className="material-symbols-outlined text-xl">close</span>
+                          </button>
+                        )}
+                      </div>
+
+                      {/* Search suggestions dropdown */}
+                      {showSuggestions && searchQuery && filteredCategories.length > 0 && (
+                        <ul className="absolute z-50 w-full mt-1 bg-[#1c2936] border border-[#233648] rounded-lg shadow-xl max-h-48 overflow-auto">
+                          {filteredCategories.slice(0, 8).map((cat) => {
+                            const config = getAmenityConfig(cat.name);
+                            return (
+                              <li
+                                key={cat.id}
+                                onClick={() => addPreference(cat)}
+                                className="px-3 py-3 min-h-[44px] hover:bg-[#233648] cursor-pointer transition-colors flex items-center gap-3"
+                              >
+                                <div className={`p-1.5 rounded ${colorClasses[config.color]}`}>
+                                  <span className="material-symbols-outlined text-sm">{config.icon}</span>
+                                </div>
+                                <span className="text-sm text-white">{cat.name}</span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
+                    </div>
+                  ) : (
+                    <CategoryBrowser
+                      onSelectAmenity={addPreferenceByType}
+                      onRemoveAmenity={removePreference}
+                      selectedAmenities={preferences.map((p) => p.amenityType)}
+                    />
+                  )}
+                </div>
+
+                {/* Active Amenities Section in Select Mode */}
+                <div ref={activeAmenitiesRef} className="p-5 space-y-3 pb-24">
+                  <div className="flex items-center justify-between mb-2">
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-[#92adc9]">
+                      Active Amenities ({preferences.length})
+                    </h3>
+                    <button
+                      onClick={() => setPreferences([])}
+                      className="text-xs text-[#137fec] hover:underline min-h-[44px] flex items-center px-2"
+                    >
+                      Reset All
+                    </button>
+                  </div>
+
+                  {preferences.length === 0 ? (
+                    <div className="text-center py-8 text-[#92adc9]">
+                      <span className="material-symbols-outlined text-4xl mb-2 block opacity-50">
+                        filter_list_off
+                      </span>
+                      <p className="text-sm">No filters added yet</p>
+                      <p className="text-xs mt-1">Search above to add amenities</p>
+                    </div>
+                  ) : (
+                    preferences.map((pref) => {
+                      const config = getAmenityConfig(pref.amenityType);
+                      return (
+                        <div
+                          key={pref.amenityType}
+                          className="rounded-xl border border-[#233648] bg-[#16212b] p-4 shadow-sm hover:border-[#137fec]/30 transition-all"
+                        >
+                          {/* Preference card content - abbreviated for brevity, keeping same structure as desktop */}
+                          <div className="flex items-start justify-between mb-3">
+                            <div className="flex items-center gap-3">
+                              <div className={`p-2 rounded-lg ${colorClasses[config.color]}`}>
+                                <span className="material-symbols-outlined text-lg">{config.icon}</span>
+                              </div>
+                              <div>
+                                <h4 className="font-bold text-base leading-tight">{pref.displayName}</h4>
+                                <p className="text-[10px] text-[#92adc9] capitalize">{pref.amenityType.replace(/_/g, " ")}</p>
+                              </div>
+                            </div>
+                            <button
+                              onClick={() => removePreference(pref.amenityType)}
+                              className="text-slate-400 hover:text-red-500 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                            >
+                              <span className="material-symbols-outlined text-lg">close</span>
+                            </button>
+                          </div>
+
+                          {/* Priority Selector */}
+                          <div className="mb-3">
+                            <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5 block">
+                              Priority
+                            </label>
+                            <div className="grid grid-cols-3 bg-[#0f1721] rounded-lg p-1 gap-1">
+                              {(["MUST_HAVE", "IMPORTANT", "NICE_TO_HAVE"] as Priority[]).map((p) => (
+                                <button
+                                  key={p}
+                                  onClick={() => updatePreference(pref.amenityType, { priority: p })}
+                                  className={`text-[10px] py-1.5 rounded font-medium transition-colors min-h-[44px] ${pref.priority === p
+                                    ? p === "MUST_HAVE"
+                                      ? "bg-[#137fec] text-white font-bold shadow-sm"
+                                      : "bg-slate-700 text-white font-bold shadow-sm"
+                                    : "hover:bg-white/5 text-slate-400"
+                                    }`}
+                                >
+                                  {priorityLabels[p]}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Distance Slider */}
+                          <div className="space-y-3">
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center text-xs">
+                                <span className="font-medium text-slate-300">Max Distance</span>
+                                <span className="font-bold text-white">
+                                  {metersToMiles(pref.maxDistance)}{" "}
+                                  <span className="text-[10px] font-normal text-slate-500">mi</span>
+                                </span>
+                              </div>
+                              <input
+                                type="range"
+                                min="0.1"
+                                max="20"
+                                step="0.1"
+                                value={parseFloat(metersToMiles(pref.maxDistance))}
+                                onChange={(e) =>
+                                  updatePreference(pref.amenityType, {
+                                    maxDistance: milesToMeters(parseFloat(e.target.value)),
+                                  })
+                                }
+                                className="w-full"
+                              />
+                            </div>
+
+                            {/* Rating & Reviews */}
+                            <div className="grid grid-cols-2 gap-3">
+                              <div>
+                                <label className="text-[10px] font-medium text-[#92adc9] block mb-1">
+                                  Min Rating
+                                </label>
+                                <div className="flex items-center px-2 py-1.5 rounded bg-[#101922] border border-[#233648] min-h-[44px]">
+                                  <span className="material-symbols-outlined text-yellow-500 text-sm mr-1.5">
+                                    star
+                                  </span>
+                                  <input
+                                    type="number"
+                                    min="1"
+                                    max="5"
+                                    step="0.1"
+                                    value={pref.minRating || ""}
+                                    onChange={(e) =>
+                                      updatePreference(pref.amenityType, {
+                                        minRating: e.target.value ? parseFloat(e.target.value) : undefined,
+                                      })
+                                    }
+                                    className="w-full bg-transparent border-none p-0 text-xs font-bold focus:ring-0"
+                                    placeholder="Any"
+                                  />
+                                </div>
+                              </div>
+                              <div>
+                                <label className="text-[10px] font-medium text-[#92adc9] block mb-1">
+                                  Reviews
+                                </label>
+                                <ReviewsPresetFilter
+                                  value={pref.minReviews}
+                                  onChange={(value) =>
+                                    updatePreference(pref.amenityType, {
+                                      minReviews: value,
+                                    })
+                                  }
+                                />
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+            </ConfigSheet>
           </div>
         )}
 

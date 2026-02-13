@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saved Properties - Home Radar</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1e2936", // Slightly lighter than bg-dark for cards
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white font-display overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Sidebar Navigation -->
+<div class="hidden md:flex flex-col w-72 bg-surface-dark/50 dark:bg-[#111a22] border-r border-[#e5e7eb] dark:border-[#233648] shrink-0">
+<div class="flex flex-col h-full p-4 justify-between">
+<div class="flex flex-col gap-6">
+<!-- Brand -->
+<div class="px-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">radar</span>
+<h1 class="text-xl font-bold tracking-tight">Home Radar</h1>
+</div>
+<p class="text-[#92adc9] text-xs font-normal pl-9">User Dashboard</p>
+</div>
+<!-- Nav Links -->
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#92adc9] hover:bg-[#233648] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-white">search</span>
+<p class="text-sm font-medium leading-normal">Search</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg bg-primary/10 border border-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">bookmark</span>
+<p class="text-sm font-medium leading-normal">Saved Properties</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#92adc9] hover:bg-[#233648] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-white">manage_accounts</span>
+<p class="text-sm font-medium leading-normal">Account Settings</p>
+</a>
+</div>
+</div>
+<!-- User Profile -->
+<div class="flex items-center gap-3 px-3 py-3 mt-auto rounded-lg border border-[#233648] bg-[#1a2632]">
+<div class="h-10 w-10 rounded-full bg-gradient-to-tr from-primary to-purple-500 shrink-0" data-alt="User Avatar Abstract Gradient"></div>
+<div class="flex flex-col overflow-hidden">
+<p class="text-sm font-bold truncate">Alex Morgan</p>
+<p class="text-xs text-[#92adc9] truncate">alex.m@example.com</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Mobile Header (Visible only on small screens) -->
+<div class="md:hidden flex items-center justify-between p-4 border-b border-[#233648] bg-[#111a22]">
+<span class="material-symbols-outlined text-white">menu</span>
+<span class="text-lg font-bold">Home Radar</span>
+<div class="h-8 w-8 rounded-full bg-primary" data-alt="User Avatar"></div>
+</div>
+<main class="flex-1 overflow-y-auto p-4 md:p-8 lg:p-12 scroll-smooth">
+<div class="max-w-[1200px] mx-auto flex flex-col gap-8">
+<!-- Header Section -->
+<div class="flex flex-col gap-2">
+<div class="flex flex-wrap justify-between items-end gap-4">
+<div class="flex flex-col gap-2">
+<h2 class="text-3xl md:text-4xl font-black tracking-tight">Saved Properties</h2>
+<p class="text-[#92adc9] text-base font-normal max-w-2xl">Review your previously analyzed locations and fitment scores. Deep dive into your reports.</p>
+</div>
+</div>
+</div>
+<!-- Controls Toolbar -->
+<div class="flex flex-col lg:flex-row gap-4 lg:items-center justify-between bg-surface-light dark:bg-[#1a2632] p-4 rounded-xl border border-transparent dark:border-[#233648]">
+<!-- Search -->
+<div class="flex-1 max-w-md">
+<label class="flex w-full items-center h-10 rounded-lg bg-background-light dark:bg-[#233648] overflow-hidden focus-within:ring-2 focus-within:ring-primary/50">
+<div class="flex items-center justify-center pl-3 text-[#92adc9]">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full bg-transparent border-none text-sm text-[#111418] dark:text-white placeholder:text-[#92adc9] focus:ring-0 h-full px-3" placeholder="Filter by address, city or zip..."/>
+</label>
+</div>
+<!-- Filters & View Toggle -->
+<div class="flex flex-wrap items-center gap-3">
+<!-- Chips -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#233648] text-white text-xs font-medium hover:bg-[#2c4258] transition whitespace-nowrap border border-transparent hover:border-primary/30">
+<span>Sort: Newest</span>
+<span class="material-symbols-outlined text-[16px]">keyboard_arrow_down</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/20 text-primary border border-primary/30 text-xs font-medium whitespace-nowrap">
+<span>Score: High to Low</span>
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<div class="w-px h-6 bg-[#233648] mx-1 hidden sm:block"></div>
+<!-- Segmented View Toggle -->
+<div class="flex bg-[#233648] p-1 rounded-lg shrink-0">
+<button aria-label="Grid View" class="p-1.5 rounded bg-[#111a22] shadow text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+</button>
+<button aria-label="List View" class="p-1.5 rounded text-[#92adc9] hover:text-white flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[20px]">view_list</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Property Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1: High Score -->
+<article class="group relative flex flex-col rounded-xl bg-surface-light dark:bg-[#1a2632] border border-transparent dark:border-[#233648] overflow-hidden hover:shadow-lg hover:shadow-primary/5 hover:border-primary/50 transition-all duration-300">
+<!-- Map Thumbnail -->
+<div class="relative h-48 w-full overflow-hidden bg-[#233648]">
+<img alt="Map thumbnail" class="h-full w-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" data-alt="Map view of Austin city streets" data-location="Austin, TX" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFVLIPdLQC8EOH5-xwH9tms10ZGBzuIRGrsIL9kdkz4rdfx6zaCUBjhwSSFu96d5VifbbHvK4ynuyBY1Tw205sOMQdUYOZ-2hEzC1zweR4DOLPcu7qWN-DFzUru2oY_iB-Wo4bw9m01MkSy5UzACWulR9RTDT0OjeDCT_n52Ii5BcPY5IfzDNZTTF3SAFugbGCOxk6pMlV7Z5rk5afloTsMcpZ3Pz_JTZ2atn_lu2lieHA0LLAkZhjvjn_DDtj32g2qP7oNuYEp6E1"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1a2632] to-transparent opacity-60"></div>
+<!-- Score Badge -->
+<div class="absolute top-3 right-3 flex items-center gap-1 bg-[#111a22]/90 backdrop-blur-sm border border-emerald-500/50 rounded-full pl-1.5 pr-3 py-1 shadow-lg">
+<div class="flex items-center justify-center h-6 w-6 rounded-full bg-emerald-500 text-[#111a22] font-bold text-xs">92</div>
+<span class="text-emerald-400 text-xs font-bold uppercase tracking-wider">Excellent</span>
+</div>
+</div>
+<!-- Content -->
+<div class="p-5 flex flex-col gap-4 flex-1">
+<div>
+<h3 class="text-xl font-bold text-[#111418] dark:text-white truncate group-hover:text-primary transition-colors">123 Maple Ave</h3>
+<div class="flex items-center gap-1 text-[#92adc9] text-sm mt-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Austin, TX 78701</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-xs font-medium text-[#92adc9] border-t border-[#233648] pt-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Oct 12, 2023</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">square_foot</span>
+<span>2,400 sqft</span>
+</div>
+</div>
+<div class="mt-auto pt-2 flex items-center gap-3">
+<button class="flex-1 bg-primary text-white text-sm font-bold py-2.5 px-4 rounded-lg hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20 transition-all flex items-center justify-center gap-2">
+<span>View Analysis</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="h-10 w-10 flex items-center justify-center rounded-lg border border-[#233648] text-[#92adc9] hover:text-red-400 hover:border-red-400/30 hover:bg-red-400/10 transition-colors" title="Delete Property">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2: Mid Score -->
+<article class="group relative flex flex-col rounded-xl bg-surface-light dark:bg-[#1a2632] border border-transparent dark:border-[#233648] overflow-hidden hover:shadow-lg hover:shadow-primary/5 hover:border-primary/50 transition-all duration-300">
+<div class="relative h-48 w-full overflow-hidden bg-[#233648]">
+<img alt="Map thumbnail" class="h-full w-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" data-alt="Aerial map view of New York City grid" data-location="New York, NY" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRp5l6v7I3P9HsPlBq7iyZTxXauf04Qi__tBriI-BqL6yj1m4cDZtDMwEvXfB1Y4oHSlk2en1i1SVX_K8wWu-vA1p_m0A8Mc7hSJJBdPf0eQ7GzHQipjps5t8pUhwS2-m_B14opr-RJ2QiXM1taLI3dGhR6J6Ldc4pPkM5AtN7Kz5hte6vw286MujmPF9msxqaYhxT5WWdOKkKEhoMpLPVnQDDdcttIBfbar00hZF0tluTyOEdZychR37b6hFEpOAcSAwEbCUeSYg1"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1a2632] to-transparent opacity-60"></div>
+<div class="absolute top-3 right-3 flex items-center gap-1 bg-[#111a22]/90 backdrop-blur-sm border border-yellow-500/50 rounded-full pl-1.5 pr-3 py-1 shadow-lg">
+<div class="flex items-center justify-center h-6 w-6 rounded-full bg-yellow-500 text-[#111a22] font-bold text-xs">78</div>
+<span class="text-yellow-400 text-xs font-bold uppercase tracking-wider">Good</span>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-4 flex-1">
+<div>
+<h3 class="text-xl font-bold text-[#111418] dark:text-white truncate group-hover:text-primary transition-colors">88 Ocean Dr</h3>
+<div class="flex items-center gap-1 text-[#92adc9] text-sm mt-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Miami, FL 33139</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-xs font-medium text-[#92adc9] border-t border-[#233648] pt-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Sep 28, 2023</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">square_foot</span>
+<span>1,850 sqft</span>
+</div>
+</div>
+<div class="mt-auto pt-2 flex items-center gap-3">
+<button class="flex-1 bg-primary text-white text-sm font-bold py-2.5 px-4 rounded-lg hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20 transition-all flex items-center justify-center gap-2">
+<span>View Analysis</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="h-10 w-10 flex items-center justify-center rounded-lg border border-[#233648] text-[#92adc9] hover:text-red-400 hover:border-red-400/30 hover:bg-red-400/10 transition-colors" title="Delete Property">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 3: Low Score -->
+<article class="group relative flex flex-col rounded-xl bg-surface-light dark:bg-[#1a2632] border border-transparent dark:border-[#233648] overflow-hidden hover:shadow-lg hover:shadow-primary/5 hover:border-primary/50 transition-all duration-300">
+<div class="relative h-48 w-full overflow-hidden bg-[#233648]">
+<img alt="Map thumbnail" class="h-full w-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" data-alt="Urban map view showing city layout" data-location="San Jose, CA" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-A5B2rYiA1SQ6ECrTtpKe9R9SxhwBANKIeFZ24I0-BfO58qw80OmK-dXomyJXA20d6aAUPTF0KVln1Q-8oJxNvXwqU0l0pipkbOAn95virhNQhEO4rGcLVRIn02aR7Sm6FuHK7LqmlUKqalcFyNrX3oSVP01IxM9O2ESV9qshvWVi6uIkyy_knlSxfM6Ny9XM33zO2UvnRPvLUtGm_-V2gRoozr3ivkjJzilHRSb707ppFBtZ6g77HMJv1l8tYz49eGpyDSiXyalA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1a2632] to-transparent opacity-60"></div>
+<div class="absolute top-3 right-3 flex items-center gap-1 bg-[#111a22]/90 backdrop-blur-sm border border-orange-500/50 rounded-full pl-1.5 pr-3 py-1 shadow-lg">
+<div class="flex items-center justify-center h-6 w-6 rounded-full bg-orange-500 text-[#111a22] font-bold text-xs">64</div>
+<span class="text-orange-400 text-xs font-bold uppercase tracking-wider">Average</span>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-4 flex-1">
+<div>
+<h3 class="text-xl font-bold text-[#111418] dark:text-white truncate group-hover:text-primary transition-colors">404 Tech Park Blvd</h3>
+<div class="flex items-center gap-1 text-[#92adc9] text-sm mt-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>San Jose, CA 95110</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-xs font-medium text-[#92adc9] border-t border-[#233648] pt-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Oct 10, 2023</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">square_foot</span>
+<span>3,100 sqft</span>
+</div>
+</div>
+<div class="mt-auto pt-2 flex items-center gap-3">
+<button class="flex-1 bg-primary text-white text-sm font-bold py-2.5 px-4 rounded-lg hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20 transition-all flex items-center justify-center gap-2">
+<span>View Analysis</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="h-10 w-10 flex items-center justify-center rounded-lg border border-[#233648] text-[#92adc9] hover:text-red-400 hover:border-red-400/30 hover:bg-red-400/10 transition-colors" title="Delete Property">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 4: New / Pending -->
+<article class="group relative flex flex-col rounded-xl bg-surface-light dark:bg-[#1a2632] border border-transparent dark:border-[#233648] overflow-hidden hover:shadow-lg hover:shadow-primary/5 hover:border-primary/50 transition-all duration-300">
+<div class="relative h-48 w-full overflow-hidden bg-[#233648]">
+<img alt="Map thumbnail" class="h-full w-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" data-alt="Satellite map view of rural area" data-location="Denver, CO" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxypoHKFw8szz-Ioym9SNG24-BWHKO6adqNLj9B_yCDzl2zAD8ofUPsOedalOnb_9COdCmmvVy7dnCtAUJqZaUtdIVdoD6hgrGssaISmVBAMc4YDm6GNi5ekezQE3bowY5V3Q54pkY6Bz71hUSLmZh3sxFrJk6htploJYC23ZHvDpgeUukbPZ-6d51-CigAJA0b8Ajwe-M3VMXr9KlslYq_g06pInxuzr3jewOqPTdzac_MLkiwAxyadj4sL7ehbnC5Gfq2H0czvua"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1a2632] to-transparent opacity-60"></div>
+<div class="absolute top-3 right-3 flex items-center gap-1 bg-[#111a22]/90 backdrop-blur-sm border border-blue-500/50 rounded-full pl-1.5 pr-3 py-1 shadow-lg">
+<div class="flex items-center justify-center h-6 w-6 rounded-full bg-blue-500 text-white font-bold text-xs"><span class="material-symbols-outlined text-[14px]">hourglass_top</span></div>
+<span class="text-blue-400 text-xs font-bold uppercase tracking-wider">Pending</span>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-4 flex-1">
+<div>
+<h3 class="text-xl font-bold text-[#111418] dark:text-white truncate group-hover:text-primary transition-colors">77 Mountain View Rd</h3>
+<div class="flex items-center gap-1 text-[#92adc9] text-sm mt-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Denver, CO 80202</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-xs font-medium text-[#92adc9] border-t border-[#233648] pt-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Just now</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">square_foot</span>
+<span>1,500 sqft</span>
+</div>
+</div>
+<div class="mt-auto pt-2 flex items-center gap-3">
+<button class="flex-1 bg-[#233648] text-white text-sm font-bold py-2.5 px-4 rounded-lg hover:bg-[#2c4258] transition-all flex items-center justify-center gap-2">
+<span>Processing...</span>
+</button>
+<button class="h-10 w-10 flex items-center justify-center rounded-lg border border-[#233648] text-[#92adc9] hover:text-red-400 hover:border-red-400/30 hover:bg-red-400/10 transition-colors" title="Delete Property">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Add New Placeholder -->
+<article class="group relative flex flex-col items-center justify-center text-center rounded-xl bg-transparent border-2 border-dashed border-[#233648] min-h-[400px] cursor-pointer hover:border-primary/50 hover:bg-[#233648]/30 transition-all duration-300">
+<div class="h-16 w-16 rounded-full bg-[#233648] group-hover:bg-primary group-hover:text-white flex items-center justify-center transition-colors mb-4 text-[#92adc9]">
+<span class="material-symbols-outlined text-3xl">add_location</span>
+</div>
+<h3 class="text-lg font-bold text-white mb-1">Analyze New Property</h3>
+<p class="text-[#92adc9] text-sm px-8">Start a new search to get a fitment score.</p>
+</article>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

@@ -194,3 +194,21 @@ FOUND: 84669ef (Task 2 - responsive layout)
 - analyze/page.tsx: overflow-x-hidden wrapper present, h-full min-h-0 present, p-2 sm:p-4 present
 
 All claims in SUMMARY validated against actual file contents and git history.
+
+## Post-UAT Fixes (Gap Closures)
+
+### Issues Addressed (from 10-UAT.md)
+
+1. **Map Zoom & Visibility on Mobile**
+   - **Fix:** Reduced `ResultsSheet` collapsed height from `min(450px, 55vh)` to `min(300px, 35vh)` to reveal more map area.
+   - **Fix:** Added dynamic bottom padding (`280px` on mobile) to `fitBounds` to ensure markers aren't hidden behind the sheet.
+   - **Fix:** Added `minZoom` floor of 13 to `ResultsMap` to prevent map from zooming out too far when amenities are distant.
+
+2. **Map Visibility**
+   - **Fix:** Optimized score overlay for mobile (reduced padding, hidden duplicate text).
+
+3. **Horizontal Scrollbar**
+   - **Fix:** Added `overflow-x: hidden` to global `html` and `body` styles to prevent accidental scroll from map overlays.
+
+**Verification Status:**
+- Ready for re-verification.

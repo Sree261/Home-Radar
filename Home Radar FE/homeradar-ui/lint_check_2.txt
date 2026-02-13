@@ -1,0 +1,9 @@
+
+C:\Projects\Property Detective\Home Radar FE\homeradar-ui\src\components\map\ResultsMap.tsx
+  12:3  warning  'ScoreBreakdown' is defined but never used                                                      @typescript-eslint/no-unused-vars
+  52:5  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/exhaustive-deps')
+  57:5  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/exhaustive-deps')
+
+✖ 3 problems (0 errors, 3 warnings)
+  0 errors and 2 warnings potentially fixable with the `--fix` option.
+

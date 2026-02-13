@@ -36,6 +36,25 @@ public class UserController {
         return ResponseEntity.ok(userService.findAll());
     }
 
+    // NOTE: /me endpoints MUST come before /{id} endpoint
+    // Otherwise Spring matches "me" as the {id} path variable and fails to parse as
+    // Long
+    @GetMapping("/me")
+    public ResponseEntity<UserProfileResponse> getCurrentUserProfile(
+            @AuthenticationPrincipal UserDetails userDetails) {
+        User user = getCurrentUser(userDetails);
+        return ResponseEntity.ok(UserProfileResponse.fromUser(user));
+    }
+
+    @PutMapping("/me")
+    public ResponseEntity<UserProfileResponse> updateCurrentUserProfile(
+            @Valid @RequestBody UpdateProfileRequest request,
+            @AuthenticationPrincipal UserDetails userDetails) {
+        User user = getCurrentUser(userDetails);
+        User updated = userService.updateName(user.getId(), request.getName());
+        return ResponseEntity.ok(UserProfileResponse.fromUser(updated));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<User> getById(@PathVariable Long id) {
         return userService.findById(id)
@@ -66,22 +85,6 @@ public class UserController {
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         userService.delete(id);
         return ResponseEntity.noContent().build();
-    }
-
-    @GetMapping("/me")
-    public ResponseEntity<UserProfileResponse> getCurrentUserProfile(
-            @AuthenticationPrincipal UserDetails userDetails) {
-        User user = getCurrentUser(userDetails);
-        return ResponseEntity.ok(UserProfileResponse.fromUser(user));
-    }
-
-    @PutMapping("/me")
-    public ResponseEntity<UserProfileResponse> updateCurrentUserProfile(
-            @Valid @RequestBody UpdateProfileRequest request,
-            @AuthenticationPrincipal UserDetails userDetails) {
-        User user = getCurrentUser(userDetails);
-        User updated = userService.updateName(user.getId(), request.getName());
-        return ResponseEntity.ok(UserProfileResponse.fromUser(updated));
     }
 
     @Data

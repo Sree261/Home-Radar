@@ -62,7 +62,7 @@ export function ResultsSheet({ result, className = "", visibleCategories, onTogg
         <div
             className={`fixed bottom-0 left-0 right-0 bg-[#111a22] border-t border-[#233648] shadow-[0_-4px_20px_rgba(0,0,0,0.5)] z-40 flex flex-col ${className} ${isDragging.current ? '' : 'transition-all duration-300 ease-in-out'}`}
             style={{
-                height: isExpanded ? '85vh' : 'min(300px, 35vh)', // Proportional to viewport on small screens
+                height: isExpanded ? '85vh' : 'min(280px, 40vh)', // Reduced from 300px/35vh to expose more map on mobile
                 maxHeight: '85vh',
                 transform: dragOffset !== 0 ? `translateY(${dragOffset}px)` : undefined
             }}

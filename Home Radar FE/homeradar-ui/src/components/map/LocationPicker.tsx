@@ -127,7 +127,7 @@ export function LocationPicker({
 
       {/* Hint text when no location selected */}
       {!selectedLocation && (
-        <div className="absolute bottom-4 left-16 sm:left-4 right-4 z-10 flex justify-center pointer-events-none">
+        <div className="absolute bottom-4 left-4 right-4 z-10 flex justify-center pointer-events-none">
           <div className="bg-[#16212b]/90 backdrop-blur-sm px-4 py-2 rounded-lg border border-[#233648]">
             <p className="text-[#92adc9] text-sm">
               Click on the map or search above to select a location
@@ -136,31 +136,10 @@ export function LocationPicker({
         </div>
       )}
 
-      {/* Selected address display */}
-      {selectedLocation && (
-        <div className="absolute bottom-4 left-16 sm:left-4 right-4 z-20 pointer-events-none flex justify-center">
-          <div className="pointer-events-auto flex items-center gap-3 px-4 py-2.5 bg-[#16212b]/95 backdrop-blur-sm rounded-lg border border-[#233648] shadow-xl max-w-lg">
-            <span className="material-symbols-outlined text-[#137fec]">
-              location_on
-            </span>
-            <div className="flex-1 min-w-0">
-              <p className="text-white text-sm font-medium truncate max-w-[200px] lg:max-w-none">
-                {selectedLocation.address}
-              </p>
-            </div>
-            <button
-              onClick={handleClear}
-              className="text-[#92adc9] hover:text-red-400 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center p-1"
-              title="Clear selection"
-            >
-              <span className="material-symbols-outlined text-lg">close</span>
-            </button>
-          </div>
-        </div>
-      )}
+
 
       {/* Custom Zoom Controls */}
-      <div className="absolute bottom-24 left-4 sm:left-auto sm:right-4 flex flex-col gap-1 z-10">
+      <div className="absolute top-24 right-4 flex flex-col gap-1 z-10">
         <ZoomButton direction="in" />
         <ZoomButton direction="out" />
       </div>

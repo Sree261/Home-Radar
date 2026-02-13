@@ -36,7 +36,7 @@ public class AmenityResult {
     private String googleMapsUrl;    // URL to view place in Google Maps
 
     // Scoring
-    private boolean isClosest;       // True if closest of its type
+    private boolean closest;       // True if closest of its type
     private double score;            // 0-100, calculated by ScoringService
 
     /**

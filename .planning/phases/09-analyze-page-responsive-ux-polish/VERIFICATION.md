@@ -2,14 +2,14 @@
 phase: 9
 name: Analyze Page Responsive & UX Polish
 status: passed
-verified: 2026-02-09T02:15:57+05:30
+verified: 2026-02-09T03:05:00+05:30
 ---
 
 # Phase 9: Analyze Page Responsive & UX Polish — Verification Report
 
 ## Summary
 - **Automated Tests:** Build passed
-- **Manual Tests:** 4/4 passed (with gap closures)
+- **Manual Tests:** 5/5 passed (with gap closures)
 - **Overall Status:** PASSED
 
 ## Automated Verification
@@ -26,6 +26,7 @@ verified: 2026-02-09T02:15:57+05:30
 | Auto-scroll to Active Amenities | ✓ | Smooth scroll works on preset selection |
 | Sticky discovery tabs | ✓ | Search/Browse tabs remain visible when scrolling |
 | Desktop regression check | ✓ | All features work correctly on desktop |
+| Preset button functionality | ✓ | Inline confirmation UI working on desktop and mobile |
 
 ## Gaps Found & Resolved
 
@@ -51,6 +52,19 @@ verified: 2026-02-09T02:15:57+05:30
 - **Enhancement Request:** Auto-focus search input when clicking Search tab
 - **Fix Applied:** Added searchInputRef and useEffect to focus input on tab switch
 
+### Gap 4: Preset Button Not Working
+- **Test:** User report during Phase 9 re-verification (2026-02-09)
+- **Issue:** Preset buttons disappear on mobile, clicking does nothing on desktop
+- **Root Cause:** 
+  1. `window.confirm()` dialog auto-cancelled in certain browser environments
+  2. Mobile: Preset section obscured by fixed "Analyze Location" footer button
+- **Fix Applied:**
+  1. Replaced `window.confirm()` with inline confirmation UI component
+  2. Added `pendingPreset` state to track pending preset selection
+  3. Added `applyPreset()` and `cancelPendingPreset()` handlers
+  4. Added `pb-20 lg:pb-5` padding to presets section for mobile footer clearance
+  5. `PresetBundles` component receives `disabled` prop during confirmation
+
 ## Implementation Changes vs Original Plan
 
 ### Original Plan
@@ -63,6 +77,8 @@ verified: 2026-02-09T02:15:57+05:30
 - Bottom address: completely removed (redundant)
 - Search input: auto-focuses on Search tab selection
 - Hint text: simplified to left-4 (no clearance needed)
+- Preset confirmation: inline UI instead of browser dialog
+- Preset section: extra bottom padding for mobile footer clearance
 
 ## Files Modified (Final State)
 1. `Home Radar FE/homeradar-ui/src/components/map/LocationPicker.tsx`
@@ -74,6 +90,9 @@ verified: 2026-02-09T02:15:57+05:30
    - Added sticky discovery tabs (sticky top-0 z-20)
    - Added auto-scroll to Active Amenities (scrollIntoView)
    - Added search input auto-focus on tab switch
+   - **[Gap 4 Fix]** Replaced `window.confirm()` with inline confirmation UI
+   - **[Gap 4 Fix]** Added `pendingPreset` state and handlers
+   - **[Gap 4 Fix]** Added `pb-20 lg:pb-5` padding to presets section
 
 ## Decisions Made During Verification
 
@@ -93,14 +112,22 @@ verified: 2026-02-09T02:15:57+05:30
    - Rationale: User feedback for better UX
    - Impact: Faster interaction, keyboard pops up automatically on mobile
 
+5. **Replaced window.confirm with inline UI**
+   - Rationale: `window.confirm()` unreliable in some environments, inconsistent with app design
+   - Impact: Better UX, works reliably across all browsers, matches app styling
+
 ## Success Criteria (Final)
 - ✓ RESP-07: Map zoom buttons accessible on mobile without overlap
 - ✓ UX-01: Preset selection triggers auto-scroll to Active Amenities
 - ✓ UX-02: Search/Browse tabs remain sticky during scroll
 - ✓ No regressions on desktop layout or behavior
 - ✓ **Bonus:** Search input auto-focuses on tab switch
+- ✓ **Gap Fix:** Preset buttons work on desktop with inline confirmation
+- ✓ **Gap Fix:** Preset buttons visible on mobile without footer overlap
 
 ## Recommendations
 - The simplified layout (no bottom address, zoom buttons top-right) is cleaner and should be maintained
 - Consider applying similar UX improvements to other map-based components
 - Auto-focus pattern could be applied to other tabs/modals for better UX
+- Inline confirmation UI pattern works well; consider using it elsewhere instead of browser dialogs
+

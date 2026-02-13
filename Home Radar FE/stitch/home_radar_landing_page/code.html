@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Home Radar</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#192633",
+                        "surface-border": "#233648",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dark theme feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101922; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #233648; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #137fec; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased overflow-x-hidden">
+<div class="relative flex min-h-screen w-full flex-col group/design-root">
+<!-- Navigation -->
+<div class="border-b border-solid border-surface-border bg-background-dark/95 backdrop-blur-sm sticky top-0 z-50">
+<div class="flex items-center justify-between px-6 py-4 lg:px-20 max-w-[1440px] mx-auto w-full">
+<div class="flex items-center gap-4 text-white cursor-pointer" onclick="window.scrollTo(0,0)">
+<span class="material-symbols-outlined text-primary text-3xl">radar</span>
+<h2 class="text-white text-xl font-bold leading-tight tracking-tight">Home Radar</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-center gap-8">
+<a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Home</a>
+<a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Features</a>
+<a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Pricing</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden sm:flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary hover:bg-blue-600 transition-colors text-white text-sm font-bold tracking-wide shadow-lg shadow-blue-900/20">
+<span class="truncate">Login</span>
+</button>
+<!-- Mobile Menu Icon -->
+<button class="md:hidden text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col items-center w-full">
+<!-- Hero Section -->
+<div class="w-full px-4 md:px-10 lg:px-20 py-10 flex justify-center">
+<div class="max-w-[1200px] w-full bg-surface-dark/50 rounded-2xl overflow-hidden border border-surface-border relative">
+<!-- Hero Background Image -->
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center" data-alt="Modern high-rise city buildings viewed from below with blue sky" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCWoT0DyuXLtUBHZUvarD1vJhZW6zM8NxmZlXMIyUT8QbztZo2FIREzZT5cIG97QoJlXyKDoptEb9k178Nyb32w2yYwULkzv77xHtgofIqu4X6Tdh0dux08_ScbMVAFOJ2NZiGsLTUqrB0utFfl8x_CYqA4ij0slzTx3gvi8ptjykWd1JH3K4P0a-KvPKtmanH8sNjvvdel6ms5CIXsLasITlknuHmmjHxY3iFLKALEeabbgv8Bcd9lIWRkAfgSRbXtC6DnNHuY2lyV');">
+</div>
+<div class="absolute inset-0 bg-gradient-to-b from-background-dark/80 via-background-dark/60 to-background-dark/90"></div>
+</div>
+<div class="relative z-10 flex flex-col gap-8 items-center justify-center min-h-[560px] p-8 text-center">
+<div class="flex flex-col gap-4 max-w-3xl">
+<div class="flex justify-center mb-2">
+<span class="px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-bold uppercase tracking-wider border border-primary/20">
+                                    New: AI-Powered Search
+                                </span>
+</div>
+<h1 class="text-white text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight drop-shadow-xl">
+                                Find your perfect home based on what matters most
+                            </h1>
+<h2 class="text-slate-200 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto drop-shadow-md">
+                                Stop compromising. Our amenity-weighting engine helps you locate neighborhoods that align with your specific lifestyle needs.
+                            </h2>
+</div>
+<div class="flex flex-wrap gap-4 justify-center mt-4">
+<button class="flex min-w-[140px] cursor-pointer items-center justify-center rounded-lg h-12 px-8 bg-primary hover:bg-blue-600 text-white text-base font-bold transition-all transform hover:scale-105 shadow-xl shadow-primary/30">
+<span class="mr-2">Get Started</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="flex min-w-[140px] cursor-pointer items-center justify-center rounded-lg h-12 px-8 bg-surface-dark border border-surface-border hover:border-primary/50 hover:text-primary text-white text-base font-bold transition-all backdrop-blur-md">
+<span>Watch Demo</span>
+</button>
+</div>
+<!-- Abstract decorative elements -->
+<div class="absolute bottom-0 w-full h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+</div>
+</div>
+</div>
+<!-- Features / Value Prop Area -->
+<div class="w-full px-4 md:px-20 py-12 max-w-[1200px]">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="p-6 rounded-xl bg-surface-dark border border-surface-border hover:border-primary/30 transition-colors group">
+<span class="material-symbols-outlined text-primary text-4xl mb-4 group-hover:scale-110 transition-transform">tune</span>
+<h3 class="text-white text-xl font-bold mb-2">Weighted Amenities</h3>
+<p class="text-slate-400">Prioritize what matters. Give parks a 10 and nightlife a 2, or vice versa.</p>
+</div>
+<div class="p-6 rounded-xl bg-surface-dark border border-surface-border hover:border-primary/30 transition-colors group">
+<span class="material-symbols-outlined text-primary text-4xl mb-4 group-hover:scale-110 transition-transform">layers</span>
+<h3 class="text-white text-xl font-bold mb-2">Data Layers</h3>
+<p class="text-slate-400">Visualize noise levels, commute times, and school ratings directly on the map.</p>
+</div>
+<div class="p-6 rounded-xl bg-surface-dark border border-surface-border hover:border-primary/30 transition-colors group">
+<span class="material-symbols-outlined text-primary text-4xl mb-4 group-hover:scale-110 transition-transform">notifications_active</span>
+<h3 class="text-white text-xl font-bold mb-2">Smart Alerts</h3>
+<p class="text-slate-400">Get notified instantly when a home matching your weighted score hits the market.</p>
+</div>
+</div>
+</div>
+<!-- Pricing Section -->
+<div class="w-full bg-background-dark relative border-t border-surface-border">
+<!-- Decorative background glow -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[600px] h-[300px] bg-primary/5 blur-[100px] rounded-full pointer-events-none"></div>
+<div class="px-4 md:px-20 py-20 flex flex-col items-center">
+<div class="text-center mb-12">
+<h2 class="text-white text-4xl font-bold leading-tight tracking-tight mb-4">Choose your plan</h2>
+<p class="text-slate-400 text-lg">Start for free, upgrade when you need more power.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-[900px]">
+<!-- Free Plan -->
+<div class="flex flex-col gap-6 rounded-2xl border border-surface-border bg-surface-dark p-8 relative overflow-hidden group hover:border-surface-border/80 transition-all">
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<h3 class="text-white text-xl font-bold">The Scout</h3>
+<span class="text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">Popular</span>
+</div>
+<div class="flex items-baseline gap-1 text-white">
+<span class="text-4xl font-black tracking-tight">$0</span>
+<span class="text-slate-400 font-medium">/mo</span>
+</div>
+<p class="text-slate-400 text-sm mt-2">Perfect for casual browsing and getting a feel for the market.</p>
+</div>
+<button class="w-full cursor-pointer items-center justify-center rounded-lg h-12 px-4 bg-surface-border hover:bg-slate-700 text-white text-sm font-bold transition-colors">
+                                Sign Up Free
+                            </button>
+<div class="h-px w-full bg-surface-border"></div>
+<div class="flex flex-col gap-4">
+<div class="flex items-start gap-3 text-slate-300">
+<span class="material-symbols-outlined text-primary text-[20px]">check</span>
+<span class="text-sm">Basic search capabilities</span>
+</div>
+<div class="flex items-start gap-3 text-slate-300">
+<span class="material-symbols-outlined text-primary text-[20px]">check</span>
+<span class="text-sm">Max 3 defined amenities</span>
+</div>
+<div class="flex items-start gap-3 text-slate-300">
+<span class="material-symbols-outlined text-primary text-[20px]">check</span>
+<span class="text-sm">Standard map view</span>
+</div>
+</div>
+</div>
+<!-- Pro Plan -->
+<div class="flex flex-col gap-6 rounded-2xl border-2 border-primary bg-surface-dark p-8 relative overflow-hidden shadow-2xl shadow-primary/10">
+<!-- Popular Badge -->
+<div class="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-4 py-1 rounded-bl-xl">
+                                RECOMMENDED
+                            </div>
+<div class="flex flex-col gap-2">
+<h3 class="text-white text-xl font-bold">The Architect</h3>
+<div class="flex items-baseline gap-1 text-white">
+<span class="text-4xl font-black tracking-tight">$19.99</span>
+<span class="text-slate-400 font-medium">/mo</span>
+</div>
+<p class="text-slate-400 text-sm mt-2">For serious house hunters who need deep data insights.</p>
+</div>
+<button class="w-full cursor-pointer items-center justify-center rounded-lg h-12 px-4 bg-primary hover:bg-blue-600 text-white text-sm font-bold transition-colors shadow-lg shadow-primary/25">
+                                Get Pro
+                            </button>
+<div class="h-px w-full bg-surface-border"></div>
+<div class="flex flex-col gap-4">
+<div class="flex items-start gap-3 text-white">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span class="text-sm font-medium">Unlimited weighted amenities</span>
+</div>
+<div class="flex items-start gap-3 text-white">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span class="text-sm font-medium">Advanced data layers (Noise, Crime)</span>
+</div>
+<div class="flex items-start gap-3 text-white">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span class="text-sm font-medium">Commute time analysis</span>
+</div>
+<div class="flex items-start gap-3 text-white">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span class="text-sm font-medium">Priority support</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full border-t border-surface-border bg-background-dark py-12 mt-auto">
+<div class="max-w-[1200px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col items-center md:items-start gap-2">
+<div class="flex items-center gap-2 text-white mb-2">
+<span class="material-symbols-outlined text-primary text-2xl">radar</span>
+<span class="text-lg font-bold">Home Radar</span>
+</div>
+<p class="text-slate-500 text-sm text-center md:text-left max-w-[300px]">
+                            Data-driven home finding for the modern age.
+                        </p>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-8">
+<a class="text-slate-400 hover:text-primary transition-colors text-sm font-medium" href="#">Privacy Policy</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-sm font-medium" href="#">Terms of Service</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-sm font-medium" href="#">Contact</a>
+</div>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-border flex items-center justify-center text-slate-400 hover:text-white hover:bg-primary transition-all" href="#">
+<span class="material-symbols-outlined text-sm">flutter_dash</span> <!-- Twitter/X generic placeholder -->
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-border flex items-center justify-center text-slate-400 hover:text-white hover:bg-primary transition-all" href="#">
+<span class="material-symbols-outlined text-sm">photo_camera</span> <!-- Instagram generic placeholder -->
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-border flex items-center justify-center text-slate-400 hover:text-white hover:bg-primary transition-all" href="#">
+<span class="material-symbols-outlined text-sm">business_center</span> <!-- LinkedIn generic placeholder -->
+</a>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto px-6 mt-8 pt-8 border-t border-surface-border text-center">
+<p class="text-slate-600 text-sm">© 2023 Home Radar. All rights reserved.</p>
+</div>
+</footer>
+</main>
+</div>
+</body></html>

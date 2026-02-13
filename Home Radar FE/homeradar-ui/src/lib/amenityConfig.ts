@@ -226,3 +226,76 @@ export function getAmenityStyle(type: string): AmenityStyle {
     }
   );
 }
+
+/**
+ * Category definitions for browsing amenities
+ * Groups the 27 amenity types into logical categories
+ */
+export interface AmenityCategoryGroup {
+  name: string;
+  icon: string;
+  colorClass: string;
+  amenityTypes: string[];
+}
+
+export const AMENITY_CATEGORIES: AmenityCategoryGroup[] = [
+  {
+    name: "Healthcare",
+    icon: "local_hospital",
+    colorClass: "red",
+    amenityTypes: ["hospital", "pharmacy", "dentist", "doctor"],
+  },
+  {
+    name: "Education",
+    icon: "school",
+    colorClass: "blue",
+    amenityTypes: ["school", "primary_school", "secondary_school", "university", "library"],
+  },
+  {
+    name: "Shopping",
+    icon: "shopping_cart",
+    colorClass: "emerald",
+    amenityTypes: ["supermarket", "grocery_store", "shopping_mall", "convenience_store"],
+  },
+  {
+    name: "Recreation",
+    icon: "sports_esports",
+    colorClass: "orange",
+    amenityTypes: ["gym", "park", "restaurant", "cafe", "movie_theater", "bar"],
+  },
+  {
+    name: "Finance",
+    icon: "account_balance",
+    colorClass: "sky",
+    amenityTypes: ["bank", "atm"],
+  },
+  {
+    name: "Transport",
+    icon: "directions_transit",
+    colorClass: "yellow",
+    amenityTypes: ["transit_station", "bus_station", "subway_station", "train_station", "airport"],
+  },
+  {
+    name: "Services",
+    icon: "home_repair_service",
+    colorClass: "teal",
+    amenityTypes: ["gas_station", "post_office", "police", "fire_station", "place_of_worship"],
+  },
+];
+
+/**
+ * Get all amenities organized by category
+ * @returns Array of category groups with their amenity types and styles
+ */
+export function getCategorizedAmenities(): Array<{
+  category: AmenityCategoryGroup;
+  amenities: Array<{ type: string; style: AmenityStyle }>;
+}> {
+  return AMENITY_CATEGORIES.map((category) => ({
+    category,
+    amenities: category.amenityTypes.map((type) => ({
+      type,
+      style: getAmenityStyle(type),
+    })),
+  }));
+}

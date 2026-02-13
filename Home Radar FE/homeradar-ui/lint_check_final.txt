@@ -1,0 +1,8 @@
+
+C:\Projects\Property Detective\Home Radar FE\homeradar-ui\src\components\map\ResultsMap.tsx
+  50:5  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/set-state-in-effect')
+  55:5  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/exhaustive-deps')
+
+✖ 2 problems (0 errors, 2 warnings)
+  0 errors and 2 warnings potentially fixable with the `--fix` option.
+

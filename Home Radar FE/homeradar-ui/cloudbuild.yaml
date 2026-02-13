@@ -1,0 +1,59 @@
+# Cloud Build configuration for Next.js frontend
+# This properly passes NEXT_PUBLIC_* environment variables to the Docker build
+
+steps:
+  # Build the Docker image with build args
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '--build-arg'
+      - 'NEXT_PUBLIC_API_URL=${_NEXT_PUBLIC_API_URL}'
+      - '--build-arg'
+      - 'NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=${_NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}'
+      - '-t'
+      - 'gcr.io/$PROJECT_ID/homeradar-ui:$BUILD_ID'
+      - '-t'
+      - 'gcr.io/$PROJECT_ID/homeradar-ui:latest'
+      - '.'
+
+  # Push the image to Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'gcr.io/$PROJECT_ID/homeradar-ui:$BUILD_ID'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'gcr.io/$PROJECT_ID/homeradar-ui:latest'
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'homeradar-ui'
+      - '--image'
+      - 'gcr.io/$PROJECT_ID/homeradar-ui:$BUILD_ID'
+      - '--region'
+      - '${_REGION}'
+      - '--platform'
+      - 'managed'
+      - '--allow-unauthenticated'
+      - '--memory'
+      - '512Mi'
+      - '--min-instances'
+      - '0'
+      - '--max-instances'
+      - '1'
+
+substitutions:
+  _NEXT_PUBLIC_API_URL: 'http://localhost:8080'
+  _NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ''
+  _REGION: 'us-central1'
+
+images:
+  - 'gcr.io/$PROJECT_ID/homeradar-ui:$BUILD_ID'
+  - 'gcr.io/$PROJECT_ID/homeradar-ui:latest'
+

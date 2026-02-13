@@ -12,9 +12,9 @@ Requirements for Responsive Design & Polish milestone.
 - [x] **RESP-01**: Dashboard layout adapts from sidebar navigation (desktop) to mobile-friendly navigation (mobile)
 - [x] **RESP-02**: Navbar adapts to mobile viewport with accessible menu/controls
 - [x] **RESP-03**: All typography, spacing, and touch targets scale appropriately for mobile devices
-- [ ] **RESP-04**: Hamburger icon positioned on left side on all dashboard pages (except landing page)
-- [ ] **RESP-05**: Analyze page hamburger menu excludes "Analyze Location" button
-- [ ] **RESP-06**: Landing page navbar text/button spacing correct at 320px viewport (iPhone SE)
+- [x] **RESP-04**: Hamburger icon positioned on left side on all dashboard pages (except landing page)
+- [x] **RESP-05**: Analyze page hamburger menu excludes "Analyze Location" button
+- [x] **RESP-06**: Landing page navbar text/button spacing correct at 320px viewport (iPhone SE)
 - [x] **RESP-07**: Map zoom (+/-) buttons do not overlap search bar at iPhone SE viewport (320px)
 
 ### Amenity Selection UX
@@ -37,8 +37,8 @@ Requirements for Responsive Design & Polish milestone.
 - [x] **MAP-01**: Results map is properly centered on the analyzed property location on mobile
 - [x] **MAP-02**: Results map zoom level is appropriate for mobile viewport (shows relevant amenities without being too zoomed out)
 - [x] **MAP-03**: Map container sizes correctly on mobile without overflow or collapse
-- [ ] **MAP-04**: Analysis results page map is correctly positioned without layout issues on all viewports
-- [ ] **MAP-05**: Map automatically zooms to and centers on user's analyzed property location on results load
+- [x] **MAP-04**: Analysis results page map is correctly positioned without layout issues on all viewports
+- [x] **MAP-05**: Map automatically zooms to and centers on user's analyzed property location on results load
 
 ### User Profile
 
@@ -47,16 +47,16 @@ Requirements for Responsive Design & Polish milestone.
 
 ### User Flows
 
-- [ ] **FLOW-01**: Back navigation returns user to the correct previous page throughout the app
-- [ ] **FLOW-02**: Login flow redirects user to intended destination after successful login
-- [ ] **FLOW-03**: Auth-protected routes redirect unauthenticated users to login page
-- [ ] **FLOW-04**: Logout clears session and redirects to landing/login page
-- [ ] **FLOW-05**: Navigation between all pages (landing, login, register, dashboard, analyze, history) works without dead links
+- [x] **FLOW-01**: Back navigation returns user to the correct previous page throughout the app
+- [x] **FLOW-02**: Login flow redirects user to intended destination after successful login
+- [x] **FLOW-03**: Auth-protected routes redirect unauthenticated users to login page
+- [x] **FLOW-04**: Logout clears session and redirects to landing/login page
+- [x] **FLOW-05**: Navigation between all pages (landing, login, register, dashboard, analyze, history) works without dead links
 
 ### OAuth
 
-- [ ] **OAUTH-01**: User can log in with Google OAuth and access the app
-- [ ] **OAUTH-02**: OAuth login creates or links user account in backend
+- [x] **OAUTH-01**: User can log in with Google OAuth and access the app
+- [x] **OAUTH-02**: OAuth login creates or links user account in backend
 
 ## Future Requirements
 
@@ -104,21 +104,21 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MAP-03 | Phase 4: Analyze Page & Results Map | Complete |
 | PROF-01 | Phase 5: User Profile | Complete |
 | PROF-02 | Phase 5: User Profile | Complete |
-| FLOW-01 | Phase 6: User Flows | Pending |
-| FLOW-02 | Phase 6: User Flows | Pending |
-| FLOW-03 | Phase 6: User Flows | Pending |
-| FLOW-04 | Phase 6: User Flows | Pending |
-| FLOW-05 | Phase 6: User Flows | Pending |
-| RESP-04 | Phase 8: UI Polish & Hamburger Refinements | Pending |
-| RESP-05 | Phase 8: UI Polish & Hamburger Refinements | Pending |
-| RESP-06 | Phase 8: UI Polish & Hamburger Refinements | Pending |
-| OAUTH-01 | Phase 7: Google OAuth | Pending |
-| OAUTH-02 | Phase 7: Google OAuth | Pending |
+| FLOW-01 | Phase 6: User Flows | Complete |
+| FLOW-02 | Phase 6: User Flows | Complete |
+| FLOW-03 | Phase 6: User Flows | Complete |
+| FLOW-04 | Phase 6: User Flows | Complete |
+| FLOW-05 | Phase 6: User Flows | Complete |
+| RESP-04 | Phase 8: UI Polish & Hamburger Refinements | Complete |
+| RESP-05 | Phase 8: UI Polish & Hamburger Refinements | Complete |
+| RESP-06 | Phase 8: UI Polish & Hamburger Refinements | Complete |
+| OAUTH-01 | Phase 7: Google OAuth | Complete |
+| OAUTH-02 | Phase 7: Google OAuth | Complete |
 | RESP-07 | Phase 9: Analyze Page Responsive & UX Polish | Complete |
 | UX-01 | Phase 9: Analyze Page Responsive & UX Polish | Complete |
 | UX-02 | Phase 9: Analyze Page Responsive & UX Polish | Complete |
-| MAP-04 | Phase 10: Analysis Results Page Responsive & Map Focus | Pending |
-| MAP-05 | Phase 10: Analysis Results Page Responsive & Map Focus | Pending |
+| MAP-04 | Phase 10: Analysis Results Page Responsive & Map Focus | Complete |
+| MAP-05 | Phase 10: Analysis Results Page Responsive & Map Focus | Complete |
 
 **Coverage:**
 - v1.2 requirements: 30 total

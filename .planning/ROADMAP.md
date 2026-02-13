@@ -64,7 +64,7 @@ Plans:
 - [x] **Phase 4: Analyze Page & Results Map** - Full analyze workflow and map behavior correct on mobile and desktop
 - [x] **Phase 5: User Profile** - Profile page displays data and buttons trigger intended actions
 - [x] **Phase 6: User Flows** - Navigation, redirects, and auth guards work correctly across the app
-- [ ] **Phase 7: Google OAuth** - Users can sign in with Google as alternative to email/password
+- [x] **Phase 7: Google OAuth** - Users can sign in with Google as alternative to email/password
 - [ ] **Phase 8: UI Polish & Hamburger Refinements** - Hamburger icon position, menu cleanup, and landing navbar spacing
 - [x] **Phase 9: Analyze Page Responsive & UX Polish** - Map zoom button overlap fix, amenity selection auto-scroll, sticky search/browse buttons
 - [x] **Phase 10: Analysis Results Page Responsive & Map Focus** - Fix map placement issues on results page and ensure map zooms to user's analyzed location
@@ -175,8 +175,8 @@ Plans:
 **Plans**: TBD
 
 Plans:
-- [ ] 07-01: TBD
-- [ ] 07-02: TBD
+- [x] 07-01: Google OAuth Backend Integration
+- [x] 07-02: Google OAuth Frontend Integration
 
 ### Phase 8: UI Polish & Hamburger Refinements
 **Goal**: Refine hamburger menu positioning and landing page navbar responsiveness for consistent mobile UX
@@ -257,7 +257,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | 9. Analyze Page Responsive & UX Polish | v1.2 | 1/1 | Complete | 2026-02-07 |
 | 10. Analysis Results Page Responsive & Map Focus | v1.2 | 1/1 | Complete | 2026-02-08 |
 | 11. Analyze Results Page UX Improvements | v1.2 | 2/2 | Complete | 2026-02-09 |
-| 7. Google OAuth | v1.2 | 0/2 | Not started | - |
+| 7. Google OAuth | v1.2 | 2/2 | Complete | 2026-02-12 |
 
 ---
 *Roadmap created: 2026-02-05 (v1.2)*

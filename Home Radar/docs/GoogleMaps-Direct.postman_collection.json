@@ -1,0 +1,432 @@
+{
+	"info": {
+		"name": "Google Maps API - Direct",
+		"description": "Direct Google Maps API calls for testing.\n\n## Setup\n1. Set your `GOOGLE_API_KEY` in the collection variables\n2. Run requests directly against Google's APIs\n\n## APIs Included\n- **Geocoding**: Address → Coordinates (Legacy API - no new version)\n- **Places (New)**: Find places near a location\n- **Routes**: Calculate travel distance/time (replaces Distance Matrix)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Geocoding (Legacy)",
+			"item": [
+				{
+					"name": "Address to Coordinates",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://maps.googleapis.com/maps/api/geocode/json?address=1600 Amphitheatre Parkway, Mountain View, CA&key={{GOOGLE_API_KEY}}",
+							"protocol": "https",
+							"host": ["maps", "googleapis", "com"],
+							"path": ["maps", "api", "geocode", "json"],
+							"query": [
+								{
+									"key": "address",
+									"value": "1600 Amphitheatre Parkway, Mountain View, CA",
+									"description": "The address to geocode"
+								},
+								{
+									"key": "key",
+									"value": "{{GOOGLE_API_KEY}}"
+								}
+							]
+						},
+						"description": "Convert an address to lat/lng coordinates.\n\n**Note:** Geocoding API has no 'new' version - this is the current API."
+					},
+					"response": []
+				},
+				{
+					"name": "Coordinates to Address (Reverse)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://maps.googleapis.com/maps/api/geocode/json?latlng=37.4224764,-122.0842499&key={{GOOGLE_API_KEY}}",
+							"protocol": "https",
+							"host": ["maps", "googleapis", "com"],
+							"path": ["maps", "api", "geocode", "json"],
+							"query": [
+								{
+									"key": "latlng",
+									"value": "37.4224764,-122.0842499",
+									"description": "Latitude,Longitude"
+								},
+								{
+									"key": "key",
+									"value": "{{GOOGLE_API_KEY}}"
+								}
+							]
+						},
+						"description": "Convert coordinates to a human-readable address."
+					},
+					"response": []
+				}
+			],
+			"description": "Geocoding API - Convert between addresses and coordinates\n\n**Note:** No new version exists - this is the current API."
+		},
+		{
+			"name": "Places (New API)",
+			"item": [
+				{
+					"name": "Find Nearby Schools",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Goog-Api-Key",
+								"value": "{{GOOGLE_API_KEY}}",
+								"description": "API Key (header, not query param)"
+							},
+							{
+								"key": "X-Goog-FieldMask",
+								"value": "places.id,places.displayName,places.location,places.rating,places.userRatingCount,places.types,places.formattedAddress",
+								"description": "Fields to return (controls billing)"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"includedTypes\": [\"school\"],\n  \"maxResultCount\": 10,\n  \"rankPreference\": \"DISTANCE\",\n  \"locationRestriction\": {\n    \"circle\": {\n      \"center\": {\n        \"latitude\": 37.4224764,\n        \"longitude\": -122.0842499\n      },\n      \"radius\": 5000.0\n    }\n  }\n}"
+						},
+						"url": {
+							"raw": "https://places.googleapis.com/v1/places:searchNearby",
+							"protocol": "https",
+							"host": ["places", "googleapis", "com"],
+							"path": ["v1", "places:searchNearby"]
+						},
+						"description": "Find schools within 5km using the NEW Places API.\n\n**Key Differences from Legacy:**\n- POST instead of GET\n- JSON body instead of query params\n- X-Goog-Api-Key header instead of ?key=\n- X-Goog-FieldMask controls response fields"
+					},
+					"response": []
+				},
+				{
+					"name": "Find Nearby Hospitals",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Goog-Api-Key",
+								"value": "{{GOOGLE_API_KEY}}"
+							},
+							{
+								"key": "X-Goog-FieldMask",
+								"value": "places.id,places.displayName,places.location,places.rating,places.formattedAddress"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"includedTypes\": [\"hospital\"],\n  \"maxResultCount\": 10,\n  \"rankPreference\": \"DISTANCE\",\n  \"locationRestriction\": {\n    \"circle\": {\n      \"center\": {\n        \"latitude\": 37.4224764,\n        \"longitude\": -122.0842499\n      },\n      \"radius\": 5000.0\n    }\n  }\n}"
+						},
+						"url": {
+							"raw": "https://places.googleapis.com/v1/places:searchNearby",
+							"protocol": "https",
+							"host": ["places", "googleapis", "com"],
+							"path": ["v1", "places:searchNearby"]
+						},
+						"description": "Find hospitals within 5km."
+					},
+					"response": []
+				},
+				{
+					"name": "Find Nearby Supermarkets",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Goog-Api-Key",
+								"value": "{{GOOGLE_API_KEY}}"
+							},
+							{
+								"key": "X-Goog-FieldMask",
+								"value": "places.id,places.displayName,places.location,places.rating,places.formattedAddress"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"includedTypes\": [\"supermarket\"],\n  \"maxResultCount\": 10,\n  \"rankPreference\": \"DISTANCE\",\n  \"locationRestriction\": {\n    \"circle\": {\n      \"center\": {\n        \"latitude\": 37.4224764,\n        \"longitude\": -122.0842499\n      },\n      \"radius\": 3000.0\n    }\n  }\n}"
+						},
+						"url": {
+							"raw": "https://places.googleapis.com/v1/places:searchNearby",
+							"protocol": "https",
+							"host": ["places", "googleapis", "com"],
+							"path": ["v1", "places:searchNearby"]
+						},
+						"description": "Find supermarkets within 3km."
+					},
+					"response": []
+				},
+				{
+					"name": "Find Nearby Transit Stations",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Goog-Api-Key",
+								"value": "{{GOOGLE_API_KEY}}"
+							},
+							{
+								"key": "X-Goog-FieldMask",
+								"value": "places.id,places.displayName,places.location,places.types,places.formattedAddress"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"includedTypes\": [\"transit_station\"],\n  \"maxResultCount\": 10,\n  \"rankPreference\": \"DISTANCE\",\n  \"locationRestriction\": {\n    \"circle\": {\n      \"center\": {\n        \"latitude\": 37.4224764,\n        \"longitude\": -122.0842499\n      },\n      \"radius\": 2000.0\n    }\n  }\n}"
+						},
+						"url": {
+							"raw": "https://places.googleapis.com/v1/places:searchNearby",
+							"protocol": "https",
+							"host": ["places", "googleapis", "com"],
+							"path": ["v1", "places:searchNearby"]
+						},
+						"description": "Find transit stations within 2km."
+					},
+					"response": []
+				},
+				{
+					"name": "Find Nearby Parks",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Goog-Api-Key",
+								"value": "{{GOOGLE_API_KEY}}"
+							},
+							{
+								"key": "X-Goog-FieldMask",
+								"value": "places.id,places.displayName,places.location,places.rating,places.formattedAddress"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"includedTypes\": [\"park\"],\n  \"maxResultCount\": 10,\n  \"rankPreference\": \"DISTANCE\",\n  \"locationRestriction\": {\n    \"circle\": {\n      \"center\": {\n        \"latitude\": 37.4224764,\n        \"longitude\": -122.0842499\n      },\n      \"radius\": 3000.0\n    }\n  }\n}"
+						},
+						"url": {
+							"raw": "https://places.googleapis.com/v1/places:searchNearby",
+							"protocol": "https",
+							"host": ["places", "googleapis", "com"],
+							"path": ["v1", "places:searchNearby"]
+						},
+						"description": "Find parks within 3km."
+					},
+					"response": []
+				},
+				{
+					"name": "Find Multiple Types (Restaurants & Cafes)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Goog-Api-Key",
+								"value": "{{GOOGLE_API_KEY}}"
+							},
+							{
+								"key": "X-Goog-FieldMask",
+								"value": "places.id,places.displayName,places.location,places.rating,places.types,places.priceLevel"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"includedTypes\": [\"restaurant\", \"cafe\"],\n  \"maxResultCount\": 20,\n  \"rankPreference\": \"DISTANCE\",\n  \"locationRestriction\": {\n    \"circle\": {\n      \"center\": {\n        \"latitude\": 37.4224764,\n        \"longitude\": -122.0842499\n      },\n      \"radius\": 1000.0\n    }\n  }\n}"
+						},
+						"url": {
+							"raw": "https://places.googleapis.com/v1/places:searchNearby",
+							"protocol": "https",
+							"host": ["places", "googleapis", "com"],
+							"path": ["v1", "places:searchNearby"]
+						},
+						"description": "Find restaurants and cafes within 1km.\n\n**Note:** You can include multiple types in one request."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Place Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Goog-Api-Key",
+								"value": "{{GOOGLE_API_KEY}}"
+							},
+							{
+								"key": "X-Goog-FieldMask",
+								"value": "id,displayName,formattedAddress,location,rating,userRatingCount,websiteUri,nationalPhoneNumber,regularOpeningHours"
+							}
+						],
+						"url": {
+							"raw": "https://places.googleapis.com/v1/places/ChIJj61dQgK6j4AR4GeTYWZsKWw",
+							"protocol": "https",
+							"host": ["places", "googleapis", "com"],
+							"path": ["v1", "places", "ChIJj61dQgK6j4AR4GeTYWZsKWw"]
+						},
+						"description": "Get detailed info for a specific place by ID.\n\n**Note:** Replace the place ID with one from a nearby search result."
+					},
+					"response": []
+				}
+			],
+			"description": "Places API (New) - POST-based API with JSON body\n\n**Base URL:** https://places.googleapis.com/v1/\n\n**Authentication:** X-Goog-Api-Key header\n\n**Field Mask:** X-Goog-FieldMask header (controls response & billing)"
+		},
+		{
+			"name": "Routes API (New)",
+			"item": [
+				{
+					"name": "Calculate Distance (Driving)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Goog-Api-Key",
+								"value": "{{GOOGLE_API_KEY}}"
+							},
+							{
+								"key": "X-Goog-FieldMask",
+								"value": "originIndex,destinationIndex,duration,distanceMeters,status,condition"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"origins\": [\n    {\n      \"waypoint\": {\n        \"location\": {\n          \"latLng\": {\n            \"latitude\": 37.4224764,\n            \"longitude\": -122.0842499\n          }\n        }\n      }\n    }\n  ],\n  \"destinations\": [\n    {\n      \"waypoint\": {\n        \"location\": {\n          \"latLng\": {\n            \"latitude\": 37.7749295,\n            \"longitude\": -122.4194155\n          }\n        }\n      }\n    }\n  ],\n  \"travelMode\": \"DRIVE\",\n  \"routingPreference\": \"TRAFFIC_AWARE\"\n}"
+						},
+						"url": {
+							"raw": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+							"protocol": "https",
+							"host": ["routes", "googleapis", "com"],
+							"path": ["distanceMatrix", "v2:computeRouteMatrix"]
+						},
+						"description": "Calculate driving distance and time between two points.\n\n**Response:**\n```json\n{\n  \"originIndex\": 0,\n  \"destinationIndex\": 0,\n  \"condition\": \"ROUTE_EXISTS\",\n  \"distanceMeters\": 45200,\n  \"duration\": \"2520s\"\n}\n```\n\n**Note:** Duration is returned as string with 's' suffix (seconds)."
+					},
+					"response": []
+				},
+				{
+					"name": "Calculate Distance (Walking)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Goog-Api-Key",
+								"value": "{{GOOGLE_API_KEY}}"
+							},
+							{
+								"key": "X-Goog-FieldMask",
+								"value": "originIndex,destinationIndex,duration,distanceMeters,status,condition"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"origins\": [\n    {\n      \"waypoint\": {\n        \"location\": {\n          \"latLng\": {\n            \"latitude\": 37.4224764,\n            \"longitude\": -122.0842499\n          }\n        }\n      }\n    }\n  ],\n  \"destinations\": [\n    {\n      \"waypoint\": {\n        \"location\": {\n          \"latLng\": {\n            \"latitude\": 37.4300,\n            \"longitude\": -122.0900\n          }\n        }\n      }\n    }\n  ],\n  \"travelMode\": \"WALK\"\n}"
+						},
+						"url": {
+							"raw": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+							"protocol": "https",
+							"host": ["routes", "googleapis", "com"],
+							"path": ["distanceMatrix", "v2:computeRouteMatrix"]
+						},
+						"description": "Calculate walking distance and time."
+					},
+					"response": []
+				},
+				{
+					"name": "Calculate Distance (Transit)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Goog-Api-Key",
+								"value": "{{GOOGLE_API_KEY}}"
+							},
+							{
+								"key": "X-Goog-FieldMask",
+								"value": "originIndex,destinationIndex,duration,distanceMeters,status,condition"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"origins\": [\n    {\n      \"waypoint\": {\n        \"location\": {\n          \"latLng\": {\n            \"latitude\": 37.4224764,\n            \"longitude\": -122.0842499\n          }\n        }\n      }\n    }\n  ],\n  \"destinations\": [\n    {\n      \"waypoint\": {\n        \"location\": {\n          \"latLng\": {\n            \"latitude\": 37.7749295,\n            \"longitude\": -122.4194155\n          }\n        }\n      }\n    }\n  ],\n  \"travelMode\": \"TRANSIT\"\n}"
+						},
+						"url": {
+							"raw": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+							"protocol": "https",
+							"host": ["routes", "googleapis", "com"],
+							"path": ["distanceMatrix", "v2:computeRouteMatrix"]
+						},
+						"description": "Calculate public transit time."
+					},
+					"response": []
+				},
+				{
+					"name": "Multiple Destinations",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Goog-Api-Key",
+								"value": "{{GOOGLE_API_KEY}}"
+							},
+							{
+								"key": "X-Goog-FieldMask",
+								"value": "originIndex,destinationIndex,duration,distanceMeters,status,condition"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"origins\": [\n    {\n      \"waypoint\": {\n        \"location\": {\n          \"latLng\": {\n            \"latitude\": 37.4224764,\n            \"longitude\": -122.0842499\n          }\n        }\n      }\n    }\n  ],\n  \"destinations\": [\n    {\n      \"waypoint\": {\n        \"location\": {\n          \"latLng\": {\n            \"latitude\": 37.7749295,\n            \"longitude\": -122.4194155\n          }\n        }\n      }\n    },\n    {\n      \"waypoint\": {\n        \"location\": {\n          \"latLng\": {\n            \"latitude\": 37.8044,\n            \"longitude\": -122.2712\n          }\n        }\n      }\n    },\n    {\n      \"waypoint\": {\n        \"location\": {\n          \"latLng\": {\n            \"latitude\": 37.3861,\n            \"longitude\": -122.0839\n          }\n        }\n      }\n    }\n  ],\n  \"travelMode\": \"DRIVE\",\n  \"routingPreference\": \"TRAFFIC_AWARE\"\n}"
+						},
+						"url": {
+							"raw": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+							"protocol": "https",
+							"host": ["routes", "googleapis", "com"],
+							"path": ["distanceMatrix", "v2:computeRouteMatrix"]
+						},
+						"description": "Calculate distances from one origin to multiple destinations.\n\n**Response:** Returns multiple JSON objects (one per destination), not an array."
+					},
+					"response": []
+				}
+			],
+			"description": "Routes API (New) - Replaces Distance Matrix API\n\n**Base URL:** https://routes.googleapis.com/\n\n**Travel Modes:** DRIVE, WALK, BICYCLE, TWO_WHEELER, TRANSIT\n\n**Routing Preferences:** TRAFFIC_UNAWARE, TRAFFIC_AWARE, TRAFFIC_AWARE_OPTIMAL"
+		}
+	],
+	"variable": [
+		{
+			"key": "GOOGLE_API_KEY",
+			"value": "YOUR_API_KEY_HERE",
+			"type": "string"
+		}
+	]
+}

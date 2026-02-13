@@ -77,7 +77,7 @@ export function ResultsMap({ result, className = "", visibleCategories, selected
       map.fitBounds(bounds, {
         top: 80,
         right: 20,
-        bottom: isMobile ? 280 : 20, // More padding on bottom for mobile sheet
+        bottom: isMobile ? 240 : 20, // Adjusted to match ResultsSheet min(280px, 40vh) height
         left: 20
       });
 

@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(ls:*)",
+      "Bash(cd:*)",
+      "Bash(cat:*)",
+      "Bash(git check-ignore:*)",
+      "WebFetch(domain:developers.google.com)",
+      "WebFetch(domain:www.baeldung.com)",
+      "WebFetch(domain:github.com)"
+    ]
+  }
+}
